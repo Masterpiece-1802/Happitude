@@ -3,340 +3,233 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Student Registration</title>
+    <title>Start Happiness Assessment — Happitude Registration &amp; Guest Mode</title>
+    <meta name="description" content="Register for Happitude's free bilingual (English & Hindi) student mental well-being assessment, or start immediately in private Guest Mode without sharing personal details." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/login.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/login.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/login.html?lang=hi" />
     <link rel="icon" href="images/logo.png" type="image/png" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    />
-    <script
-      src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-      integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="
-      crossorigin="anonymous"
-    ></script>
-    <script type="module" src="script/login.js"></script>
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Start Your Happiness Check-In — Happitude" />
+    <meta property="og:description" content="Choose your class group (1–4, 5–8, 9–12, or Staff) or try private Guest Mode." />
+    <meta property="og:url" content="https://happitude.pages.dev/login.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:locale" content="en_IN" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://happitude.pages.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Happiness Check-In Registration", "item": "https://happitude.pages.dev/login.html" }
+      ]
+    }
+    </script>
+
     <style>
-      body {
-        background-image: url("images/1183596.jpg");
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        min-height: 100vh;
+      .login-wrap {
+        min-height: calc(100vh - var(--nav-height) - 120px);
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: clamp(1.5rem, 4vw, 3rem);
+        align-items: center;
+        padding: clamp(1.8rem, 4vw, 3rem) 0;
+      }
+      @media (max-width: 900px) {
+        .login-wrap { grid-template-columns: 1fr; }
+      }
+      .login-card {
+        border-radius: var(--radius-xl);
+        padding: clamp(1.5rem, 3.2vw, 2.4rem);
+        box-shadow: var(--shadow-3d);
+      }
+      .login-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.9rem;
+      }
+      @media (max-width: 560px) { .login-grid-2 { grid-template-columns: 1fr; } }
+      .login-field { margin-bottom: 0.95rem; }
+      .login-divider {
         display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 1rem;
-        margin: 0;
-      }
-
-      .compact-form {
-        max-height: 85vh;
-        overflow: hidden;
-      }
-
-      .card {
-        border-radius: 10px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-        overflow: hidden;
-        transition: transform 0.3s ease;
-        margin: 0 auto;
-        max-width: 500px;
-      }
-
-      .card:hover {
-        transform: translateY(-3px);
-      }
-
-      .card-header {
-        background: linear-gradient(135deg, #48c78e 0%, #3e8ed0 100%);
-        padding: 1rem 1.5rem;
-      }
-
-      .title {
-        color: white;
+        align-items: center;
+        gap: 12px;
+        margin: 1.15rem 0;
+        color: var(--text-muted);
+        font-size: 0.82rem;
         font-weight: 700;
-        font-size: 1.5rem;
-        margin-bottom: 0.25rem !important;
       }
-
-      .subtitle {
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 0.9rem;
-        margin-top: 0.5rem !important;
-      }
-
-      .notification {
-        border-radius: 8px;
-        padding: 1.25rem;
-      }
-
-      .input,
-      .select select {
-        border-radius: 5px;
-        font-size: 0.9rem;
-        padding: 0.5rem 0.75rem;
-        height: 2.5em;
-      }
-
-      .select:not(.is-multiple):not(.is-loading)::after {
-        border-color: #48c78e;
-        margin-top: -0.275em;
-        right: 1.125em;
-      }
-
-      .input:focus,
-      .select select:focus {
-        box-shadow: 0 0 0 0.125em rgba(72, 199, 142, 0.25);
-        border-color: #48c78e;
-      }
-
-      .button {
-        border-radius: 5px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        padding: 0.6rem 1.2rem;
-      }
-
-      .button.is-success {
-        background: linear-gradient(135deg, #48c78e 0%, #3e8ed0 100%);
-      }
-
-      .back-button {
-        position: absolute;
-        top: 1rem;
-        left: 1rem;
-        z-index: 10;
-        font-size: 0.8rem;
-        padding: 0.4rem 0.75rem;
-      }
-
-      .dropdown-divider {
-        background: linear-gradient(
-          to right,
-          transparent,
-          #dbdbdb,
-          transparent
-        );
+      .login-divider::before, .login-divider::after {
+        content: '';
+        flex: 1;
         height: 1px;
-        margin: 0.75rem 0;
+        background: var(--border-subtle);
       }
-
-      .field {
-        margin-bottom: 0.75rem;
+      .login-perk {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 0.9rem 1.05rem;
+        border-radius: var(--radius-md);
+        background: var(--bg-card);
+        border: 1px solid var(--border-glass);
+        margin-bottom: 0.85rem;
       }
-
-      .label {
-        font-size: 0.9rem;
-        margin-bottom: 0.4rem;
-      }
-
-      .help {
-        font-size: 0.75rem;
-        margin-top: 0.25rem;
-      }
-
-      .has-icons-left .icon {
-        height: 2.5em;
-        width: 2.5em;
-        color: #48c78e;
-      }
-
-      .columns {
-        margin-bottom: 0.5rem;
-      }
-
-      .fade-in {
-        animation: fadeIn 0.6s ease forwards;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @media screen and (max-height: 700px) {
-        .compact-form {
-          transform: scale(0.9);
-          transform-origin: center center;
-        }
+      .login-perk-ico {
+        font-size: 1.45rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: var(--bg-subtle);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
       }
     </style>
   </head>
 
-  <body>
-    <a href="index.html" class="back-button button is-light">
-      <span class="icon is-small">
-        <i class="fas fa-arrow-left"></i>
-      </span>
-      <span>Home</span>
-    </a>
+  <body data-title-en="Start Happiness Assessment — Happitude" data-title-hi="खुशी परीक्षण शुरू करें — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
 
-    <section class="section compact-form" style="padding: 1rem">
-      <audio autoplay loop>
-        <source src="audio/music.mpeg" type="audio/mpeg" />
-      </audio>
+    <main id="main-content">
+      <div class="hp-container">
+        <nav class="hp-breadcrumb mt-2" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="common.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <span data-i18n="login.title">Start Your Happiness Check-In</span>
+        </nav>
 
-      <div class="columns is-centered is-mobile">
-        <div
-          class="column is-four-fifths-mobile is-three-quarters-tablet is-half-desktop"
-        >
-          <div class="card fade-in">
-            <header class="card-header has-text-centered">
-              <div
-                class="card-header-title is-centered is-flex-direction-column py-2"
-              >
-                <h1 class="title is-4">Student Registration</h1>
-                <p class="subtitle is-7">Enter your details to continue</p>
+        <div class="login-wrap">
+          <div class="hp-reveal is-visible">
+            <div class="hp-eyebrow">✨ <span data-en="Step 1 of 2 · Safe Check-In" data-hi="चरण 1 / 2 · सुरक्षित चेक-इन">Step 1 of 2 · Safe Check-In</span></div>
+            <h1 style="font-size:clamp(2rem,4vw,3rem)" data-i18n="login.title">Start Your Happiness Check-In</h1>
+            <p class="hp-lead" data-i18n="login.sub">Choose your group to get age-friendly questions, or try private Guest Mode with zero sign-up.</p>
+
+            <div class="mt-3">
+              <div class="login-perk">
+                <div class="login-perk-ico">🎯</div>
+                <div>
+                  <strong data-en="Age-Friendly Weighted Questions" data-hi="आयु के अनुसार संतुलित प्रश्न">Age-Friendly Weighted Questions</strong>
+                  <p style="margin:0;font-size:0.88rem" data-en="Tailored for Grades 1–4, 5–8, 9–12, and school staff." data-hi="कक्षा 1–4, 5–8, 9–12 और स्कूल स्टाफ़ के लिए अलग प्रश्न।">Tailored for Grades 1–4, 5–8, 9–12, and school staff.</p>
+                </div>
               </div>
-            </header>
-
-            <div class="card-content p-2">
-              <div class="notification is-light py-3">
-                <div class="field">
-                  <label class="label">Name</label>
-                  <div class="control has-icons-left">
-                    <input
-                      id="input-name"
-                      class="input"
-                      type="text"
-                      placeholder="Full name"
-                    />
-                    <span class="icon is-small is-left">
-                      <i class="fas fa-user"></i>
-                    </span>
-                  </div>
-                  <p id="help-name" class="help is-danger is-hidden">
-                    Please enter your name
-                  </p>
+              <div class="login-perk">
+                <div class="login-perk-ico">🔒</div>
+                <div>
+                  <strong data-en="Private Guest Mode Available" data-hi="निजी गेस्ट मोड उपलब्ध">Private Guest Mode Available</strong>
+                  <p style="margin:0;font-size:0.88rem" data-en="Take the full bilingual assessment without entering your name or email." data-hi="बिना नाम या ईमेल डाले पूरा द्विभाषी परीक्षण दें।">Take the full bilingual assessment without entering your name or email.</p>
                 </div>
-
-                <div class="field">
-                  <label class="label">E-mail</label>
-                  <div class="control has-icons-left">
-                    <input
-                      id="input-email"
-                      class="input"
-                      type="email"
-                      placeholder="Email address"
-                    />
-                    <span class="icon is-small is-left">
-                      <i class="fas fa-envelope"></i>
-                    </span>
-                  </div>
-                  <p id="help-email" class="help is-danger is-hidden">
-                    Please enter a valid e-mail
-                  </p>
-                </div>
-
-                <div class="field">
-                  <label class="label">School</label>
-                  <div class="control has-icons-left">
-                    <input
-                      id="input-school"
-                      class="input"
-                      type="text"
-                      placeholder="School name"
-                    />
-                    <span class="icon is-small is-left">
-                      <i class="fas fa-school"></i>
-                    </span>
-                  </div>
-                  <p id="help-school" class="help is-danger is-hidden">
-                    Please enter your school name
-                  </p>
-                </div>
-
-                <div class="dropdown-divider"></div>
-
-                <div class="field">
-                  <label class="label">Class</label>
-                  <div class="control">
-                    <div class="select is-fullwidth">
-                      <select id="select-class">
-                        <option data-default="true">Select your Class</option>
-                      </select>
-                    </div>
-                  </div>
-                  <p id="help-class" class="help is-danger is-hidden">
-                    Please select a class
-                  </p>
-                </div>
-
-                <div class="columns is-mobile is-multiline">
-                  <div class="field column is-half">
-                    <label class="label">State</label>
-                    <div class="control">
-                      <div class="select is-fullwidth">
-                        <select id="select-state">
-                          <option data-default="true">Select your state</option>
-                        </select>
-                      </div>
-                    </div>
-                    <p id="help-state" class="help is-danger is-hidden">
-                      Please select a state
-                    </p>
-                  </div>
-
-                  <div id="district-box" class="field column is-half is-hidden">
-                    <label class="label">District</label>
-                    <div class="control">
-                      <div class="select is-fullwidth">
-                        <select id="select-district">
-                          <option data-default="true">
-                            Select your district
-                          </option>
-                        </select>
-                      </div>
-                    </div>
-                    <p id="help-district" class="help is-danger is-hidden">
-                      Please select a district
-                    </p>
-                  </div>
-                </div>
-
-                <div class="field mt-3">
-                  <div class="control">
-                    <button
-                      id="login-button"
-                      class="button is-success is-fullwidth"
-                    >
-                      <span>Continue</span>
-                      <span class="icon is-small">
-                        <i class="fas fa-arrow-right"></i>
-                      </span>
-                    </button>
-                  </div>
+              </div>
+              <div class="login-perk">
+                <div class="login-perk-ico">📊</div>
+                <div>
+                  <strong data-en="Instant Score Gauge &amp; Tips" data-hi="तुरंत स्कोर मीटर और सुझाव">Instant Score Gauge &amp; Tips</strong>
+                  <p style="margin:0;font-size:0.88rem" data-en="Get personalized strengths and calming activity links right away." data-hi="अपनी खूबियाँ और शांत गतिविधियों के तुरंत सुझाव पाएँ।">Get personalized strengths and calming activity links right away.</p>
                 </div>
               </div>
             </div>
+
+            <div class="mt-2">
+              <audio id="login-audio" loop preload="none">
+                <source src="audio/music.mpeg" type="audio/mpeg" />
+              </audio>
+              <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="toggle-calm-music" aria-pressed="false">
+                🎵 <span data-i18n="login.audioOff">Calm Music: Off</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hp-card login-card hp-reveal is-visible" data-tilt data-tilt-max="4">
+            <form id="login-form" novalidate>
+              <div class="login-field">
+                <label class="hp-label" for="input-name" data-i18n="login.name">Full Name</label>
+                <input id="input-name" class="hp-input" type="text" autocomplete="name" data-ph-en="e.g. Aarav Sharma" data-ph-hi="उदा. आरव शर्मा" placeholder="e.g. Aarav Sharma" />
+                <p id="help-name" class="hp-error-msg" data-en="Please enter your name" data-hi="कृपया अपना नाम लिखें">Please enter your name</p>
+              </div>
+
+              <div class="login-grid-2">
+                <div class="login-field">
+                  <label class="hp-label" for="input-email" data-i18n="login.email">Email Address</label>
+                  <input id="input-email" class="hp-input" type="email" autocomplete="email" data-ph-en="name@school.edu" data-ph-hi="name@school.edu" placeholder="name@school.edu" />
+                  <p id="help-email" class="hp-error-msg" data-en="Please enter a valid email address" data-hi="कृपया सही ईमेल पता लिखें">Please enter a valid email address</p>
+                </div>
+
+                <div class="login-field">
+                  <label class="hp-label" for="select-class" data-i18n="login.class">Class / Group</label>
+                  <select id="select-class" class="hp-select">
+                    <option value="" data-default="true" data-en="Select your Class" data-hi="अपनी कक्षा चुनें">Select your Class</option>
+                    <option value="1-4" data-en="Grades 1–4 (Primary)" data-hi="कक्षा 1–4 (प्राथमिक)">Grades 1–4 (Primary)</option>
+                    <option value="5-8" data-en="Grades 5–8 (Middle)" data-hi="कक्षा 5–8 (माध्यमिक)">Grades 5–8 (Middle)</option>
+                    <option value="9-12" data-en="Grades 9–12 (Senior)" data-hi="कक्षा 9–12 (उच्च माध्यमिक)">Grades 9–12 (Senior)</option>
+                    <option value="staff" data-en="Teacher / Staff" data-hi="शिक्षक / स्टाफ़">Teacher / Staff</option>
+                  </select>
+                  <p id="help-class" class="hp-error-msg" data-en="Please select your class group" data-hi="कृपया अपनी कक्षा चुनें">Please select your class group</p>
+                </div>
+              </div>
+
+              <div class="login-field">
+                <label class="hp-label" for="input-school" data-i18n="login.school">School / Institution Name</label>
+                <input id="input-school" class="hp-input" type="text" data-ph-en="Enter school name" data-ph-hi="स्कूल का नाम लिखें" placeholder="Enter school name" />
+                <p id="help-school" class="hp-error-msg" data-en="Please enter your school name" data-hi="कृपया अपने स्कूल का नाम लिखें">Please enter your school name</p>
+              </div>
+
+              <div class="login-grid-2">
+                <div class="login-field">
+                  <label class="hp-label" for="select-state" data-i18n="login.state">State / UT</label>
+                  <select id="select-state" class="hp-select">
+                    <option value="" data-default="true" data-en="Loading states..." data-hi="राज्य लोड हो रहे हैं...">Loading states...</option>
+                  </select>
+                  <p id="help-state" class="hp-error-msg" data-en="Please select your state" data-hi="कृपया अपना राज्य चुनें">Please select your state</p>
+                </div>
+
+                <div class="login-field is-hidden" id="district-box">
+                  <label class="hp-label" for="select-district" data-i18n="login.district">District</label>
+                  <select id="select-district" class="hp-select">
+                    <option value="" data-default="true" data-en="Select district" data-hi="ज़िला चुनें">Select district</option>
+                  </select>
+                  <p id="help-district" class="hp-error-msg" data-en="Please select your district" data-hi="कृपया अपना ज़िला चुनें">Please select your district</p>
+                </div>
+              </div>
+
+              <button type="submit" id="login-button" class="hp-btn hp-btn-primary hp-btn-lg" style="width:100%">
+                <span data-i18n="login.continue">Continue to Assessment</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <div class="login-divider" data-en="OR" data-hi="या">OR</div>
+
+              <button type="button" id="guest-button" class="hp-btn hp-btn-secondary" style="width:100%">
+                <span aria-hidden="true">🕵️</span>
+                <span data-i18n="login.guest">Try Private Guest Mode (No Info Stored)</span>
+              </button>
+
+              <p style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin:1rem 0 0" data-i18n="login.privacy">
+                Your responses are used only for anonymized educational insights. Use Guest Mode for 100% local privacy.
+              </p>
+            </form>
           </div>
         </div>
       </div>
-    </section>
+    </main>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        // Add subtle hover effects to inputs
-        const inputs = document.querySelectorAll(".input, .select select");
-        inputs.forEach((input) => {
-          input.addEventListener("focus", () => {
-            input.parentElement.parentElement.classList.add("has-shadow");
-          });
-          input.addEventListener("blur", () => {
-            input.parentElement.parentElement.classList.remove("has-shadow");
-          });
-        });
-      });
-    </script>
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script type="module" src="script/login.js"></script>
   </body>
 </html>

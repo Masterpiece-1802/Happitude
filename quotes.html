@@ -2,255 +2,156 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sparkly Quotes</title>
+    <title>Sparkly Happiness Quotes Gallery (EN/HI) — Happitude</title>
+    <meta name="description" content="Browse inspiring English & Hindi happiness quotes. Filter by Happiness, Courage, Calm, Kindness & Growth, search instantly, favorite your best picks, copy or listen aloud." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/quotes.html" />
     <link rel="icon" type="image/png" href="images/logo.png" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="style/quotes.css" />
-    <script
-      src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-      integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="
-      crossorigin="anonymous"
-    ></script>
+    <link rel="manifest" href="manifest.webmanifest" />
 
-    <link rel="stylesheet" href="style/navbar.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <style>
+      .quote-item { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; }
+      .quote-item blockquote { margin: 0.4rem 0 0.9rem; font-family: var(--font-display); font-size: 1.18rem; line-height: 1.45; color: var(--text-primary); }
+      .quote-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 1rem; }
+      .fav-btn.is-fav { background: rgba(245, 158, 11, 0.18); border-color: #f59e0b; color: #b45309; }
+    </style>
   </head>
 
-  <body>
-    <nav class="playful-navbar" role="navigation" aria-label="main navigation">
-      <div class="nav-background">
-        <div class="bubble-container" id="bubbleContainer"></div>
-        <div class="nav-rainbow"></div>
-      </div>
+  <body data-title-en="Sparkly Quotes Gallery — Happitude" data-title-hi="प्रेरक उद्धरण गैलरी — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
 
-      <div class="navbar-container">
-        <div class="navbar-brand">
-          <a class="navbar-item logo-container" href="index.html">
-            <img
-              class="nav-logo"
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle"></span>
-          </a>
-
-          <button class="playful-burger" id="playfulBurger" aria-label="menu">
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-          </button>
-        </div>
-
-        <div class="navbar-menu playful-menu" id="playfulMenu">
-          <div class="navbar-start">
-            <a class="navbar-item playful-nav-item" href="index.html">
-              <span class="nav-icon">🏠</span>
-              <span class="nav-text">Home</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="insights.html">
-              <span class="nav-icon">💡</span>
-              <span class="nav-text">Insights</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="activities.html">
-              <span class="nav-icon">🎯</span>
-              <span class="nav-text">Activities</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="quotes.html">
-              <span class="nav-icon">🗣️</span>
-              <span class="nav-text">Quotes</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="tips.html">
-              <span class="nav-icon">💎</span>
-              <span class="nav-text">Tips</span>
-              <span class="nav-bubble"></span>
-            </a>
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.quotes">Quotes</span>
+          </nav>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">💬 <span data-en="Bilingual Positivity Deck" data-hi="द्विभाषी सकारात्मक संग्रह">Bilingual Positivity Deck</span></div>
+            <h1 data-en="Sparkly Quotes Gallery" data-hi="प्रेरक उद्धरण गैलरी">Sparkly Quotes Gallery</h1>
+            <p class="hp-lead" style="max-width:640px;margin:0 auto 1.2rem" data-en="Save favorites, listen aloud, or share a bright thought with someone who needs a smile today." data-hi="पसंदीदा उद्धरण सहेजें, बोलकर सुनें, या किसी दोस्त के साथ मुस्कान बाँटें।">Save favorites, listen aloud, or share a bright thought with someone who needs a smile today.</p>
+            <input type="search" id="quote-search" class="hp-input" style="max-width:420px;margin:0 auto" data-ph-en="Search quotes or authors..." data-ph-hi="उद्धरण या लेखक खोजें..." placeholder="Search quotes or authors..." />
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="nav-progress"></div>
-    </nav>
-
-    <section class="hero quotes-hero">
-      <div class="glitter-burst" id="glitterBurst"></div>
-      <div class="floating-shapes">
-        <!-- Will be generated by JavaScript -->
-      </div>
-      <div class="quotes-container">
-        <h1 class="page-title">Notable Quotes</h1>
-
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles1"></div>
-          <p class="quote-text">
-            Happiness is a choice, not a result. Nothing will make you happy
-            until you choose to be happy.
-          </p>
-          <p class="quote-author">- Ralph Marston</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-pills">
+            <button type="button" class="hp-pill is-active" data-qcat="all" data-i18n="common.all">All</button>
+            <button type="button" class="hp-pill" data-qcat="happiness" data-en="Happiness" data-hi="खुशी">Happiness</button>
+            <button type="button" class="hp-pill" data-qcat="courage" data-en="Courage" data-hi="साहस">Courage</button>
+            <button type="button" class="hp-pill" data-qcat="calm" data-en="Calm" data-hi="शांति">Calm</button>
+            <button type="button" class="hp-pill" data-qcat="kindness" data-en="Kindness" data-hi="दयालुता">Kindness</button>
+            <button type="button" class="hp-pill" data-qcat="favs" data-en="⭐ Favorites" data-hi="⭐ पसंदीदा">⭐ Favorites</button>
+          </div>
+          <div class="hp-grid hp-grid-3" id="quotes-grid"></div>
         </div>
+      </section>
+    </main>
 
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles2"></div>
-          <p class="quote-text">
-            How you choose to feel today should not be dependent on others.
-          </p>
-          <p class="quote-author">- Anthon St. Maarten</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
+    <div id="hp-footer-mount"></div>
 
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles3"></div>
-          <p class="quote-text">
-            No matter what's happening, choose to be happy. Don't focus on
-            what's wrong. Find something positive in your life.
-          </p>
-          <p class="quote-author">- Joel Osteen</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const QUOTES = [
+          { id: 1, cat: 'happiness', en: 'Happiness is a choice, not a result. Nothing will make you happy until you choose to be happy.', hi: 'खुशी कोई परिणाम नहीं, एक चुनाव है। जब तक आप खुश रहना न चुनें, कुछ भी आपको खुश नहीं कर सकता।', a: 'Ralph Marston' },
+          { id: 2, cat: 'calm', en: 'How you choose to feel today should not be dependent on others.', hi: 'आज आप कैसा महसूस करते हैं, यह दूसरों पर निर्भर नहीं होना चाहिए।', a: 'Anthon St. Maarten' },
+          { id: 3, cat: 'happiness', en: "No matter what's happening, find something positive in your life today.", hi: 'चाहे जो भी हो रहा हो, आज अपने जीवन में कुछ सकारात्मक अवश्य खोजें।', a: 'Joel Osteen' },
+          { id: 4, cat: 'calm', en: 'Happiness already exists in your life. All you need to do is tune into it.', hi: 'खुशी पहले से ही आपके जीवन में मौजूद है। बस उसे महसूस करने की ज़रूरत है।', a: 'Anthon St. Maarten' },
+          { id: 5, cat: 'kindness', en: 'Be so happy that when others look at you, they become happy too.', hi: 'इतने खुश रहें कि जब दूसरे आपको देखें, तो वे भी खुश हो जाएँ।', a: 'Harbhajan Singh Yogi' },
+          { id: 6, cat: 'calm', en: 'Remember that very little is needed to make a happy life.', hi: 'याद रखें, एक खुशहाल जीवन के लिए बहुत कम चीज़ों की ज़रूरत होती है।', a: 'Marcus Aurelius' },
+          { id: 7, cat: 'courage', en: 'You are braver than you believe, stronger than you seem, and smarter than you think.', hi: 'आप जितना मानते हैं उससे कहीं अधिक बहादुर, मज़बूत और समझदार हैं।', a: 'A.A. Milne' },
+          { id: 8, cat: 'kindness', en: 'Be the change you wish to see in the world.', hi: 'वह बदलाव बनें जो आप दुनिया में देखना चाहते हैं।', a: 'Mahatma Gandhi' },
+          { id: 9, cat: 'courage', en: "No one is perfect — that's why pencils have erasers.", hi: 'कोई भी पूर्ण नहीं होता — इसीलिए पेंसिल में इरेज़र होता है।', a: 'Wolfgang Riebe' },
+          { id: 10, cat: 'happiness', en: "Every day may not be good, but there's something good in every day.", hi: 'हर दिन अच्छा नहीं हो सकता, लेकिन हर दिन में कुछ अच्छा ज़रूर होता है।', a: 'Alice Morse Earle' },
+          { id: 11, cat: 'courage', en: 'Arise, awake, and stop not until the goal is reached.', hi: 'उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए।', a: 'Swami Vivekananda' },
+          { id: 12, cat: 'kindness', en: 'A gentle word and a warm smile can turn someone’s whole day around.', hi: 'एक मीठा शब्द और प्यारी मुस्कान किसी का पूरा दिन बदल सकती है।', a: 'Happitude Collection' }
+        ];
+        let cat = 'all';
+        const favs = new Set(window.HappitudeCore.readStore('happitude_fav_quotes', []));
+        const lang = () => window.HappitudeI18n.getLang();
 
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles4"></div>
-          <p class="quote-text">
-            Happiness already exists in your life. All you need to do is tune
-            into it. And you can start doing that right now.
-          </p>
-          <p class="quote-author">- Anthon St. Maarten</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
+        function render() {
+          const q = (document.getElementById('quote-search').value || '').trim().toLowerCase();
+          const list = QUOTES.filter((item) => {
+            if (cat === 'favs' && !favs.has(item.id)) return false;
+            if (cat !== 'all' && cat !== 'favs' && item.cat !== cat) return false;
+            if (!q) return true;
+            return item.en.toLowerCase().includes(q) || item.hi.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+          });
+          const grid = document.getElementById('quotes-grid');
+          if (!list.length) {
+            grid.innerHTML = `<div class="hp-card text-center" style="grid-column:1/-1;padding:3rem">${lang() === 'hi' ? 'कोई उद्धरण नहीं मिला।' : 'No quotes match your filter yet.'}</div>`;
+            return;
+          }
+          grid.innerHTML = list.map((item) => {
+            const text = lang() === 'hi' ? item.hi : item.en;
+            const liked = favs.has(item.id);
+            return `
+              <article class="hp-card quote-item" data-tilt data-tilt-max="7">
+                <div>
+                  <span class="hp-badge">${item.cat}</span>
+                  <blockquote>“${text}”</blockquote>
+                  <p style="font-weight:700;color:var(--text-accent);margin:0">— ${item.a}</p>
+                </div>
+                <div class="quote-actions">
+                  <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm fav-btn ${liked ? 'is-fav' : ''}" data-fav="${item.id}" aria-pressed="${liked}">${liked ? '★' : '☆'} ${lang() === 'hi' ? 'सहेजें' : 'Save'}</button>
+                  <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" data-copy="${item.id}">📋 ${lang() === 'hi' ? 'कॉपी' : 'Copy'}</button>
+                  <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" data-speak="${item.id}" aria-label="Read aloud">🔊</button>
+                </div>
+              </article>
+            `;
+          }).join('');
 
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles5"></div>
-          <p class="quote-text">
-            Life is going by. Don't waste a minute being negative, offended, or
-            bitter. Choose to be happy.
-          </p>
-          <p class="quote-author">- Joel Osteen</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
-
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles6"></div>
-          <p class="quote-text">
-            No one has the power to make you happy or unhappy unless you allow
-            them.
-          </p>
-          <p class="quote-author">- Debasish Mridha</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
-
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles7"></div>
-          <p class="quote-text">
-            I no longer try to be right; I choose to be happy.
-          </p>
-          <p class="quote-author">- Ric Elias</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
-
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles8"></div>
-          <p class="quote-text">
-            When you get up in the morning, you have two choices - either to be
-            happy or to be unhappy. Just choose to be happy.
-          </p>
-          <p class="quote-author">- Norman Vincent Peale</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
-
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles9"></div>
-          <p class="quote-text">
-            Be so happy that when others look at you, they become happy too.
-          </p>
-          <p class="quote-author">- Harbhajan Singh Yogi</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
-
-        <div class="quote-card">
-          <div class="magic-sparkles" id="sparkles10"></div>
-          <p class="quote-text">
-            Remember that very little is needed to make a happy life.
-          </p>
-          <p class="quote-author">- Marcus Aurelius</p>
-          <button class="sparkle-btn"><i class="far fa-star"></i></button>
-        </div>
-      </div>
-    </section>
-
-    <footer class="playful-footer">
-      <div class="footer-background">
-        <div class="footer-bubbles" id="footerBubbles"></div>
-        <div class="footer-rainbow"></div>
-      </div>
-
-      <div class="footer-content">
-        <div class="footer-logo">
-          <a href="index.html">
-            <img
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle-footer"></span>
-          </a>
-        </div>
-
-        <div class="footer-links">
-          <a href="index.html" class="footer-link">
-            <span class="link-icon">🏠</span>
-            <span class="link-text">Home</span>
-          </a>
-          <a href="insights.html" class="footer-link">
-            <span class="link-icon">💡</span>
-            <span class="link-text">Insights</span>
-          </a>
-          <a href="activities.html" class="footer-link">
-            <span class="link-icon">🎯</span>
-            <span class="link-text">Activities</span>
-          </a>
-          <a href="quotes.html" class="footer-link">
-            <span class="link-icon">🗣️</span>
-            <span class="link-text">Quotes</span>
-          </a>
-          <a href="tips.html" class="footer-link">
-            <span class="link-icon">💎</span>
-            <span class="link-text">Tips</span>
-          </a>
-        </div>
-
-        <div class="footer-info">
-          <p class="footer-team">
-            <strong>Team Captivators</strong>
-            <br />
-            <a href="http://www.avcoe.org/">
-              Amrutvahini College of Engineering
-            </a>
-            <br />
-            Sangamner, Maharashtra
-          </p>
-        </div>
-      </div>
-    </footer>
-
-    <script src="script/navbar.js"></script>
-
-    <script src="script/quotes.js"></script>
+          grid.querySelectorAll('[data-fav]').forEach((b) => b.addEventListener('click', () => {
+            const id = Number(b.dataset.fav);
+            if (favs.has(id)) favs.delete(id);
+            else {
+              favs.add(id);
+              window.HappitudeAudio?.playChime(659, 0.4, 0.08);
+              const r = b.getBoundingClientRect();
+              window.Happitude3D?.burstConfetti({ count: 16, x: r.left + r.width / 2, y: r.top });
+            }
+            window.HappitudeCore.writeStore('happitude_fav_quotes', [...favs]);
+            render();
+          }));
+          grid.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+            const item = QUOTES.find((x) => x.id === Number(b.dataset.copy));
+            const txt = `"${lang() === 'hi' ? item.hi : item.en}" — ${item.a}`;
+            try { await navigator.clipboard.writeText(txt); } catch {}
+            window.HappitudeCore.toast(lang() === 'hi' ? 'उद्धरण कॉपी हो गया!' : 'Quote copied!', 'success');
+          }));
+          grid.querySelectorAll('[data-speak]').forEach((b) => b.addEventListener('click', () => {
+            const item = QUOTES.find((x) => x.id === Number(b.dataset.speak));
+            window.HappitudeCore.speak(lang() === 'hi' ? item.hi : item.en, lang());
+          }));
+          window.Happitude3D?.initTilt();
+        }
+        document.querySelectorAll('[data-qcat]').forEach((b) => b.addEventListener('click', () => {
+          cat = b.dataset.qcat;
+          document.querySelectorAll('[data-qcat]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          render();
+        }));
+        document.getElementById('quote-search').addEventListener('input', render);
+        render();
+        document.addEventListener('happitude:langchange', render);
+      })();
+    </script>
   </body>
 </html>

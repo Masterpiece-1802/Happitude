@@ -1,36 +1,80 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>School Environment Survey — Happitude</title>
+    <meta name="description" content="Share anonymous star ratings about safety, belonging, teacher support, and happiness in your school environment. Bilingual English & Hindi survey by Happitude." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/schoolSurvey.html" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>School survey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-    <script type="module" src="script/schoolSurvey.js"></script>
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-</head>
+    <style>
+      .survey-shell { max-width: 760px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) 0; }
+      .survey-card { padding: clamp(1.6rem, 3.6vw, 2.8rem); border-radius: var(--radius-xl); box-shadow: var(--shadow-3d); min-height: 330px; display: flex; flex-direction: column; justify-content: space-between; }
+      .survey-q { font-family: var(--font-display); font-size: clamp(1.25rem, 2.7vw, 1.75rem); margin: 0.6rem 0 1.6rem; }
+      .star-row { display: flex; justify-content: center; gap: clamp(0.45rem, 2vw, 1rem); margin-bottom: 1rem; flex-wrap: wrap; }
+      .star-btn {
+        font-size: clamp(2rem, 6vw, 3rem);
+        background: var(--bg-subtle); border: 2px solid var(--border-subtle);
+        border-radius: 20px; padding: 0.55rem 0.75rem; cursor: pointer;
+        transition: all 200ms var(--ease-bounce); filter: grayscale(0.85) opacity(0.65);
+        line-height: 1;
+      }
+      .star-btn.is-lit { filter: grayscale(0) opacity(1); border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); transform: translateY(-4px) scale(1.08); box-shadow: 0 10px 22px -6px rgba(245, 158, 11, 0.45); }
+      .star-caption { text-align: center; font-weight: 700; color: var(--text-accent); min-height: 1.5rem; margin-bottom: 1.4rem; }
+    </style>
+  </head>
 
-<body>
-    <section class="section">
-        <div class="columns is-centered">
-            <div class="column is-half mt-4">
-                <h1 class="title">Tell us about your institution</h1>
+  <body data-title-en="School Environment Survey — Happitude" data-title-hi="स्कूल वातावरण सर्वेक्षण — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
 
-                <div class="notification">
-                    <div id="quiz"></div>
+    <main id="main-content">
+      <div class="hp-container">
+        <div class="survey-shell">
+          <div class="text-center mb-3">
+            <div class="hp-eyebrow">🏫 <span data-en="Step 2 of 2 · Anonymous Rating" data-hi="चरण 2 / 2 · गुमनाम रेटिंग">Step 2 of 2 · Anonymous Rating</span></div>
+            <h1 style="font-size:clamp(1.9rem,4vw,2.65rem)" data-i18n="survey.title">School Environment Survey</h1>
+            <p class="hp-lead" data-i18n="survey.sub">Share how safe, supported, and happy you feel at school using 1 to 5 stars.</p>
+          </div>
 
-                    <div class="container mt-4">
-                        <button class="button is-primary is-small" id="prev" style="display: none;">Prev</button>
-                        <button class="button is-primary is-small" id="next" style="display: none;">Next</button>
-                        <button class="button is-primary is-small" id="submit" style="display: none;">Submit</button>
-                    </div>
-                </div>
+          <div class="flex-between mb-1" style="font-size:0.88rem;font-weight:700;color:var(--text-muted)">
+            <span id="survey-counter">—</span>
+            <span id="survey-mode-badge" class="hp-badge">Loading...</span>
+          </div>
+          <div class="hp-progress mb-2"><div class="hp-progress-fill" id="survey-progress-fill"></div></div>
 
-                <progress id="progress" class="progress is-primary is-small"></progress>
+          <div class="hp-card survey-card">
+            <div id="quiz" aria-live="polite">
+              <p class="text-center" style="padding:2rem" data-en="Loading survey..." data-hi="सर्वेक्षण लोड हो रहा है...">Loading survey...</p>
             </div>
+            <div class="flex-between mt-2" id="survey-controls">
+              <button type="button" class="hp-btn hp-btn-secondary" id="prev" style="display:none">← <span data-i18n="common.prev">Previous</span></button>
+              <div style="margin-left:auto;display:flex;gap:8px">
+                <button type="button" class="hp-btn hp-btn-primary" id="next" style="display:none"><span data-i18n="common.next">Next</span> →</button>
+                <button type="button" class="hp-btn hp-btn-primary" id="submit" style="display:none"><span data-i18n="common.submit">Submit</span> ✨</button>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
-</body>
+      </div>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script type="module" src="script/schoolSurvey.js"></script>
+  </body>
 </html>

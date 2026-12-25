@@ -2,516 +2,225 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kids Podcasts</title>
+    <title>Narrated Audio Stories &amp; Podcasts for Kids — Happitude</title>
+    <meta name="description" content="Listen to calming, joyful, narrated English & Hindi mini-stories for children and students right inside your browser with speed controls and category filters." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/podcast.html" />
     <link rel="icon" type="image/png" href="images/logo.png" />
-    <link rel="stylesheet" href="style/podcasts.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    />
+    <link rel="manifest" href="manifest.webmanifest" />
 
-    <script
-      src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-      integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="
-      crossorigin="anonymous"
-    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style/navbar.css" />
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <style>
+      .pod-player { display: grid; grid-template-columns: 110px 1fr; gap: 1.5rem; align-items: center; }
+      @media (max-width: 600px) { .pod-player { grid-template-columns: 1fr; text-align: center; } }
+      .pod-cover { width: 110px; height: 110px; border-radius: 26px; background: var(--grad-iris); display: grid; place-items: center; font-size: 3.3rem; margin: 0 auto; box-shadow: 0 14px 30px -8px rgba(124, 58, 237, 0.45); }
+      .pod-card { cursor: pointer; display: flex; flex-direction: column; height: 100%; }
+      .pod-card.is-playing { border: 2px solid var(--brand-iris); }
+      .pod-script { margin-top: 1rem; padding: 1rem 1.2rem; border-radius: 16px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); font-size: 0.94rem; line-height: 1.75; }
+    </style>
   </head>
 
-  <body>
-    <nav class="playful-navbar" role="navigation" aria-label="main navigation">
-      <div class="nav-background">
-        <div class="bubble-container" id="bubbleContainer"></div>
-        <div class="nav-rainbow"></div>
-      </div>
+  <body data-title-en="Audio Stories & Podcasts — Happitude" data-title-hi="ऑडियो कहानियाँ और पॉडकास्ट — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
 
-      <div class="navbar-container">
-        <div class="navbar-brand">
-          <a class="navbar-item logo-container" href="index.html">
-            <img
-              class="nav-logo"
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle"></span>
-          </a>
-
-          <button class="playful-burger" id="playfulBurger" aria-label="menu">
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-          </button>
-        </div>
-
-        <div class="navbar-menu playful-menu" id="playfulMenu">
-          <div class="navbar-start">
-            <a class="navbar-item playful-nav-item" href="index.html">
-              <span class="nav-icon">🏠</span>
-              <span class="nav-text">Home</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="insights.html">
-              <span class="nav-icon">💡</span>
-              <span class="nav-text">Insights</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="activities.html">
-              <span class="nav-icon">🎯</span>
-              <span class="nav-text">Activities</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="quotes.html">
-              <span class="nav-icon">🗣️</span>
-              <span class="nav-text">Quotes</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="tips.html">
-              <span class="nav-icon">💎</span>
-              <span class="nav-text">Tips</span>
-              <span class="nav-bubble"></span>
-            </a>
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <a href="activities.html" data-i18n="nav.activities">Activities</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.podcast">Stories</span>
+          </nav>
+          <div id="hp-subnav-mount"></div>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">🎙️ <span data-en="Bilingual Narrated Audio Library" data-hi="द्विभाषी ऑडियो कहानी पुस्तकालय">Bilingual Narrated Audio Library</span></div>
+            <h1 data-en="Audio Stories &amp; Podcasts" data-hi="ऑडियो कहानियाँ और पॉडकास्ट">Audio Stories &amp; Podcasts</h1>
+            <p class="hp-lead" style="max-width:650px;margin:0 auto" data-en="Press Play to hear heartwarming, calming stories read aloud in English or Hindi — works offline in your browser!" data-hi="अंग्रेज़ी या हिंदी में प्यारी और शांत कहानियाँ सुनने के लिए प्ले दबाएँ — ऑफ़लाइन भी काम करता है!">Press Play to hear heartwarming, calming stories read aloud in English or Hindi — works offline in your browser!</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="nav-progress"></div>
-    </nav>
-
-    <div class="hero is-fullheight">
-      <!-- Tabs Container -->
-      <div class="tabs-container">
-        <div class="tabs is-centered activity-tabs">
-          <ul>
-            <li><a href="activities.html">Games</a></li>
-            <li><a href="meditation.html">Meditation</a></li>
-            <li><a href="yoga.html">Yoga</a></li>
-            <li><a href="motivation.html">Motivation</a></li>
-            <li><a href="music.html">Music</a></li>
-            <li class="is-active"><a>Podcasts</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="section-container">
-        <div class="container">
-          <div class="text-center">
-            <h1 class="title main-title">Awesome Podcasts</h1>
-            <div class="subtitle-container">
-              <p class="subtitle podcasts-description">
-                Listen to fun stories, interesting facts, and exciting
-                adventures! Perfect for curious minds.
-              </p>
-            </div>
-          </div>
-
-          <!-- Featured Podcasts -->
-          <div class="featured-podcasts">
-            <h2 class="category-title">Featured Podcasts</h2>
-
-            <div class="podcast-player">
-              <div class="player-header">
-                <div class="podcast-art">
-                  <img
-                    src="https://i.ytimg.com/vi/2m5nWp5oJ0Y/hqdefault.jpg"
-                    alt="Story Time"
-                    id="current-podcast-art"
-                  />
-                  <div class="audio-waves">
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                  </div>
-                </div>
-                <div class="podcast-info">
-                  <h3 id="current-podcast-title">Adventure Stories</h3>
-                  <p id="current-podcast-series">Story Time with Annie</p>
-                  <div class="episode-info">
-                    <span>Episode 12: The Magic Forest</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="player-controls">
-                <audio id="podcast-player" controls>
-                  Your browser does not support the audio element.
-                </audio>
-                <div class="custom-controls">
-                  <button class="control-btn" id="rewind-btn">
-                    <i class="fas fa-backward"></i>
-                  </button>
-                  <button class="control-btn play-btn" id="play-podcast-btn">
-                    <i class="fas fa-play" id="play-podcast-icon"></i>
-                  </button>
-                  <button class="control-btn" id="forward-btn">
-                    <i class="fas fa-forward"></i>
-                  </button>
-                </div>
-                <div class="playback-speed">
-                  <span>Speed:</span>
-                  <select id="speed-select">
-                    <option value="0.75">0.75x</option>
-                    <option value="1" selected>1x</option>
-                    <option value="1.25">1.25x</option>
-                    <option value="1.5">1.5x</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="progress-container">
-                <span id="current-podcast-time">0:00</span>
-                <div class="progress-bar">
-                  <div class="progress-fill" id="podcast-progress-fill"></div>
-                </div>
-                <span id="total-podcast-time">0:00</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Podcasts Library -->
-          <div class="podcasts-library">
-            <h2 class="category-title">Podcast Library</h2>
-
-            <div class="podcasts-grid">
-              <div
-                class="podcast-card"
-                data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-                data-title="Adventure Stories"
-                data-series="Story Time with Annie"
-                data-episode="Episode 12: The Magic Forest"
-                data-image="https://i.ytimg.com/vi/2m5nWp5oJ0Y/hqdefault.jpg"
-              >
-                <div class="podcast-image">
-                  <img
-                    src="https://i.ytimg.com/vi/2m5nWp5oJ0Y/hqdefault.jpg"
-                    alt="Adventure Stories"
-                  />
-                  <div class="play-overlay">
-                    <i class="fas fa-play-circle"></i>
-                  </div>
-                </div>
-                <div class="podcast-content">
-                  <div class="podcast-badge">New</div>
-                  <h3>Adventure Stories</h3>
-                  <p class="series">Story Time with Annie</p>
-                  <p class="episode">Episode 12: The Magic Forest</p>
-                  <p class="description">
-                    Join Annie on a magical journey through the enchanted forest
-                    where anything can happen!
-                  </p>
-                  <div class="podcast-meta">
-                    <span><i class="fas fa-clock"></i> 15 mins</span>
-                    <span><i class="fas fa-calendar"></i> 2 days ago</span>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                class="podcast-card"
-                data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-                data-title="Science Explorers"
-                data-series="Curious Kids"
-                data-episode="Episode 8: Space Adventure"
-                data-image="https://i.ytimg.com/vi/6cK2knQVjWw/hqdefault.jpg"
-              >
-                <div class="podcast-image">
-                  <img
-                    src="https://i.ytimg.com/vi/6cK2knQVjWw/hqdefault.jpg"
-                    alt="Science Explorers"
-                  />
-                  <div class="play-overlay">
-                    <i class="fas fa-play-circle"></i>
-                  </div>
-                </div>
-                <div class="podcast-content">
-                  <h3>Science Explorers</h3>
-                  <p class="series">Curious Kids</p>
-                  <p class="episode">Episode 8: Space Adventure</p>
-                  <p class="description">
-                    Blast off into space and learn about planets, stars, and
-                    galaxies in this exciting episode!
-                  </p>
-                  <div class="podcast-meta">
-                    <span><i class="fas fa-clock"></i> 18 mins</span>
-                    <span><i class="fas fa-calendar"></i> 1 week ago</span>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                class="podcast-card"
-                data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
-                data-title="Animal Friends"
-                data-series="Wildlife Wonders"
-                data-episode="Episode 5: Jungle Safari"
-                data-image="https://i.ytimg.com/vi/dL2L0a7pJ4Y/hqdefault.jpg"
-              >
-                <div class="podcast-image">
-                  <img
-                    src="https://i.ytimg.com/vi/dL2L0a7pJ4Y/hqdefault.jpg"
-                    alt="Animal Friends"
-                  />
-                  <div class="play-overlay">
-                    <i class="fas fa-play-circle"></i>
-                  </div>
-                </div>
-                <div class="podcast-content">
-                  <div class="podcast-badge">Popular</div>
-                  <h3>Animal Friends</h3>
-                  <p class="series">Wildlife Wonders</p>
-                  <p class="episode">Episode 5: Jungle Safari</p>
-                  <p class="description">
-                    Meet amazing jungle animals and learn about their habitats
-                    and behaviors.
-                  </p>
-                  <div class="podcast-meta">
-                    <span><i class="fas fa-clock"></i> 12 mins</span>
-                    <span><i class="fas fa-calendar"></i> 2 weeks ago</span>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                class="podcast-card"
-                data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
-                data-title="History Heroes"
-                data-series="Time Travelers"
-                data-episode="Episode 3: Ancient Egypt"
-                data-image="https://i.ytimg.com/vi/4ZpkRAcgws4/hqdefault.jpg"
-              >
-                <div class="podcast-image">
-                  <img
-                    src="https://i.ytimg.com/vi/4ZpkRAcgws4/hqdefault.jpg"
-                    alt="History Heroes"
-                  />
-                  <div class="play-overlay">
-                    <i class="fas fa-play-circle"></i>
-                  </div>
-                </div>
-                <div class="podcast-content">
-                  <h3>History Heroes</h3>
-                  <p class="series">Time Travelers</p>
-                  <p class="episode">Episode 3: Ancient Egypt</p>
-                  <p class="description">
-                    Travel back in time to discover the secrets of pyramids,
-                    pharaohs, and mummies!
-                  </p>
-                  <div class="podcast-meta">
-                    <span><i class="fas fa-clock"></i> 20 mins</span>
-                    <span><i class="fas fa-calendar"></i> 3 weeks ago</span>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                class="podcast-card"
-                data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
-                data-title="Mythical Tales"
-                data-series="Fantasy World"
-                data-episode="Episode 7: Dragon's Lair"
-                data-image="https://i.ytimg.com/vi/caB4X-Sn-vg/hqdefault.jpg"
-              >
-                <div class="podcast-image">
-                  <img
-                    src="https://i.ytimg.com/vi/caB4X-Sn-vg/hqdefault.jpg"
-                    alt="Mythical Tales"
-                  />
-                  <div class="play-overlay">
-                    <i class="fas fa-play-circle"></i>
-                  </div>
-                </div>
-                <div class="podcast-content">
-                  <h3>Mythical Tales</h3>
-                  <p class="series">Fantasy World</p>
-                  <p class="episode">Episode 7: Dragon's Lair</p>
-                  <p class="description">
-                    Enter a world of magic, dragons, and brave knights in this
-                    thrilling fantasy adventure.
-                  </p>
-                  <div class="podcast-meta">
-                    <span><i class="fas fa-clock"></i> 22 mins</span>
-                    <span><i class="fas fa-calendar"></i> 1 month ago</span>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                class="podcast-card"
-                data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
-                data-title="Super Scientists"
-                data-series="Discovery Club"
-                data-episode="Episode 4: Amazing Experiments"
-                data-image="https://i.ytimg.com/vi/1aU5a4qYFxY/hqdefault.jpg"
-              >
-                <div class="podcast-image">
-                  <img
-                    src="https://i.ytimg.com/vi/1aU5a4qYFxY/hqdefault.jpg"
-                    alt="Super Scientists"
-                  />
-                  <div class="play-overlay">
-                    <i class="fas fa-play-circle"></i>
-                  </div>
-                </div>
-                <div class="podcast-content">
-                  <div class="podcast-badge">Featured</div>
-                  <h3>Super Scientists</h3>
-                  <p class="series">Discovery Club</p>
-                  <p class="episode">Episode 4: Amazing Experiments</p>
-                  <p class="description">
-                    Join the Discovery Club for fun and safe experiments you can
-                    try at home!
-                  </p>
-                  <div class="podcast-meta">
-                    <span><i class="fas fa-clock"></i> 16 mins</span>
-                    <span><i class="fas fa-calendar"></i> 1 month ago</span>
-                  </div>
+      <!-- Live Narrator Player -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-card hp-reveal is-visible">
+            <div class="pod-player">
+              <div class="pod-cover" id="pod-emoji" aria-hidden="true">🌲</div>
+              <div>
+                <span class="hp-badge hp-badge-iris" id="pod-cat">Stories</span>
+                <h2 style="font-size:1.5rem;margin:0.35rem 0 0.25rem" id="pod-title">The Whispering Mango Tree</h2>
+                <p style="margin:0 0 0.85rem;color:var(--text-muted);font-size:0.9rem" id="pod-sub">Episode 1 · Bedtime Calm</p>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                  <button type="button" class="hp-btn hp-btn-primary" id="pod-play">▶ <span data-en="Listen Story" data-hi="कहानी सुनें">Listen Story</span></button>
+                  <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="pod-stop">⏹ <span data-en="Stop" data-hi="रोकें">Stop</span></button>
+                  <label style="font-size:0.85rem;font-weight:700;display:inline-flex;align-items:center;gap:6px">
+                    <span data-en="Speed:" data-hi="गति:">Speed:</span>
+                    <select id="pod-speed" class="hp-select" style="width:auto;padding:0.4rem 0.65rem">
+                      <option value="0.8">0.8x</option>
+                      <option value="0.95" selected>1x</option>
+                      <option value="1.15">1.15x</option>
+                      <option value="1.3">1.3x</option>
+                    </select>
+                  </label>
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- Podcast Categories -->
-          <div class="categories-section">
-            <h2 class="category-title">Categories</h2>
-
-            <div class="categories-grid">
-              <div class="category-card" data-category="stories">
-                <div class="category-icon">
-                  <i class="fas fa-book"></i>
-                </div>
-                <h3>Stories</h3>
-                <p>Adventure, fantasy, and bedtime stories</p>
-              </div>
-
-              <div class="category-card" data-category="science">
-                <div class="category-icon">
-                  <i class="fas fa-flask"></i>
-                </div>
-                <h3>Science</h3>
-                <p>Experiments, space, and nature</p>
-              </div>
-
-              <div class="category-card" data-category="history">
-                <div class="category-icon">
-                  <i class="fas fa-landmark"></i>
-                </div>
-                <h3>History</h3>
-                <p>Ancient civilizations and famous people</p>
-              </div>
-
-              <div class="category-card" data-category="funny">
-                <div class="category-icon">
-                  <i class="fas fa-laugh"></i>
-                </div>
-                <h3>Funny</h3>
-                <p>Jokes, riddles, and silly stories</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Subscribe Section -->
-          <div class="subscribe-section">
-            <h2 class="category-title">Never Miss an Episode</h2>
-
-            <div class="subscribe-card">
-              <div class="subscribe-content">
-                <h3>Subscribe to Updates</h3>
-                <p>Get notified when new episodes are released!</p>
-                <form class="subscribe-form">
-                  <div class="field has-addons">
-                    <div class="control">
-                      <input
-                        class="input"
-                        type="email"
-                        placeholder="Your email address"
-                        required
-                      />
-                    </div>
-                    <div class="control">
-                      <button type="submit" class="button is-primary">
-                        Subscribe
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              </div>
-              <div class="subscribe-image">
-                <i class="fas fa-podcast"></i>
-              </div>
-            </div>
+            <div class="pod-script" id="pod-script"></div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <footer class="playful-footer">
-      <div class="footer-background">
-        <div class="footer-bubbles" id="footerBubbles"></div>
-        <div class="footer-rainbow"></div>
-      </div>
-
-      <div class="footer-content">
-        <div class="footer-logo">
-          <a href="index.html">
-            <img
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle-footer"></span>
-          </a>
+      <!-- Filterable Story Library -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-pills" role="group">
+            <button type="button" class="hp-pill is-active" data-pcat="all" data-i18n="common.all">All</button>
+            <button type="button" class="hp-pill" data-pcat="calm" data-en="Calm & Bedtime" data-hi="शांत और नींद">Calm &amp; Bedtime</button>
+            <button type="button" class="hp-pill" data-pcat="courage" data-en="Courage" data-hi="साहस">Courage</button>
+            <button type="button" class="hp-pill" data-pcat="science" data-en="Wonder & Science" data-hi="विज्ञान व रोचक">Wonder &amp; Science</button>
+            <button type="button" class="hp-pill" data-pcat="kindness" data-en="Kindness" data-hi="दयालुता">Kindness</button>
+          </div>
+          <div class="hp-grid hp-grid-3" id="pod-grid"></div>
         </div>
+      </section>
 
-        <div class="footer-links">
-          <a href="index.html" class="footer-link">
-            <span class="link-icon">🏠</span>
-            <span class="link-text">Home</span>
-          </a>
-          <a href="insights.html" class="footer-link">
-            <span class="link-icon">💡</span>
-            <span class="link-text">Insights</span>
-          </a>
-          <a href="activities.html" class="footer-link">
-            <span class="link-icon">🎯</span>
-            <span class="link-text">Activities</span>
-          </a>
-          <a href="quotes.html" class="footer-link">
-            <span class="link-icon">🗣️</span>
-            <span class="link-text">Quotes</span>
-          </a>
-          <a href="tips.html" class="footer-link">
-            <span class="link-icon">💎</span>
-            <span class="link-text">Tips</span>
-          </a>
+      <!-- Local Reminder Signup -->
+      <section class="hp-section-sm">
+        <div class="hp-container" style="max-width:680px">
+          <div class="hp-card text-center hp-reveal">
+            <h2 style="font-size:1.45rem" data-en="Save a Story Reminder" data-hi="नई कहानी की पसंद सहेजें">Save a Story Reminder</h2>
+            <p style="font-size:0.9rem" data-en="Tell us your favorite theme — saved locally in your browser." data-hi="अपनी पसंदीदा कहानी श्रेणी बताएँ — केवल आपके ब्राउज़र में सहेजी जाएगी।">Tell us your favorite theme — saved locally in your browser.</p>
+            <form id="pod-sub-form" style="display:flex;gap:8px;max-width:440px;margin:0 auto;flex-wrap:wrap">
+              <input class="hp-input" type="email" required style="flex:1;min-width:200px" data-ph-en="Your email address" data-ph-hi="आपका ईमेल पता" placeholder="Your email address" />
+              <button type="submit" class="hp-btn hp-btn-primary" data-en="Subscribe" data-hi="जुड़ें">Subscribe</button>
+            </form>
+          </div>
         </div>
+      </section>
+    </main>
 
-        <div class="footer-info">
-          <p class="footer-team">
-            <strong>Team Captivators</strong>
-            <br />
-            <a href="http://www.avcoe.org/">
-              Amrutvahini College of Engineering
-            </a>
-            <br />
-            Sangamner, Maharashtra
-          </p>
-        </div>
-      </div>
-    </footer>
+    <div id="hp-footer-mount"></div>
 
-    <script src="script/navbar.js"></script>
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const EPISODES = [
+          {
+            id: 0, cat: 'calm', icon: '🌳', dur: '2 min',
+            titleEn: 'The Whispering Mango Tree', titleHi: 'गुनगुनाता आम का पेड़',
+            subEn: 'Episode 1 · Bedtime Calm', subHi: 'एपिसोड 1 · नींद और शांति',
+            bodyEn: 'At the edge of a quiet village stood an old mango tree. Whenever a child sat under its shade feeling worried, the breeze rustled its leaves in a slow rhythm: breathe in softly, feel the cool shade on your shoulders, and breathe out like drifting leaves. Before long, every worry floated far away across the golden fields, leaving behind a peaceful smile.',
+            bodyHi: 'एक शांत गाँव के किनारे एक पुराना आम का पेड़ था। जब भी कोई बच्चा चिंता में उसकी छाँव में बैठता, हवा पत्तों को धीरे से हिलाकर कहती: गहरी साँस लो, ठंडी छाँव को महसूस करो, और पत्तों की तरह सारी चिंताएँ हवा में छोड़ दो। कुछ ही पलों में उसका मन हल्का हो जाता और चेहरे पर प्यारी मुस्कान आ जाती।'
+          },
+          {
+            id: 1, cat: 'courage', icon: '🦋', dur: '2 min',
+            titleEn: 'Meera & the First Flight', titleHi: 'मीरा और पहली उड़ान',
+            subEn: 'Episode 2 · Inner Courage', subHi: 'एपिसोड 2 · आत्मविश्वास',
+            bodyEn: 'Little blue butterfly Meera felt nervous before crossing the garden wall. Her friend Sparrow chirped softly: You do not need to cross the whole sky today, just lift up to the very next flower! Meera tried one small flutter, then another, and discovered that courage grows every time we take one tiny brave step.',
+            bodyHi: 'नन्हीं नीली तितली मीरा बगीचे की दीवार पार करने से डर रही थी। उसकी दोस्त चिड़िया ने कहा: आज पूरा आसमान नहीं, बस अगले फूल तक उड़ो! मीरा ने एक छोटी उड़ान भरी, फिर दूसरी, और उसने जाना कि हर छोटे साहसी कदम से हिम्मत बढ़ती है।'
+          },
+          {
+            id: 2, cat: 'science', icon: '🌟', dur: '2 min',
+            titleEn: 'Why Stars Twinkle at Night', titleHi: 'रात में तारे क्यों टिमटिमाते हैं?',
+            subEn: 'Episode 3 · Curious Minds', subHi: 'एपिसोड 3 · विज्ञान की बात',
+            bodyEn: 'High above the clouds, starlight travels millions of miles across quiet space. Just as it reaches Earth, moving ribbons of warm and cool air gently bend the light, making stars dance and twinkle! Next time your thoughts race at night, picture yourself floating under those steady, bright stars.',
+            bodyHi: 'बादलों के बहुत ऊपर तारों की रोशनी अंतरिक्ष में लाखों मील का सफ़र करती है। जब वह पृथ्वी की हवा से गुज़रती है, तो गर्म और ठंडी हवा की परतें रोशनी को थोड़ा मोड़ देती हैं, जिससे तारे टिमटिमाते दिखते हैं!'
+          },
+          {
+            id: 3, cat: 'kindness', icon: '💛', dur: '2 min',
+            titleEn: 'The Pebble of Kindness', titleHi: 'दयालुता का कंकड़',
+            subEn: 'Episode 4 · Friendship', subHi: 'एपिसोड 4 · मित्रता',
+            bodyEn: 'Rohan painted a tiny yellow sun on a smooth pebble and placed it on a classmate’s desk who looked quiet that day. That simple smile sparked a chain — by Friday, twelve painted pebbles brightened desks all around the school! One kind gesture travels further than we ever imagine.',
+            bodyHi: 'रोहन ने एक चिकने कंकड़ पर छोटा-सा पीला सूरज बनाया और उस दोस्त की मेज़ पर रख दिया जो उस दिन उदास था। शुक्रवार तक बारह ऐसे मुस्कुराते कंकड़ पूरे स्कूल की कक्षाओं को रोशन कर रहे थे! एक छोटी दयालुता बहुत दूर तक खुशी फैलाती है।'
+          },
+          {
+            id: 4, cat: 'calm', icon: '☁️', dur: '2 min',
+            titleEn: 'Cloud Watching Train', titleHi: 'बादलों की रेलगाड़ी',
+            subEn: 'Episode 5 · Worry Release', subHi: 'एपिसोड 5 · तनाव मुक्ति',
+            bodyEn: 'Imagine lying on soft green grass watching fluffy white clouds glide slowly past. Each time a heavy thought arrives, place it gently on a passing cloud like a tiny paper boat and watch it drift toward the horizon. The clear blue sky is always still there, calm and wide.',
+            bodyHi: 'कल्पना करें कि आप हरी घास पर लेटे हैं और सफ़ेद बादल धीरे-धीरे गुज़र रहे हैं। हर भारी विचार को एक कागज़ की नाव की तरह बादल पर रख दें और उसे दूर जाते देखें। नीला शांत आसमान हमेशा वहीं रहता है।'
+          },
+          {
+            id: 5, cat: 'courage', icon: '🐢', dur: '2 min',
+            titleEn: 'Slow Steps Win the Day', titleHi: 'धीमे कदम भी जीतते हैं',
+            subEn: 'Episode 6 · Patience', subHi: 'एपिसोड 6 · धैर्य',
+            bodyEn: 'When everyone rushed through homework, gentle turtle Kabir paused for three deep breaths and worked one tiny question at a time. He finished calm, proud, and ready to play! Going at your own steady pace is not falling behind — it is smart self-care.',
+            bodyHi: 'जब सब जल्दी-जल्दी होमवर्क कर रहे थे, कछुआ कबीर ने तीन गहरी साँसें लीं और एक-एक प्रश्न शांति से हल किया। वह खुश और तनावमुक्त होकर खेलने निकला! अपनी गति से आगे बढ़ना समझदारी है।'
+          }
+        ];
 
-    <script src="script/podcasts.js"></script>
+        let active = 0;
+        let filterCat = 'all';
+        const lang = () => window.HappitudeI18n.getLang();
+
+        function renderPlayer() {
+          const ep = EPISODES[active];
+          document.getElementById('pod-emoji').textContent = ep.icon;
+          document.getElementById('pod-cat').textContent = ep.cat.toUpperCase() + ' · ' + ep.dur;
+          document.getElementById('pod-title').textContent = lang() === 'hi' ? ep.titleHi : ep.titleEn;
+          document.getElementById('pod-sub').textContent = lang() === 'hi' ? ep.subHi : ep.subEn;
+          document.getElementById('pod-script').textContent = lang() === 'hi' ? ep.bodyHi : ep.bodyEn;
+        }
+        function renderGrid() {
+          const list = EPISODES.filter((e) => filterCat === 'all' || e.cat === filterCat);
+          document.getElementById('pod-grid').innerHTML = list.map((ep) => `
+            <article class="hp-card pod-card ${ep.id === active ? 'is-playing' : ''}" data-ep="${ep.id}" data-tilt data-tilt-max="6">
+              <div style="font-size:2.4rem;margin-bottom:0.5rem">${ep.icon}</div>
+              <span class="hp-badge mb-1" style="align-self:flex-start">${ep.cat} · ${ep.dur}</span>
+              <h3 style="font-size:1.18rem;margin:0.2rem 0">${lang() === 'hi' ? ep.titleHi : ep.titleEn}</h3>
+              <p style="font-size:0.86rem;color:var(--text-muted);flex:1">${lang() === 'hi' ? ep.subHi : ep.subEn}</p>
+              <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm">▶ ${lang() === 'hi' ? 'चलाएँ' : 'Play Story'}</button>
+            </article>
+          `).join('');
+          document.querySelectorAll('[data-ep]').forEach((card) => card.addEventListener('click', () => {
+            active = Number(card.dataset.ep);
+            renderPlayer(); renderGrid();
+            playCurrent();
+          }));
+          window.Happitude3D?.initTilt();
+        }
+        function playCurrent() {
+          if (!('speechSynthesis' in window)) {
+            window.HappitudeCore?.toast('Read aloud unavailable in this browser.', 'warning');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const ep = EPISODES[active];
+          const utt = new SpeechSynthesisUtterance(lang() === 'hi' ? ep.bodyHi : ep.bodyEn);
+          utt.lang = lang() === 'hi' ? 'hi-IN' : 'en-IN';
+          utt.rate = Number(document.getElementById('pod-speed').value) || 0.95;
+          window.speechSynthesis.speak(utt);
+          window.HappitudeCore?.addXP(5, 'Listened to a calming story!', 'एक शांत कहानी सुनने के लिए!');
+        }
+        document.getElementById('pod-play').addEventListener('click', playCurrent);
+        document.getElementById('pod-stop').addEventListener('click', () => window.speechSynthesis?.cancel());
+        document.querySelectorAll('[data-pcat]').forEach((b) => b.addEventListener('click', () => {
+          filterCat = b.dataset.pcat;
+          document.querySelectorAll('[data-pcat]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          renderGrid();
+        }));
+        document.getElementById('pod-sub-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = e.target.querySelector('input').value;
+          window.HappitudeCore.writeStore('happitude_podcast_sub', email);
+          window.HappitudeCore.toast(lang() === 'hi' ? 'आपकी पसंद ब्राउज़र में सहेज ली गई!' : 'Saved locally! You are subscribed to new stories.', 'success');
+          e.target.reset();
+        });
+        renderPlayer(); renderGrid();
+        document.addEventListener('happitude:langchange', () => { renderPlayer(); renderGrid(); });
+      })();
+    </script>
   </body>
 </html>

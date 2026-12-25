@@ -1,5 +1,13 @@
+/* ==========================================================================
+   HAPPITUDE ANALYTICS & INSIGHTS CONTROLLER v2.0 (Chart.js v4)
+   - Reads live anonymized Firebase average/state & average/school
+   - Graceful offline sample fallback clearly badged
+   - 5 chart styles, 4 palettes, dark-mode reactive, searchable/sortable table
+   - PNG download & CSV export
+   ========================================================================== */
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.9.2/firebase-app.js";
-import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/9.9.2/firebase-database.js"
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/9.9.2/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDRHTl7hx5umlfi2HFnXt2kCDbNZPCw4iI",
@@ -11,211 +19,231 @@ const firebaseConfig = {
   databaseURL: "https://happiness-f3909-default-rtdb.firebaseio.com/"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const database = getDatabase(app);
-const resultRef = ref(database, 'average/state');
-const cityRef = ref(database, 'average/school');
-var myChart = null;
-
-// Color palettes
-const colorThemes = {
-  vibrant: ["#FF595E", "#FFCA3A", "#8AC926", "#1982C4", "#6A4C93", "#F15BB5", "#00BBF9", "#00F5D4", "#FE5E41", "#9C89B8", "#F0A6CA", "#EFC3E6", "#B9FAF8", "#C9E4DE", "#FDFFB6", "#CAFFBF", "#9BF6FF", "#A0C4FF", "#FFADAD", "#FFD6A5"],
-  pastel: ["#FFCDB2", "#FFB4A2", "#E5989B", "#B5838D", "#6D6875", "#FDC5F5", "#F7A6F5", "#F587F5", "#E172E8", "#B15FCC", "#A8D5BA", "#89C2D9", "#61A5C2", "#468FAF", "#2C7DA0", "#FDFFB6", "#CAFFBF", "#9BF6FF", "#A0C4FF", "#FFD6A5"],
-  mono: ["#F8F9FA", "#E9ECEF", "#DEE2E6", "#CED4DA", "#ADB5BD", "#6C757D", "#495057", "#343A40", "#212529", "#000000"],
-  warm: ["#FF9F1C", "#FFBF69", "#F94144", "#F3722C", "#F8961E", "#F9C74F", "#90BE6D", "#43AA8B", "#4D908E", "#577590"],
-  cool: ["#0077B6", "#00B4D8", "#90E0EF", "#CAF0F8", "#03045E", "#023E8A", "#0096C7", "#48CAE4", "#ADE8F4", "#CAF0F8"]
+const PALETTES = {
+  aurora: ['#0ea5e9', '#10b981', '#7c3aed', '#f59e0b', '#f43f5e', '#06b6d4', '#8b5cf6', '#ec4899', '#34d399', '#fbbf24'],
+  pastel: ['#7dd3fc', '#6ee7b7', '#c4b5fd', '#fde68a', '#fda4af', '#67e8f9', '#a5b4fc', '#f9a8d4', '#bef264', '#fed7aa'],
+  ocean: ['#0369a1', '#0284c7', '#0ea5e9', '#38bdf8', '#06b6d4', '#0891b2', '#0d9488', '#14b8a6', '#2dd4bf', '#67e8f9'],
+  sunset: ['#f43f5e', '#fb7185', '#f97316', '#fb923c', '#f59e0b', '#fbbf24', '#ec4899', '#a855f7', '#e11d48', '#ea580c']
 };
 
-// Initialize the page
-function initPage() {
-  // Initialize dropdowns
-  const selectData = $("#select-data");
-  selectData.append(`<option value="score">Average Score</option>`);
-  selectData.append(`<option value="users">User Count</option>`);
-  selectData.append(`<option value="city">City Data</option>`);
+const SAMPLE_STATE = {
+  Maharashtra: { averageScore: 78.4, totalUsers: 42 },
+  Karnataka: { averageScore: 76.2, totalUsers: 28 },
+  Kerala: { averageScore: 81.5, totalUsers: 19 },
+  Gujarat: { averageScore: 74.8, totalUsers: 23 },
+  Delhi: { averageScore: 71.3, totalUsers: 25 },
+  Rajasthan: { averageScore: 73.1, totalUsers: 16 },
+  'Tamil Nadu': { averageScore: 77.6, totalUsers: 22 }
+};
+const SAMPLE_SCHOOL = {
+  'AVCOE Sangamner': { averageScore: 82.0, totalUsers: 18 },
+  'Green Valley Public': { averageScore: 76.5, totalUsers: 14 },
+  'Sahyadri Vidyalaya': { averageScore: 79.2, totalUsers: 12 },
+  'Sunrise Academy': { averageScore: 73.8, totalUsers: 10 },
+  'Lotus International': { averageScore: 80.1, totalUsers: 15 }
+};
 
-  const selectChart = $("#select-chart");
-  selectChart.append(`<option value="bar">Bar Chart</option>`);
-  selectChart.append(`<option value="line">Line Chart</option>`);
-  selectChart.append(`<option value="pie">Pie Chart</option>`);
+let stateCache = null;
+let schoolCache = null;
+let isLive = false;
+let chart = null;
+let currentRows = [];
+let sortBy = 'value';
+let sortDir = -1;
 
-  // Add animations to elements
-  $(".insights-header").addClass("fade-in");
-  $(".notification").addClass("slide-in");
-  
-  // Set default selections
-  $("#select-data").val("score");
-  $("#select-chart").val("bar");
-  representData("score", "bar", "vibrant");
+const getLang = () => (window.HappitudeI18n ? window.HappitudeI18n.getLang() : 'en');
+
+async function loadAllData() {
+  const badge = document.getElementById('ins-source-badge');
+  try {
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const [sSnap, scSnap] = await Promise.race([
+      Promise.all([get(ref(db, 'average/state')), get(ref(db, 'average/school'))]),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000))
+    ]);
+    const st = sSnap && sSnap.val();
+    const sc = scSnap && scSnap.val();
+    if (st && typeof st === 'object' && Object.keys(st).length) {
+      stateCache = st;
+      schoolCache = (sc && typeof sc === 'object' && Object.keys(sc).length) ? sc : SAMPLE_SCHOOL;
+      isLive = true;
+      updateSourceBadge();
+      renderView();
+      return;
+    }
+  } catch { /* fallback below */ }
+  stateCache = SAMPLE_STATE;
+  schoolCache = SAMPLE_SCHOOL;
+  isLive = false;
+  updateSourceBadge();
+  renderView();
 }
 
-// To detect change in data dropdown
-$(document).on("change", "#select-data, #select-chart, #select-theme", function() {
-  const optionData = $("#select-data").find("option:selected");
-  const optionChart = $("#select-chart").find("option:selected");
-  const optionTheme = $("#select-theme").find("option:selected");
-  const isDefault = optionData.attr("data-default") !== undefined;
-
-  if (isDefault) {
-    return;
+function updateSourceBadge() {
+  const badge = document.getElementById('ins-source-badge');
+  if (!badge) return;
+  const lang = getLang();
+  if (isLive) {
+    badge.className = 'hp-badge hp-badge-mint';
+    badge.textContent = lang === 'hi' ? '● लाइव Firebase डेटा' : '● Live Firebase Data';
+  } else {
+    badge.className = 'hp-badge hp-badge-sun';
+    badge.textContent = lang === 'hi' ? 'ऑफ़लाइन सैंपल डेटा (पूर्वावलोकन)' : 'Offline Sample Preview';
   }
+}
 
-  const data = optionData.val();
-  const chart = optionChart.val();
-  const theme = optionTheme.val();
-  representData(data, chart, theme);
-});
+function buildRows(metric) {
+  const src = metric === 'school' ? schoolCache : stateCache;
+  if (!src) return [];
+  return Object.entries(src)
+    .filter(([, v]) => v && typeof v === 'object')
+    .map(([label, v]) => ({
+      label,
+      value: Number(metric === 'users' ? v.totalUsers : v.averageScore) || 0
+    }))
+    .filter((r) => !isNaN(r.value));
+}
 
-// Download chart functionality
-$(document).on("click", "#download-chart", function() {
-  if (myChart) {
-    const downloadLink = document.createElement('a');
-    downloadLink.href = myChart.toBase64Image();
-    downloadLink.download = 'happiness-chart.png';
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-    document.body.removeChild(downloadLink);
-    
-    // Add feedback animation
-    $(this).addClass('is-loading');
-    setTimeout(() => {
-      $(this).removeClass('is-loading');
-    }, 1000);
-  }
-});
+function renderChart(rows, type, paletteKey) {
+  const canvas = document.getElementById('myChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  if (chart) chart.destroy();
 
-function createChart(xValues, yValues, colors, type) {
-  if(myChart){
-    myChart.destroy();
-  }
-  
-  // Add animation to chart container
-  $(".chart-container").addClass("pulse");
-  setTimeout(() => {
-    $(".chart-container").removeClass("pulse");
-  }, 500);
-  
-  // Update chart info
-  updateChartInfo(xValues, yValues);
-  
-  myChart = new Chart("myChart", {
-    type: type,
+  const colors = PALETTES[paletteKey] || PALETTES.aurora;
+  const bg = rows.map((_, i) => colors[i % colors.length] + (type === 'line' ? '33' : 'DD'));
+  const border = rows.map((_, i) => colors[i % colors.length]);
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const tickCol = dark ? '#cbd5e1' : '#334155';
+  const gridCol = dark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.08)';
+  const isRadial = ['doughnut', 'polarArea', 'radar'].includes(type);
+  const lang = getLang();
+  const metric = document.getElementById('select-data').value;
+  const labelName = metric === 'users'
+    ? (lang === 'hi' ? 'प्रतिभागी' : 'Participants')
+    : (lang === 'hi' ? 'औसत खुशी स्कोर' : 'Avg Happiness Score');
+
+  chart = new Chart(canvas, {
+    type,
     data: {
-      labels: xValues,
+      labels: rows.map((r) => r.label),
       datasets: [{
-        backgroundColor: colors,
-        data: yValues,
-        borderColor: type === 'line' ? '#48c78e' : '',
-        borderWidth: type === 'line' ? 3 : 0,
-        hoverBackgroundColor: colors.map(color => color + 'DD'),
-        hoverBorderColor: '#000',
-        hoverBorderWidth: 2
+        label: labelName,
+        data: rows.map((r) => Number(r.value.toFixed(2))),
+        backgroundColor: type === 'line' ? colors[0] + '26' : bg,
+        borderColor: type === 'line' ? colors[0] : (type === 'radar' ? colors[0] : border),
+        borderWidth: type === 'line' || type === 'radar' ? 3 : 1.5,
+        fill: type === 'line' || type === 'radar',
+        tension: 0.38,
+        borderRadius: type === 'bar' ? 10 : 0,
+        pointRadius: type === 'line' ? 5 : 3
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      legend: { display: false },
-      title: {
-        display: true,
-        text: "Happiness Report",
-        fontSize: 18,
-        fontColor: '#363636',
-        fontStyle: 'bold'
-      },
-      scales: {
-        yAxes: [{
-          ticks: {
-            beginAtZero: true,
-            fontColor: '#4a4a4a'
-          },
-          gridLines: {
-            color: 'rgba(0, 0, 0, 0.05)'
-          }
-        }],
-        xAxes: [{
-          ticks: {
-            fontColor: '#4a4a4a'
-          },
-          gridLines: {
-            color: 'rgba(0, 0, 0, 0.05)'
-          }
-        }]
-      },
-      animation: {
-        duration: 1000,
-        easing: 'easeOutQuart'
-      },
-      tooltips: {
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        titleFontSize: 14,
-        bodyFontSize: 14,
-        cornerRadius: 4,
-        callbacks: {
-          label: function(tooltipItem, data) {
-            return data.labels[tooltipItem.index] + ': ' + tooltipItem.yLabel;
-          }
+      plugins: {
+        legend: {
+          display: isRadial,
+          labels: { color: tickCol, font: { family: 'Plus Jakarta Sans, Noto Sans Devanagari, sans-serif', weight: '600' } }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(15, 23, 42, 0.9)',
+          padding: 12,
+          cornerRadius: 10
         }
-      }
+      },
+      scales: isRadial ? (type === 'radar' || type === 'polarArea' ? {
+        r: {
+          ticks: { color: tickCol, backdropColor: 'transparent' },
+          grid: { color: gridCol },
+          pointLabels: { color: tickCol }
+        }
+      } : {}) : {
+        y: { beginAtZero: true, ticks: { color: tickCol }, grid: { color: gridCol } },
+        x: { ticks: { color: tickCol }, grid: { display: false } }
+      },
+      animation: { duration: 700, easing: 'easeOutQuart' }
     }
   });
 }
 
-function updateChartInfo(labels, values) {
-  if (values && values.length > 0) {
-    $(".chart-info").removeClass("is-hidden");
-    
-    $("#data-points").text("Data Points: " + values.length);
-    $("#highest-value").text("Highest: " + Math.max(...values).toFixed(2));
-    $("#lowest-value").text("Lowest: " + Math.min(...values).toFixed(2));
-    
-    const sum = values.reduce((a, b) => a + b, 0);
-    const avg = (sum / values.length) || 0;
-    $("#average-value").text("Average: " + avg.toFixed(2));
-    
-    // Add animation to tags
-    $(".tag").addClass("tag-fade-in");
-  } else {
-    $(".chart-info").addClass("is-hidden");
-  }
+function renderKPIs(rows) {
+  const vals = rows.map((r) => r.value);
+  const count = vals.length;
+  const high = count ? Math.max(...vals) : 0;
+  const low = count ? Math.min(...vals) : 0;
+  const avg = count ? vals.reduce((a, b) => a + b, 0) / count : 0;
+  document.getElementById('kpi-count').textContent = String(count);
+  document.getElementById('kpi-high').textContent = high.toFixed(1);
+  document.getElementById('kpi-low').textContent = low.toFixed(1);
+  document.getElementById('kpi-avg').textContent = avg.toFixed(1);
 }
 
-function representData(data, ChartType, theme = 'vibrant') {
-  const colors = colorThemes[theme] || colorThemes.vibrant;
+function renderTable() {
+  const q = (document.getElementById('ins-search')?.value || '').trim().toLowerCase();
+  const tbody = document.getElementById('ins-tbody');
+  if (!tbody) return;
+  const filtered = currentRows
+    .filter((r) => r.label.toLowerCase().includes(q))
+    .sort((a, b) => sortBy === 'label' ? a.label.localeCompare(b.label) * sortDir : (a.value - b.value) * sortDir);
+  const maxVal = Math.max(...currentRows.map((r) => r.value), 1);
 
-  switch (data) {
-    case 'score':
-      get(resultRef).then((snap) => {
-        const average = snap.val();
-        const score = Object.values(average);
-        const averageScore = score.map(function (item) { return item["averageScore"]; });
-
-        createChart(Object.keys(average), score.map(function (item) { return item["averageScore"]; }), colors, ChartType);
-      });
-      break;
-    case 'users':
-      get(resultRef).then((snap) => {
-        const average = snap.val();
-        const score = Object.values(average);
-        const averageScore = score.map(function (item) { return item[""]; });
-
-        createChart(Object.keys(average), score.map(function (item) { return item["totalUsers"]; }), colors, ChartType);
-      });
-      break;
-    case 'city':
-      get(cityRef).then((snap) => {
-        const average = snap.val();
-        const score = Object.values(average);
-        const averageScore = score.map(function (item) { return item["averageScore"]; });
-
-        createChart(Object.keys(average), score.map(function (item) { return item["averageScore"]; }), colors, ChartType);
-      });
-      break;
-  }
+  tbody.innerHTML = filtered.map((r, i) => `
+    <tr>
+      <td><strong>${i + 1}</strong></td>
+      <td>${r.label}</td>
+      <td>
+        <strong>${r.value.toFixed(1)}</strong>
+        <span class="ins-bar-bg"><span class="ins-bar-fill" style="width:${Math.round((r.value / maxVal) * 100)}%"></span></span>
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="3" class="text-center">${getLang() === 'hi' ? 'कोई परिणाम नहीं मिला' : 'No matching entries'}</td></tr>`;
 }
 
-// Initialize when document is ready
-$(document).ready(function() {
-  initPage();
+function renderView() {
+  if (!stateCache) return;
+  const metric = document.getElementById('select-data').value;
+  const chartType = document.getElementById('select-chart').value;
+  const palette = document.getElementById('select-theme').value;
+  currentRows = buildRows(metric);
+  renderKPIs(currentRows);
+  renderChart(currentRows, chartType, palette);
+  renderTable();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadAllData();
+  ['select-data', 'select-chart', 'select-theme'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('change', renderView);
+  });
+  document.getElementById('ins-search')?.addEventListener('input', renderTable);
+  document.getElementById('sort-name')?.addEventListener('click', () => {
+    sortDir = sortBy === 'label' ? -sortDir : 1; sortBy = 'label'; renderTable();
+  });
+  document.getElementById('sort-val')?.addEventListener('click', () => {
+    sortDir = sortBy === 'value' ? -sortDir : -1; sortBy = 'value'; renderTable();
+  });
+  document.getElementById('download-chart')?.addEventListener('click', () => {
+    if (!chart) return;
+    const a = document.createElement('a');
+    a.href = chart.toBase64Image();
+    a.download = 'happitude-insights.png';
+    a.click();
+    window.HappitudeCore?.toast(getLang() === 'hi' ? 'चार्ट PNG डाउनलोड हो गया!' : 'Chart PNG downloaded!', 'success');
+  });
+  document.getElementById('export-csv')?.addEventListener('click', () => {
+    const csv = 'RegionOrSchool,Value\n' + currentRows.map((r) => `"${r.label.replace(/"/g, '""')}",${r.value.toFixed(2)}`).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'happitude-insights.csv'; a.click();
+    URL.revokeObjectURL(url);
+    window.HappitudeCore?.toast(getLang() === 'hi' ? 'CSV निर्यात हो गया!' : 'CSV exported!', 'success');
+  });
+  document.addEventListener('happitude:themechange', renderView);
+  document.addEventListener('happitude:langchange', () => {
+    updateSourceBadge();
+    renderView();
+  });
 });

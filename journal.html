@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Private Gratitude &amp; Reflection Journal — Happitude</title>
+    <meta name="description" content="A 100% browser-only, child-safe gratitude and reflection journal with guided bilingual (English & Hindi) prompts, search, mood tags, and print export. Never uploaded to any server." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/journal.html" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <style>
+      .j-prompt-box { padding: 0.9rem 1.15rem; border-radius: 14px; background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(124, 58, 237, 0.08)); border: 1px solid var(--border-strong); margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .j-entry { padding: 1.15rem 1.35rem; border-radius: 16px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); margin-bottom: 0.8rem; }
+      .j-entry h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
+    </style>
+  </head>
+
+  <body data-title-en="Private Gratitude Journal — Happitude" data-title-hi="निजी आभार डायरी — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
+
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.journal">Gratitude Journal</span>
+          </nav>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">🔒 <span data-en="Zero Upload · Stays Only on Your Device" data-hi="100% सुरक्षित · केवल आपके डिवाइस पर">Zero Upload · Stays Only on Your Device</span></div>
+            <h1 data-en="Private Gratitude Journal" data-hi="निजी आभार डायरी">Private Gratitude Journal</h1>
+            <p class="hp-lead" style="max-width:640px;margin:0 auto" data-en="Writing down three small good things rewires your brain for calm and hope. Your words never leave this browser." data-hi="तीन अच्छी बातें लिखना मन को शांत और आशावादी बनाता है। आपके शब्द कभी इस ब्राउज़र से बाहर नहीं जाते।">Writing down three small good things rewires your brain for calm and hope. Your words never leave this browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hp-section-sm">
+        <div class="hp-container" style="max-width:860px">
+          <div class="hp-card hp-reveal is-visible">
+            <div class="j-prompt-box">
+              <div>
+                <small style="font-weight:800;color:var(--text-accent);text-transform:uppercase" data-en="Guided Prompt" data-hi="आज का प्रश्न">Guided Prompt</small>
+                <div id="j-prompt-text" style="font-weight:700;font-size:1.05rem;margin-top:2px"></div>
+              </div>
+              <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="j-new-prompt">🎲 <span data-en="New Prompt" data-hi="नया प्रश्न">New Prompt</span></button>
+            </div>
+
+            <label class="hp-label" for="j-title" data-en="Entry Title (optional)" data-hi="शीर्षक (वैकल्पिक)">Entry Title (optional)</label>
+            <input type="text" id="j-title" class="hp-input mb-2" data-ph-en="e.g. A sunny afternoon walk" data-ph-hi="उदा. एक प्यारी शाम" placeholder="e.g. A sunny afternoon walk" />
+
+            <label class="hp-label" for="j-body" data-en="Your thoughts &amp; gratitude" data-hi="आपके विचार और आभार">Your thoughts &amp; gratitude</label>
+            <textarea id="j-body" class="hp-textarea mb-2" style="min-height:150px" data-ph-en="Write freely — nobody else can see this..." data-ph-hi="बिना झिझक लिखें — यह केवल आपके लिए है..." placeholder="Write freely — nobody else can see this..."></textarea>
+
+            <div class="flex-between">
+              <span style="font-size:0.84rem;color:var(--text-muted)" id="j-word-count">0 words</span>
+              <div style="display:flex;gap:8px">
+                <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" onclick="window.print()">🖨️ <span data-en="Print" data-hi="प्रिंट">Print</span></button>
+                <button type="button" class="hp-btn hp-btn-primary" id="j-save">💾 <span data-en="Save Entry" data-hi="डायरी सहेजें">Save Entry</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hp-card mt-3 hp-reveal">
+            <div class="flex-between mb-2">
+              <h2 style="font-size:1.35rem;margin:0" data-en="Past Entries" data-hi="पिछली प्रविष्टियाँ">Past Entries</h2>
+              <input type="search" id="j-search" class="hp-input" style="max-width:240px" data-ph-en="Search diary..." data-ph-hi="डायरी खोजें..." placeholder="Search diary..." />
+            </div>
+            <div id="j-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const PROMPTS = [
+          { en: 'What are 3 small things that made you smile today?', hi: 'आज ऐसी कौन-सी 3 छोटी बातें रहीं जिनसे आपको मुस्कान आई?' },
+          { en: 'Describe a proud moment from this week — no matter how small!', hi: 'इस सप्ताह के किसी ऐसे पल को लिखें जिस पर आपको गर्व हुआ!' },
+          { en: 'If you could thank one person right now, who would it be and why?', hi: 'यदि अभी आप किसी एक व्यक्ति को धन्यवाद देना चाहें, तो किसे और क्यों?' },
+          { en: 'What is one kind thing you can do for yourself tomorrow?', hi: 'कल आप अपने लिए कौन-सा एक प्यारा काम कर सकते हैं?' },
+          { en: 'Describe a place where you feel completely safe and peaceful.', hi: 'उस जगह का वर्णन करें जहाँ आपको सबसे ज़्यादा शांति महसूस होती है।' }
+        ];
+        let pIdx = 0;
+        const lang = () => window.HappitudeI18n.getLang();
+        const getEntries = () => window.HappitudeCore.readStore('happitude_journal', []);
+
+        const esc = (s) => (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        function renderPrompt() {
+          document.getElementById('j-prompt-text').textContent = lang() === 'hi' ? PROMPTS[pIdx].hi : PROMPTS[pIdx].en;
+        }
+        function renderList() {
+          const q = (document.getElementById('j-search').value || '').trim().toLowerCase();
+          const list = getEntries().filter((e) => !q || (e.title + ' ' + e.body).toLowerCase().includes(q));
+          const host = document.getElementById('j-list');
+          if (!list.length) {
+            host.innerHTML = `<p class="text-center" style="color:var(--text-muted);padding:1.5rem">${lang() === 'hi' ? 'अभी कोई प्रविष्टि नहीं — आज कुछ अच्छा लिखें!' : 'No entries yet — write your first gratitude note above!'}</p>`;
+            return;
+          }
+          host.innerHTML = list.map((e) => `
+            <article class="j-entry">
+              <div class="flex-between">
+                <h3>${esc(e.title || (lang() === 'hi' ? 'मेरी डायरी' : 'My Reflection'))}</h3>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <small style="color:var(--text-muted)">${esc(e.date)}</small>
+                  <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" data-del="${e.id}" aria-label="Delete entry">🗑️</button>
+                </div>
+              </div>
+              <p style="margin:0.3rem 0 0;white-space:pre-wrap">${esc(e.body)}</p>
+            </article>
+          `).join('');
+          host.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+            const next = getEntries().filter((x) => x.id !== Number(b.dataset.del));
+            window.HappitudeCore.writeStore('happitude_journal', next);
+            renderList();
+          }));
+        }
+
+        document.getElementById('j-body').addEventListener('input', (e) => {
+          const words = e.target.value.trim() ? e.target.value.trim().split(/\s+/).length : 0;
+          document.getElementById('j-word-count').textContent = `${words} ${lang() === 'hi' ? 'शब्द' : 'words'}`;
+        });
+        document.getElementById('j-new-prompt').addEventListener('click', () => { pIdx = (pIdx + 1) % PROMPTS.length; renderPrompt(); });
+        document.getElementById('j-search').addEventListener('input', renderList);
+        document.getElementById('j-save').addEventListener('click', () => {
+          const body = document.getElementById('j-body').value.trim();
+          if (!body) {
+            window.HappitudeCore.toast(lang() === 'hi' ? 'कृपया पहले कुछ लिखें!' : 'Please write a few words first!', 'warning');
+            return;
+          }
+          const entries = getEntries();
+          entries.unshift({
+            id: Date.now(),
+            date: new Date().toLocaleDateString(lang() === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+            title: document.getElementById('j-title').value.trim(),
+            body
+          });
+          window.HappitudeCore.writeStore('happitude_journal', entries);
+          document.getElementById('j-title').value = '';
+          document.getElementById('j-body').value = '';
+          document.getElementById('j-word-count').textContent = '0 words';
+          window.HappitudeCore.addXP(15, 'Saved a private gratitude reflection!', 'आभार डायरी में लिखने के लिए!');
+          window.HappitudeAudio?.playChime(528, 0.6, 0.09);
+          renderList();
+        });
+
+        renderPrompt(); renderList();
+        document.addEventListener('happitude:langchange', () => { renderPrompt(); renderList(); });
+      })();
+    </script>
+  </body>
+</html>

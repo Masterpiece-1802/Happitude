@@ -2,374 +2,193 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fun Activities</title>
+    <title>Wellness Activities Hub &amp; Fun Games — Happitude</title>
+    <meta name="description" content="Explore joyful wellness activities for kids and students: built-in mindful mini-games, web games, 3D meditation, yoga adventures, ambient sound studio, motivation badges, and narrated stories." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/activities.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/activities.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/activities.html?lang=hi" />
     <link rel="icon" type="image/png" href="images/logo.png" />
-    <link rel="stylesheet" href="style/activities.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    />
+    <link rel="manifest" href="manifest.webmanifest" />
 
-    <script
-      src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-      integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="
-      crossorigin="anonymous"
-    ></script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Wellness Activities Hub — Happitude" />
+    <meta property="og:description" content="Play mindful games, breathe in 3D, practice kids yoga, mix calming sounds, and explore audio stories." />
+    <meta property="og:url" content="https://happitude.pages.dev/activities.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:locale" content="en_IN" />
 
-    <link rel="stylesheet" href="style/navbar.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Happitude Wellness Activities Hub",
+      "url": "https://happitude.pages.dev/activities.html",
+      "description": "Curated collection of mindful games, meditation, yoga, motivation, ambient music, and audio stories for students.",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://happitude.pages.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Activities", "item": "https://happitude.pages.dev/activities.html" }
+        ]
+      }
+    }
+    </script>
+
+    <style>
+      .game-img { width: 100%; height: 185px; object-fit: cover; border-radius: 16px; margin-bottom: 1rem; }
+      .game-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.65rem 0 1rem; }
+      .arcade-banner {
+        display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.5rem; align-items: center;
+        padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: var(--radius-xl);
+        background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 55%, #10b981 100%);
+        color: #fff; box-shadow: 0 22px 50px -14px rgba(14, 165, 233, 0.45);
+      }
+      @media (max-width: 780px) { .arcade-banner { grid-template-columns: 1fr; text-align: center; } }
+    </style>
   </head>
 
-  <body>
-    <nav class="playful-navbar" role="navigation" aria-label="main navigation">
-      <div class="nav-background">
-        <div class="bubble-container" id="bubbleContainer"></div>
-        <div class="nav-rainbow"></div>
-      </div>
+  <body data-title-en="Wellness Activities Hub — Happitude" data-title-hi="वेलनेस गतिविधियाँ केंद्र — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
 
-      <div class="navbar-container">
-        <div class="navbar-brand">
-          <a class="navbar-item logo-container" href="index.html">
-            <img
-              class="nav-logo"
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle"></span>
-          </a>
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="nav.activities">Activities</span>
+          </nav>
 
-          <button class="playful-burger" id="playfulBurger" aria-label="menu">
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-          </button>
-        </div>
+          <div id="hp-subnav-mount"></div>
 
-        <div class="navbar-menu playful-menu" id="playfulMenu">
-          <div class="navbar-start">
-            <a class="navbar-item playful-nav-item" href="index.html">
-              <span class="nav-icon">🏠</span>
-              <span class="nav-text">Home</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="insights.html">
-              <span class="nav-icon">💡</span>
-              <span class="nav-text">Insights</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="activities.html">
-              <span class="nav-icon">🎯</span>
-              <span class="nav-text">Activities</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="quotes.html">
-              <span class="nav-icon">🗣️</span>
-              <span class="nav-text">Quotes</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="tips.html">
-              <span class="nav-icon">💎</span>
-              <span class="nav-text">Tips</span>
-              <span class="nav-bubble"></span>
-            </a>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow" data-i18n="act.eyebrow">Play · Breathe · Move · Create</div>
+            <h1 data-i18n="act.title">Wellness Activities Hub</h1>
+            <p class="hp-lead" style="max-width:680px;margin:0 auto" data-i18n="act.sub">Pick what fits your mood right now — play mindful games, breathe in 3D, stretch with yoga, mix calming sounds, or listen to uplifting stories.</p>
+            <div id="score-banner" class="mt-2"></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="nav-progress"></div>
-    </nav>
-
-    <div class="hero is-fullheight">
-      <!-- Improved Tabs -->
-      <div class="tabs-container">
-        <div class="tabs is-centered activity-tabs">
-          <ul>
-            <li class="is-active"><a>Games</a></li>
-            <li><a href="meditation.html">Meditation</a></li>
-            <li><a href="yoga.html">Yoga</a></li>
-            <li><a href="motivation.html">Motivation</a></li>
-            <li><a href="music.html">Music</a></li>
-            <li><a href="podcast.html">Podcasts</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="section-container">
-        <div class="container">
-          <div class="text-center">
-            <h1 class="title main-title">Fun Games</h1>
-            <div class="subtitle-container">
-              <p class="subtitle game-description">
-                Discover awesome games to play anytime, anywhere! Challenge your
-                friends or make new ones from around the world.
-              </p>
+      <!-- Built-in Arcade Spotlight -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="arcade-banner hp-reveal" data-tilt data-tilt-max="4">
+            <div>
+              <span class="hp-badge" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.35)">✨ <span data-en="NEW · Zero Redirects · Play Here" data-hi="नया · सीधे यहाँ खेलें">NEW · Zero Redirects · Play Here</span></span>
+              <h2 style="color:#fff;margin:0.7rem 0 0.5rem" data-en="Built-In Mindful Mini-Games Arcade" data-hi="माइंडफुल मिनी-गेम्स आर्केड">Built-In Mindful Mini-Games Arcade</h2>
+              <p style="color:rgba(255,255,255,0.9);margin-bottom:1.25rem" data-en="Pop soothing 3D bubbles with soft chimes, flip Emotion Match cards, train calm focus, or unscramble bilingual positivity words — all safely inside Happitude!" data-hi="शांत 3D बुलबुले फोड़ें, इमोशन मैच कार्ड खेलें, फ़ोकस बढ़ाएँ और सकारात्मक शब्द पहेली हल करें — बिल्कुल सुरक्षित!">Pop soothing 3D bubbles with soft chimes, flip Emotion Match cards, train calm focus, or unscramble bilingual positivity words — all safely inside Happitude!</p>
+              <a class="hp-btn hp-btn-lg" style="background:#fff;color:#0284c7" href="games.html" data-en="🎮 Launch Arcade →" data-hi="🎮 आर्केड खोलें →">🎮 Launch Arcade →</a>
             </div>
-          </div>
-
-          <!-- Games grid -->
-          <div class="games-grid">
-            <!-- Game 1 -->
-            <div class="game-card">
-              <div class="card-image">
-                <figure class="image is-4by3">
-                  <img
-                    src="images/Google-Snake-Game-2.webp"
-                    alt="Slither Game"
-                  />
-                  <div class="game-overlay"></div>
-                </figure>
-                <div class="game-number">1</div>
-              </div>
-              <div class="card-content">
-                <h3 class="title is-4">Slither.io</h3>
-                <p>
-                  Grow your snake by eating pellets while avoiding other snakes
-                  in this massive multiplayer game!
-                </p>
-                <div class="game-features">
-                  <span class="feature-tag">Multiplayer</span>
-                  <span class="feature-tag">Action</span>
-                </div>
-                <div class="play-button-container">
-                  <a
-                    href="http://slither.io/"
-                    class="button is-primary play-button"
-                  >
-                    <i class="fas fa-gamepad"></i> Play Now
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Game 2 -->
-            <div class="game-card">
-              <div class="card-image">
-                <figure class="image is-4by3">
-                  <img src="images/block-puzzle-classic.webp" alt="Tetr Game" />
-                  <div class="game-overlay"></div>
-                </figure>
-                <div class="game-number">2</div>
-              </div>
-              <div class="card-content">
-                <h3 class="title is-4">Tetr.io</h3>
-                <p>
-                  Classic block-stacking puzzle game with modern enhancements
-                  and competitive multiplayer!
-                </p>
-                <div class="game-features">
-                  <span class="feature-tag">Puzzle</span>
-                  <span class="feature-tag">Multiplayer</span>
-                </div>
-                <div class="play-button-container">
-                  <a
-                    href="https://tetr.io/"
-                    class="button is-primary play-button"
-                  >
-                    <i class="fas fa-gamepad"></i> Play Now
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Game 3 -->
-            <div class="game-card">
-              <div class="card-image">
-                <figure class="image is-4by3">
-                  <img src="images/2048-review.jpg-2.webp" alt="2048 Game" />
-                  <div class="game-overlay"></div>
-                </figure>
-                <div class="game-number">3</div>
-              </div>
-              <div class="card-content">
-                <h3 class="title is-4">2048</h3>
-                <p>
-                  Combine tiles with the same numbers to reach the elusive 2048
-                  tile in this addictive puzzle!
-                </p>
-                <div class="game-features">
-                  <span class="feature-tag">Puzzle</span>
-                  <span class="feature-tag">Strategy</span>
-                </div>
-                <div class="play-button-container">
-                  <a
-                    href="http://2048.io/"
-                    class="button is-primary play-button"
-                  >
-                    <i class="fas fa-gamepad"></i> Play Now
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Game 4 -->
-            <div class="game-card">
-              <div class="card-image">
-                <figure class="image is-4by3">
-                  <img
-                    src="images/apps.2341.14595722425587222.a796e7cf-1c7d-4a88-9503-9257c45c6689.b4586568-998e-4996-bc6a-9fc57d9ab50b.jpeg"
-                    alt="Hustle Game"
-                  />
-                  <div class="game-overlay"></div>
-                </figure>
-                <div class="game-number">4</div>
-              </div>
-              <div class="card-content">
-                <h3 class="title is-4">Krunker.io</h3>
-                <p>
-                  Fast-paced multiplayer shooter with customizable gameplay and
-                  smooth controls!
-                </p>
-                <div class="game-features">
-                  <span class="feature-tag">Action</span>
-                  <span class="feature-tag">Shooter</span>
-                </div>
-                <div class="play-button-container">
-                  <a
-                    href="https://krunker.io/"
-                    class="button is-primary play-button"
-                  >
-                    <i class="fas fa-gamepad"></i> Play Now
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Game 5 -->
-            <div class="game-card">
-              <div class="card-image">
-                <figure class="image is-4by3">
-                  <img src="images/smartkarts.jpg" alt="Smash Karts Game" />
-                  <div class="game-overlay"></div>
-                </figure>
-                <div class="game-number">5</div>
-              </div>
-              <div class="card-content">
-                <h3 class="title is-4">Smash Karts</h3>
-                <p>
-                  Battle it out in explosive kart racing combat with power-ups
-                  and crazy weapons!
-                </p>
-                <div class="game-features">
-                  <span class="feature-tag">Racing</span>
-                  <span class="feature-tag">Multiplayer</span>
-                </div>
-                <div class="play-button-container">
-                  <a
-                    href="https://smashkarts.io/"
-                    class="button is-primary play-button"
-                  >
-                    <i class="fas fa-gamepad"></i> Play Now
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Category Section -->
-          <div class="category-section">
-            <h2 class="category-title">Game Categories</h2>
-            <div class="category-grid">
-              <div class="category-card">
-                <div class="category-icon">
-                  <i class="fas fa-users"></i>
-                </div>
-                <h3>Multiplayer</h3>
-                <p>Play with friends or people around the world</p>
-              </div>
-              <div class="category-card">
-                <div class="category-icon">
-                  <i class="fas fa-puzzle-piece"></i>
-                </div>
-                <h3>Puzzle</h3>
-                <p>Challenge your brain with mind-bending puzzles</p>
-              </div>
-              <div class="category-card">
-                <div class="category-icon">
-                  <i class="fas fa-running"></i>
-                </div>
-                <h3>Action</h3>
-                <p>Fast-paced games for adrenaline junkies</p>
-              </div>
-              <div class="category-card">
-                <div class="category-icon">
-                  <i class="fas fa-chess"></i>
-                </div>
-                <h3>Strategy</h3>
-                <p>Think ahead and outsmart your opponents</p>
-              </div>
-            </div>
+            <div class="text-center" style="font-size:4.2rem;letter-spacing:10px" aria-hidden="true">🫧🧠🎨🧩</div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <footer class="playful-footer">
-      <div class="footer-background">
-        <div class="footer-bubbles" id="footerBubbles"></div>
-        <div class="footer-rainbow"></div>
-      </div>
+      <!-- Curated External Fun Games -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-section-header hp-reveal">
+            <h2 data-en="Curated Web Break Games" data-hi="चुनिंदा ऑनलाइन ब्रेक गेम्स">Curated Web Break Games</h2>
+            <p class="hp-lead" data-en="Take a short 10-minute brain break! Filter by style below." data-hi="थोड़ा मन हल्का करने के लिए नीचे से अपनी पसंद का खेल चुनें।">Take a short 10-minute brain break! Filter by style below.</p>
+          </div>
 
-      <div class="footer-content">
-        <div class="footer-logo">
-          <a href="index.html">
-            <img
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle-footer"></span>
-          </a>
+          <div class="hp-pills" role="group" aria-label="Filter games">
+            <button type="button" class="hp-pill is-active" data-filter="all" data-i18n="common.all">All</button>
+            <button type="button" class="hp-pill" data-filter="puzzle" data-en="Puzzle" data-hi="पहेली">Puzzle</button>
+            <button type="button" class="hp-pill" data-filter="multiplayer" data-en="Multiplayer" data-hi="मल्टीप्लेयर">Multiplayer</button>
+            <button type="button" class="hp-pill" data-filter="action" data-en="Action" data-hi="एक्शन">Action</button>
+          </div>
+
+          <div class="hp-grid hp-grid-3" id="games-grid">
+            <article class="hp-card game-item hp-reveal" data-cat="multiplayer action" data-tilt data-tilt-max="7">
+              <img class="game-img" src="images/Google-Snake-Game-2.webp" alt="Slither.io snake game" loading="lazy" />
+              <h3>Slither.io</h3>
+              <p data-en="Guide your colorful snake to grow by collecting glowing orbs while dodging others." data-hi="चमकते गोले खाकर अपना रंगीन साँप बढ़ाएँ और दूसरों से बचकर खेलें।">Guide your colorful snake to grow by collecting glowing orbs while dodging others.</p>
+              <div class="game-tags"><span class="hp-badge">Multiplayer</span><span class="hp-badge hp-badge-mint">Action</span></div>
+              <a href="https://slither.io/" target="_blank" rel="noopener" class="hp-btn hp-btn-primary hp-btn-sm">🎮 <span data-i18n="common.playNow">Play Now</span> ↗</a>
+            </article>
+
+            <article class="hp-card game-item hp-reveal" data-cat="puzzle multiplayer" data-tilt data-tilt-max="7">
+              <img class="game-img" src="images/block-puzzle-classic.webp" alt="Tetr.io block puzzle" loading="lazy" />
+              <h3>Tetr.io</h3>
+              <p data-en="Classic block-stacking puzzle with silky-smooth animations and friendly competition." data-hi="सुंदर एनीमेशन के साथ क्लासिक ब्लॉक-स्टैकिंग पहेली गेम।">Classic block-stacking puzzle with silky-smooth animations and friendly competition.</p>
+              <div class="game-tags"><span class="hp-badge hp-badge-iris">Puzzle</span><span class="hp-badge">Multiplayer</span></div>
+              <a href="https://tetr.io/" target="_blank" rel="noopener" class="hp-btn hp-btn-primary hp-btn-sm">🎮 <span data-i18n="common.playNow">Play Now</span> ↗</a>
+            </article>
+
+            <article class="hp-card game-item hp-reveal" data-cat="puzzle" data-tilt data-tilt-max="7">
+              <img class="game-img" src="images/2048-review.jpg-2.webp" alt="2048 number puzzle" loading="lazy" />
+              <h3>2048</h3>
+              <p data-en="Slide and merge matching number tiles to build 2048 — calm, smart math fun!" data-hi="एक जैसी संख्या वाली टाइलों को जोड़कर 2048 तक पहुँचें — शांत दिमाग़ी खेल!">Slide and merge matching number tiles to build 2048 — calm, smart math fun!</p>
+              <div class="game-tags"><span class="hp-badge hp-badge-iris">Puzzle</span><span class="hp-badge hp-badge-sun">Strategy</span></div>
+              <a href="https://play2048.co/" target="_blank" rel="noopener" class="hp-btn hp-btn-primary hp-btn-sm">🎮 <span data-i18n="common.playNow">Play Now</span> ↗</a>
+            </article>
+
+            <article class="hp-card game-item hp-reveal" data-cat="multiplayer action" data-tilt data-tilt-max="7">
+              <img class="game-img" src="images/smartkarts.jpg" alt="Smash Karts racing game" loading="lazy" />
+              <h3>Smash Karts</h3>
+              <p data-en="Playful 3D kart arena fun with power-ups, ramps, and friendly matches." data-hi="पावर-अप्स और मज़ेदार ट्रैक के साथ 3D कार्ट रेसिंग गेम।">Playful 3D kart arena fun with power-ups, ramps, and friendly matches.</p>
+              <div class="game-tags"><span class="hp-badge hp-badge-coral">Racing</span><span class="hp-badge">Multiplayer</span></div>
+              <a href="https://smashkarts.io/" target="_blank" rel="noopener" class="hp-btn hp-btn-primary hp-btn-sm">🎮 <span data-i18n="common.playNow">Play Now</span> ↗</a>
+            </article>
+
+            <article class="hp-card game-item hp-reveal" data-cat="action multiplayer" data-tilt data-tilt-max="7">
+              <img class="game-img" src="images/apps.2341.14595722425587222.a796e7cf-1c7d-4a88-9503-9257c45c6689.b4586568-998e-4996-bc6a-9fc57d9ab50b.jpeg" alt="Krunker game" loading="lazy" />
+              <h3>Krunker.io</h3>
+              <p data-en="Fast voxel-style browser game (best for older teens &amp; timed breaks)." data-hi="बड़े विद्यार्थियों के लिए तेज़-रफ़्तार वोक्सेल ब्राउज़र गेम।">Fast voxel-style browser game (best for older teens &amp; timed breaks).</p>
+              <div class="game-tags"><span class="hp-badge hp-badge-mint">Action</span><span class="hp-badge">13+</span></div>
+              <a href="https://krunker.io/" target="_blank" rel="noopener" class="hp-btn hp-btn-primary hp-btn-sm">🎮 <span data-i18n="common.playNow">Play Now</span> ↗</a>
+            </article>
+
+            <article class="hp-card game-item hp-reveal" data-cat="puzzle" data-tilt data-tilt-max="7">
+              <div class="hp-icon-orb is-mint">🎨</div>
+              <h3 data-en="Draw Your Feelings" data-hi="अपनी भावनाएँ ड्रॉ करें">Draw Your Feelings</h3>
+              <p data-en="Express stress or joy on our colorful canvas, track water &amp; play Would You Rather." data-hi="रंगीन कैनवास पर अपने मन की भावनाएँ बनाएँ और अपनी कला डाउनलोड करें।">Express stress or joy on our colorful canvas, track water &amp; play Would You Rather.</p>
+              <div class="game-tags"><span class="hp-badge hp-badge-mint">Creative</span><span class="hp-badge hp-badge-sun">Built-in</span></div>
+              <a href="tips.html#journal" class="hp-btn hp-btn-secondary hp-btn-sm">✨ <span data-en="Open Canvas" data-hi="कैनवास खोलें">Open Canvas</span></a>
+            </article>
+          </div>
         </div>
+      </section>
+    </main>
 
-        <div class="footer-links">
-          <a href="index.html" class="footer-link">
-            <span class="link-icon">🏠</span>
-            <span class="link-text">Home</span>
-          </a>
-          <a href="insights.html" class="footer-link">
-            <span class="link-icon">💡</span>
-            <span class="link-text">Insights</span>
-          </a>
-          <a href="activities.html" class="footer-link">
-            <span class="link-icon">🎯</span>
-            <span class="link-text">Activities</span>
-          </a>
-          <a href="quotes.html" class="footer-link">
-            <span class="link-icon">🗣️</span>
-            <span class="link-text">Quotes</span>
-          </a>
-          <a href="tips.html" class="footer-link">
-            <span class="link-icon">💎</span>
-            <span class="link-text">Tips</span>
-          </a>
-        </div>
+    <div id="hp-footer-mount"></div>
 
-        <div class="footer-info">
-          <p class="footer-team">
-            <strong>Team Captivators</strong>
-            <br />
-            <a href="http://www.avcoe.org/">
-              Amrutvahini College of Engineering
-            </a>
-            <br />
-            Sangamner, Maharashtra
-          </p>
-        </div>
-      </div>
-    </footer>
-
-    <script src="script/navbar.js"></script>
-
-    <script src="script/activities.js"></script>
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const last = localStorage.getItem('happitude_last_score');
+        const banner = document.getElementById('score-banner');
+        const lang = () => window.HappitudeI18n.getLang();
+        if (last && banner) {
+          banner.innerHTML = `<span class="hp-badge hp-badge-mint">🌟 ${lang() === 'hi' ? `आपका नवीनतम खुशी स्कोर: ${last}/100` : `Your latest Happiness Score: ${last}/100`}</span>`;
+        }
+        document.querySelectorAll('[data-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            const f = btn.dataset.filter;
+            document.querySelectorAll('.game-item').forEach((card) => {
+              const show = f === 'all' || (card.dataset.cat || '').includes(f);
+              card.style.display = show ? '' : 'none';
+            });
+          });
+        });
+      });
+    </script>
   </body>
 </html>

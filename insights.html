@@ -3,250 +3,194 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Happiness Insights</title>
-    <link rel="icon" type="image/x-icon" href="images/logo.png" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="style/insights.css" />
-    <script
-      src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-      integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="
-      crossorigin="anonymous"
-    ></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+    <title>Happiness Data Insights &amp; Regional Analytics — Happitude</title>
+    <meta name="description" content="Explore interactive Chart.js analytics of student mental well-being scores across Indian states and schools. Switch chart types, palettes, search the leaderboard, and export PNG/CSV." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/insights.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/insights.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/insights.html?lang=hi" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
-    <link rel="stylesheet" href="style/navbar.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Happiness Data Insights — Happitude" />
+    <meta property="og:description" content="Live anonymized student well-being analytics across states and schools with interactive charts." />
+    <meta property="og:url" content="https://happitude.pages.dev/insights.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:locale" content="en_IN" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Dataset",
+          "name": "Happitude Anonymized Student Well-Being Index",
+          "description": "Aggregated state-level and school-level happiness self-assessment scores and participation counts collected anonymously by Happitude.",
+          "url": "https://happitude.pages.dev/insights.html",
+          "isAccessibleForFree": true,
+          "creator": { "@type": "Organization", "name": "Team Captivators — Amrutvahini College of Engineering" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://happitude.pages.dev/" },
+            { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://happitude.pages.dev/insights.html" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      .ins-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+      @media (max-width: 720px) { .ins-controls { grid-template-columns: 1fr; } }
+      .ins-chart-wrap { position: relative; height: clamp(300px, 46vw, 440px); width: 100%; }
+      .ins-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+      @media (max-width: 820px) { .ins-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+      .ins-kpi { text-align: center; padding: 1.1rem; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+      .ins-kpi strong { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--text-accent); }
+      .ins-kpi span { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+      .ins-table-wrap { overflow-x: auto; }
+      .ins-table { width: 100%; border-collapse: collapse; min-width: 480px; }
+      .ins-table th, .ins-table td { text-align: left; padding: 0.82rem 1rem; border-bottom: 1px solid var(--border-subtle); font-size: 0.94rem; }
+      .ins-table th { font-weight: 700; color: var(--text-muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+      .ins-bar-bg { height: 8px; width: 100%; max-width: 140px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 8px; }
+      .ins-bar-fill { height: 100%; border-radius: 99px; background: var(--grad-primary); }
+    </style>
   </head>
 
-  <body>
-    <nav class="playful-navbar" role="navigation" aria-label="main navigation">
-      <div class="nav-background">
-        <div class="bubble-container" id="bubbleContainer"></div>
-        <div class="nav-rainbow"></div>
-      </div>
+  <body data-title-en="Happiness Data Insights — Happitude" data-title-hi="खुशी डेटा इनसाइट्स — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
 
-      <div class="navbar-container">
-        <div class="navbar-brand">
-          <a class="navbar-item logo-container" href="index.html">
-            <img
-              class="nav-logo"
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle"></span>
-          </a>
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="nav.insights">Insights</span>
+          </nav>
 
-          <button class="playful-burger" id="playfulBurger" aria-label="menu">
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-          </button>
-        </div>
-
-        <div class="navbar-menu playful-menu" id="playfulMenu">
-          <div class="navbar-start">
-            <a class="navbar-item playful-nav-item" href="index.html">
-              <span class="nav-icon">🏠</span>
-              <span class="nav-text">Home</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="insights.html">
-              <span class="nav-icon">💡</span>
-              <span class="nav-text">Insights</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="activities.html">
-              <span class="nav-icon">🎯</span>
-              <span class="nav-text">Activities</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="quotes.html">
-              <span class="nav-icon">🗣️</span>
-              <span class="nav-text">Quotes</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="tips.html">
-              <span class="nav-icon">💎</span>
-              <span class="nav-text">Tips</span>
-              <span class="nav-bubble"></span>
-            </a>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow" data-i18n="insights.eyebrow">Open Well-Being Analytics</div>
+            <h1 data-i18n="insights.title">Happiness Data Insights</h1>
+            <p class="hp-lead" style="max-width:680px;margin:0 auto" data-i18n="insights.sub">
+              Explore regional well-being scores, participation totals, and school comparisons with interactive charts.
+            </p>
+            <div class="mt-2"><span class="hp-badge" id="ins-source-badge">Loading live metrics...</span></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="nav-progress"></div>
-    </nav>
-
-    <section class="section insights-section">
-      <!-- Animated background elements -->
-      <div class="animated-bg">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
-        <div class="shape shape-4"></div>
-      </div>
-
-      <div class="container">
-        <div class="insights-header has-text-centered mb-6">
-          <h1 class="title is-2 has-text-primary">Data Insights</h1>
-          <p class="subtitle is-5 has-text-grey">
-            Visual analytics of happiness metrics
-          </p>
-        </div>
-
-        <div class="card insights-card">
-          <div class="card-content">
-            <div
-              class="is-flex is-justify-content-center is-flex-wrap-wrap mb-5 control-panel"
-            >
-              <div class="field mr-4">
-                <label class="label has-text-weight-semibold"
-                  ><i class="fas fa-database mr-2"></i>Data Type</label
-                >
-                <div class="control">
-                  <div class="select is-primary is-rounded">
-                    <select id="select-data">
-                      <option data-default="true">Select data</option>
-                    </select>
-                  </div>
-                </div>
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-card hp-reveal is-visible">
+            <div class="ins-controls">
+              <div>
+                <label class="hp-label" for="select-data" data-i18n="insights.dataType">Metric</label>
+                <select id="select-data" class="hp-select">
+                  <option value="score" data-en="Average State Score" data-hi="राज्य औसत स्कोर">Average State Score</option>
+                  <option value="users" data-en="Participants per State" data-hi="प्रति राज्य प्रतिभागी">Participants per State</option>
+                  <option value="school" data-en="School-Level Scores" data-hi="स्कूल स्तर के स्कोर">School-Level Scores</option>
+                </select>
               </div>
-
-              <div class="field">
-                <label class="label has-text-weight-semibold"
-                  ><i class="fas fa-chart-line mr-2"></i>Chart Type</label
-                >
-                <div class="control">
-                  <div class="select is-primary is-rounded">
-                    <select id="select-chart"></select>
-                  </div>
-                </div>
+              <div>
+                <label class="hp-label" for="select-chart" data-i18n="insights.chartType">Chart Style</label>
+                <select id="select-chart" class="hp-select">
+                  <option value="bar" data-en="Bar Chart" data-hi="बार चार्ट">Bar Chart</option>
+                  <option value="line" data-en="Line Chart" data-hi="लाइन चार्ट">Line Chart</option>
+                  <option value="doughnut" data-en="Doughnut Chart" data-hi="डोनट चार्ट">Doughnut Chart</option>
+                  <option value="polarArea" data-en="Polar Area Chart" data-hi="पोलर एरिया चार्ट">Polar Area Chart</option>
+                  <option value="radar" data-en="Radar Chart" data-hi="रडार चार्ट">Radar Chart</option>
+                </select>
               </div>
-
-              <div class="field ml-4">
-                <label class="label has-text-weight-semibold"
-                  ><i class="fas fa-palette mr-2"></i>Color Theme</label
-                >
-                <div class="control">
-                  <div class="select is-primary is-rounded">
-                    <select id="select-theme">
-                      <option value="vibrant">Vibrant</option>
-                      <option value="pastel">Pastel</option>
-                      <option value="mono">Monochrome</option>
-                      <option value="warm">Warm Tones</option>
-                      <option value="cool">Cool Tones</option>
-                    </select>
-                  </div>
-                </div>
+              <div>
+                <label class="hp-label" for="select-theme" data-i18n="insights.theme">Color Palette</label>
+                <select id="select-theme" class="hp-select">
+                  <option value="aurora" data-en="Happitude Aurora" data-hi="हैप्पीट्यूड ऑरोरा">Happitude Aurora</option>
+                  <option value="pastel" data-en="Soft Pastel" data-hi="सॉफ्ट पेस्टल">Soft Pastel</option>
+                  <option value="ocean" data-en="Ocean Breeze" data-hi="समुद्र लहर">Ocean Breeze</option>
+                  <option value="sunset" data-en="Warm Sunset" data-hi="सुनहरा सूर्यास्त">Warm Sunset</option>
+                </select>
               </div>
             </div>
 
-            <div class="chart-container">
-              <canvas id="myChart"></canvas>
+            <div class="ins-chart-wrap">
+              <canvas id="myChart" role="img" aria-label="Interactive happiness analytics chart"></canvas>
             </div>
 
-            <div class="chart-info mt-4 is-hidden">
-              <div class="tags are-medium">
-                <span class="tag is-primary" id="data-points"
-                  >Data Points: 0</span
-                >
-                <span class="tag is-info" id="highest-value">Highest: 0</span>
-                <span class="tag is-success" id="lowest-value">Lowest: 0</span>
-                <span class="tag is-warning" id="average-value"
-                  >Average: 0</span
-                >
-              </div>
+            <div class="ins-kpi-grid">
+              <div class="ins-kpi"><strong id="kpi-count">0</strong><span data-en="Entries" data-hi="प्रविष्टियाँ">Entries</span></div>
+              <div class="ins-kpi"><strong id="kpi-high" style="color:var(--brand-mint)">0</strong><span data-en="Highest" data-hi="उच्चतम">Highest</span></div>
+              <div class="ins-kpi"><strong id="kpi-low" style="color:var(--brand-sun)">0</strong><span data-en="Lowest" data-hi="न्यूनतम">Lowest</span></div>
+              <div class="ins-kpi"><strong id="kpi-avg" style="color:var(--brand-iris)">0</strong><span data-en="Average" data-hi="औसत">Average</span></div>
+            </div>
+
+            <div class="flex-center">
+              <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="download-chart">🖼️ <span data-i18n="insights.exportPng">Download PNG</span></button>
+              <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="export-csv">📄 <span data-i18n="insights.exportCsv">Export CSV</span></button>
+              <a class="hp-btn hp-btn-ghost hp-btn-sm" href="login.html">✨ <span data-en="Add Your Check-In" data-hi="अपना चेक-इन जोड़ें">Add Your Check-In</span></a>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="notification is-info is-light mt-5">
-          <p>
-            <strong>Pro Tip:</strong> Switch between data types and chart styles
-            to explore different perspectives on happiness metrics.
-          </p>
+      <!-- Leaderboard Table -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-card hp-reveal">
+            <div class="flex-between mb-2">
+              <h2 style="font-size:1.5rem;margin:0" data-en="Regional Leaderboard" data-hi="क्षेत्रीय लीडरबोर्ड">Regional Leaderboard</h2>
+              <input id="ins-search" type="search" class="hp-input" style="max-width:260px" data-ph-en="Search state or school..." data-ph-hi="राज्य या स्कूल खोजें..." placeholder="Search state or school..." />
+            </div>
+            <div class="ins-table-wrap">
+              <table class="ins-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th id="sort-name" data-en="Region / School ⇅" data-hi="राज्य / स्कूल ⇅">Region / School ⇅</th>
+                    <th id="sort-val" data-en="Value ⇅" data-hi="मान ⇅">Value ⇅</th>
+                  </tr>
+                </thead>
+                <tbody id="ins-tbody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="has-text-centered mt-6">
-          <button
-            class="button is-primary is-outlined is-rounded"
-            id="download-chart"
-          >
-            <span class="icon"><i class="fas fa-download"></i></span>
-            <span>Download Chart</span>
-          </button>
+      <!-- Rich Methodology Note -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-callout hp-reveal">
+            <span style="font-size:1.5rem" aria-hidden="true">💡</span>
+            <div>
+              <strong data-en="How Happiness Scores Are Calculated" data-hi="खुशी स्कोर की गणना कैसे होती है">How Happiness Scores Are Calculated</strong>
+              <p style="margin:0.35rem 0 0;font-size:0.92rem" data-en="Every student assessment computes a weighted mean normalized to 0–100, handling inverted stress questions automatically so higher scores always reflect stronger emotional well-being. Individual names and emails are never displayed on this public dashboard." data-hi="प्रत्येक छात्र मूल्यांकन में 0–100 का भारित औसत निकाला जाता है। तनाव वाले उल्टे प्रश्नों को स्वचालित रूप से संतुलित किया जाता है ताकि अधिक स्कोर बेहतर मानसिक स्वास्थ्य दर्शाए। व्यक्तिगत नाम या ईमेल यहाँ कभी प्रदर्शित नहीं होते।">
+                Every student assessment computes a weighted mean normalized to 0–100, handling inverted stress questions automatically so higher scores always reflect stronger emotional well-being. Individual names and emails are never displayed on this public dashboard.
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <footer class="playful-footer">
-      <div class="footer-background">
-        <div class="footer-bubbles" id="footerBubbles"></div>
-        <div class="footer-rainbow"></div>
-      </div>
+    <div id="hp-footer-mount"></div>
 
-      <div class="footer-content">
-        <div class="footer-logo">
-          <a href="index.html">
-            <img
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle-footer"></span>
-          </a>
-        </div>
-
-        <div class="footer-links">
-          <a href="index.html" class="footer-link">
-            <span class="link-icon">🏠</span>
-            <span class="link-text">Home</span>
-          </a>
-          <a href="insights.html" class="footer-link">
-            <span class="link-icon">💡</span>
-            <span class="link-text">Insights</span>
-          </a>
-          <a href="activities.html" class="footer-link">
-            <span class="link-icon">🎯</span>
-            <span class="link-text">Activities</span>
-          </a>
-          <a href="quotes.html" class="footer-link">
-            <span class="link-icon">🗣️</span>
-            <span class="link-text">Quotes</span>
-          </a>
-          <a href="tips.html" class="footer-link">
-            <span class="link-icon">💎</span>
-            <span class="link-text">Tips</span>
-          </a>
-        </div>
-
-        <div class="footer-info">
-          <p class="footer-team">
-            <strong>Team Captivators</strong>
-            <br />
-            <a href="http://www.avcoe.org/">
-              Amrutvahini College of Engineering
-            </a>
-            <br />
-            Sangamner, Maharashtra
-          </p>
-        </div>
-      </div>
-    </footer>
-
-    <script src="script/navbar.js"></script>
-
+    <script src="script/i18n.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
     <script type="module" src="script/insights.js"></script>
   </body>
 </html>

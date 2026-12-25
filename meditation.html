@@ -2,434 +2,309 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mindful Meditation</title>
+    <title>3D Guided Meditation &amp; Breathing Exercises for Kids — Happitude</title>
+    <meta name="description" content="Practice Box Breathing, 4-7-8 Sleep Calm, and 5-5 Balance with Happitude's glowing 3D breathing orb, singing bowl chimes, session timer, and guided mindfulness videos in English & Hindi." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/meditation.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/meditation.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/meditation.html?lang=hi" />
     <link rel="icon" type="image/png" href="images/logo.png" />
-    <link rel="stylesheet" href="style/meditation.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    />
+    <link rel="manifest" href="manifest.webmanifest" />
 
-    <script
-      src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-      integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="
-      crossorigin="anonymous"
-    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style/navbar.css" />
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Box Breathing Exercise for Students (4-4-4-4)",
+      "description": "A calming guided breathing technique to reduce exam anxiety and improve focus in under 2 minutes.",
+      "totalTime": "PT2M",
+      "step": [
+        { "@type": "HowToStep", "name": "Inhale", "text": "Breathe in slowly through your nose for 4 seconds as the 3D orb expands." },
+        { "@type": "HowToStep", "name": "Hold", "text": "Hold your breath gently for 4 seconds." },
+        { "@type": "HowToStep", "name": "Exhale", "text": "Breathe out softly through your mouth for 4 seconds." },
+        { "@type": "HowToStep", "name": "Pause", "text": "Rest quietly for 4 seconds before starting the next cycle." }
+      ]
+    }
+    </script>
+
+    <style>
+      .med-studio { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+      @media (max-width: 860px) { .med-studio { grid-template-columns: 1fr; text-align: center; } }
+      .vid-thumb { width: 100%; height: 190px; object-fit: cover; border-radius: 16px; margin-bottom: 1rem; }
+    </style>
   </head>
 
-  <body>
-    <nav class="playful-navbar" role="navigation" aria-label="main navigation">
-      <div class="nav-background">
-        <div class="bubble-container" id="bubbleContainer"></div>
-        <div class="nav-rainbow"></div>
-      </div>
+  <body data-title-en="3D Guided Meditation & Breathing — Happitude" data-title-hi="3D ध्यान और श्वास अभ्यास — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
 
-      <div class="navbar-container">
-        <div class="navbar-brand">
-          <a class="navbar-item logo-container" href="index.html">
-            <img
-              class="nav-logo"
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle"></span>
-          </a>
-
-          <button class="playful-burger" id="playfulBurger" aria-label="menu">
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-          </button>
-        </div>
-
-        <div class="navbar-menu playful-menu" id="playfulMenu">
-          <div class="navbar-start">
-            <a class="navbar-item playful-nav-item" href="index.html">
-              <span class="nav-icon">🏠</span>
-              <span class="nav-text">Home</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="insights.html">
-              <span class="nav-icon">💡</span>
-              <span class="nav-text">Insights</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="activities.html">
-              <span class="nav-icon">🎯</span>
-              <span class="nav-text">Activities</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="quotes.html">
-              <span class="nav-icon">🗣️</span>
-              <span class="nav-text">Quotes</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="tips.html">
-              <span class="nav-icon">💎</span>
-              <span class="nav-text">Tips</span>
-              <span class="nav-bubble"></span>
-            </a>
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <a href="activities.html" data-i18n="nav.activities">Activities</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.meditation">Meditation</span>
+          </nav>
+          <div id="hp-subnav-mount"></div>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">🧘 <span data-en="Interactive 3D Breathwork Studio" data-hi="इंटरएक्टिव 3D श्वास स्टूडियो">Interactive 3D Breathwork Studio</span></div>
+            <h1 data-en="Mindful Meditation &amp; Breathing" data-hi="माइंडफुल ध्यान और श्वास अभ्यास">Mindful Meditation &amp; Breathing</h1>
+            <p class="hp-lead" style="max-width:660px;margin:0 auto" data-en="Slow down with a glowing 3D breathing orb, soft singing-bowl chimes, and kid-friendly guided videos." data-hi="चमकते 3D श्वास ऑर्ब, शांत घंटी की ध्वनि और सरल वीडियो के साथ अपने मन को शांत करें।">Slow down with a glowing 3D breathing orb, soft singing-bowl chimes, and kid-friendly guided videos.</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="nav-progress"></div>
-    </nav>
-
-    <div class="hero is-fullheight">
-      <!-- Tabs Container -->
-      <div class="tabs-container">
-        <div class="tabs is-centered activity-tabs">
-          <ul>
-            <li><a href="activities.html">Games</a></li>
-            <li class="is-active"><a>Meditation</a></li>
-            <li><a href="yoga.html">Yoga</a></li>
-            <li><a href="motivation.html">Motivation</a></li>
-            <li><a href="music.html">Music</a></li>
-            <li><a href="podcast.html">Podcasts</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="section-container">
-        <div class="container">
-          <div class="text-center">
-            <h1 class="title main-title">Mindful Meditation</h1>
-            <div class="subtitle-container">
-              <p class="subtitle meditation-description">
-                Discover peace and calm through guided meditation sessions
-                designed especially for kids. Breathe in, breathe out, and find
-                your center.
-              </p>
+      <!-- 3D Breathing Studio -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-card med-studio hp-reveal is-visible">
+            <div class="text-center">
+              <div class="hp-breath-stage">
+                <div class="hp-breath-ring is-outer"></div>
+                <div class="hp-breath-ring"></div>
+                <div class="hp-breath-orb" id="breath-orb">
+                  <span id="breath-phase" data-en="Ready" data-hi="तैयार">Ready</span>
+                  <span class="hp-breath-count" id="breath-count">•</span>
+                </div>
+              </div>
+              <p style="font-weight:700;color:var(--text-muted);margin:0" id="breath-cycles">Cycles completed: 0</p>
             </div>
-          </div>
 
-          <!-- Meditation Sessions -->
-          <div class="meditation-sessions">
-            <h2 class="category-title">Guided Meditation Sessions</h2>
+            <div>
+              <h2 style="font-size:1.65rem" data-en="Choose a Breathing Pattern" data-hi="श्वास पैटर्न चुनें">Choose a Breathing Pattern</h2>
+              <p id="pattern-desc" data-en="Box Breathing (4-4-4-4): Balances focus and calms exam jitters fast." data-hi="बॉक्स ब्रीदिंग (4-4-4-4): ध्यान बढ़ाता है और घबराहट जल्दी कम करता है।">Box Breathing (4-4-4-4): Balances focus and calms exam jitters fast.</p>
 
-            <div class="columns is-multiline">
-              <!-- Session 1 -->
-              <div class="column is-6">
-                <div class="meditation-card">
-                  <div class="session-image">
-                    <img
-                      src="https://i.ytimg.com/vi/O-6f5wQXSu8/hqdefault.jpg"
-                      alt="Breathing Exercise"
-                    />
-                    <div class="play-overlay">
-                      <i class="fas fa-play-circle"></i>
-                    </div>
-                  </div>
-                  <div class="session-content">
-                    <h3>Breathing with Friends</h3>
-                    <p>
-                      Join your favorite characters as they teach you how to
-                      breathe deeply and calmly.
-                    </p>
-                    <div class="session-meta">
-                      <span><i class="fas fa-clock"></i> 8 mins</span>
-                      <span><i class="fas fa-heart"></i> Calming</span>
-                    </div>
-                    <a
-                      href="https://www.youtube.com/embed/O-6f5wQXSu8"
-                      class="button is-primary session-button"
-                      data-video-id="O-6f5wQXSu8"
-                    >
-                      <i class="fas fa-play"></i> Start Session
-                    </a>
-                  </div>
-                </div>
+              <div class="hp-pills" style="justify-content:flex-start;margin:1rem 0 1.4rem">
+                <button type="button" class="hp-pill is-active" data-pattern="box" data-en="Box (4-4-4-4)" data-hi="बॉक्स (4-4-4-4)">Box (4-4-4-4)</button>
+                <button type="button" class="hp-pill" data-pattern="sleep" data-en="Sleep Calm (4-7-8)" data-hi="नींद शांति (4-7-8)">Sleep Calm (4-7-8)</button>
+                <button type="button" class="hp-pill" data-pattern="balance" data-en="Balance (5-5)" data-hi="संतुलन (5-5)">Balance (5-5)</button>
+                <button type="button" class="hp-pill" data-pattern="kids" data-en="Gentle Kids (3-2-4)" data-hi="बच्चों हेतु (3-2-4)">Gentle Kids (3-2-4)</button>
               </div>
 
-              <!-- Session 2 -->
-              <div class="column is-6">
-                <div class="meditation-card">
-                  <div class="session-image">
-                    <img
-                      src="https://i.ytimg.com/vi/Bk_qU7l-fcU/hqdefault.jpg"
-                      alt="Mindfulness for Kids"
-                    />
-                    <div class="play-overlay">
-                      <i class="fas fa-play-circle"></i>
-                    </div>
-                  </div>
-                  <div class="session-content">
-                    <h3>Mindful Adventure</h3>
-                    <p>
-                      Embark on an imaginary journey to a peaceful forest where
-                      you can relax and unwind.
-                    </p>
-                    <div class="session-meta">
-                      <span><i class="fas fa-clock"></i> 10 mins</span>
-                      <span><i class="fas fa-heart"></i> Relaxing</span>
-                    </div>
-                    <a
-                      href="https://www.youtube.com/embed/Bk_qU7l-fcU"
-                      class="button is-primary session-button"
-                      data-video-id="Bk_qU7l-fcU"
-                    >
-                      <i class="fas fa-play"></i> Start Session
-                    </a>
-                  </div>
-                </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem">
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-lg" id="breath-toggle">▶ <span data-en="Start Breathing" data-hi="शुरू करें">Start Breathing</span></button>
+                <button type="button" class="hp-btn hp-btn-secondary" id="chime-toggle" aria-pressed="true">🔔 <span data-en="Chimes: On" data-hi="घंटी: चालू">Chimes: On</span></button>
+                <button type="button" class="hp-btn hp-btn-ghost" id="bowl-btn">🎵 <span data-en="Ring Bowl" data-hi="बाउल बजाएँ">Ring Bowl</span></button>
               </div>
 
-              <!-- Session 3 -->
-              <div class="column is-6">
-                <div class="meditation-card">
-                  <div class="session-image">
-                    <img
-                      src="https://i.ytimg.com/vi/ZBnPlqQFPKs/hqdefault.jpg"
-                      alt="Focus Meditation"
-                    />
-                    <div class="play-overlay">
-                      <i class="fas fa-play-circle"></i>
-                    </div>
-                  </div>
-                  <div class="session-content">
-                    <h3>Focus & Concentration</h3>
-                    <p>
-                      Learn how to calm your mind and improve your focus with
-                      this engaging session.
-                    </p>
-                    <div class="session-meta">
-                      <span><i class="fas fa-clock"></i> 7 mins</span>
-                      <span><i class="fas fa-heart"></i> Focus</span>
-                    </div>
-                    <a
-                      href="https://www.youtube.com/embed/ZBnPlqQFPKs"
-                      class="button is-primary session-button"
-                      data-video-id="ZBnPlqQFPKs"
-                    >
-                      <i class="fas fa-play"></i> Start Session
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Video Modal -->
-          <div class="modal meditation-modal">
-            <div class="modal-background"></div>
-            <div class="modal-content">
-              <div class="box">
-                <div class="video-container">
-                  <iframe
-                    id="meditation-video"
-                    width="100%"
-                    height="400"
-                    src=""
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen
-                  ></iframe>
-                </div>
-                <button
-                  class="modal-close is-large"
-                  aria-label="close"
-                ></button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Breathing Exercise -->
-          <div class="breathing-section">
-            <h2 class="category-title">Try a Breathing Exercise</h2>
-
-            <div class="breathing-exercise">
-              <div class="breathing-visual">
-                <div class="circle" id="breath-circle">
-                  <span>Breathe with me</span>
-                </div>
-              </div>
-              <div class="breathing-controls">
-                <p class="breath-instruction" id="breath-instruction">
-                  Click Start to begin
-                </p>
-                <button class="button is-primary" id="start-breathing">
-                  Start Breathing
-                </button>
-                <div class="breath-options">
-                  <span>Speed:</span>
-                  <button
-                    class="button is-small is-info speed-btn"
-                    data-speed="slow"
-                  >
-                    Slow
-                  </button>
-                  <button class="button is-small speed-btn" data-speed="normal">
-                    Normal
-                  </button>
-                  <button
-                    class="button is-small is-warning speed-btn"
-                    data-speed="fast"
-                  >
-                    Fast
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Benefits Section -->
-          <div class="benefits-section">
-            <h2 class="category-title">Benefits of Meditation for Kids</h2>
-
-            <div class="columns is-multiline">
-              <div class="column is-6">
-                <div class="benefit-card">
-                  <div class="benefit-icon">
-                    <i class="fas fa-brain"></i>
-                  </div>
-                  <h3>Improves Focus</h3>
-                  <p>
-                    Meditation helps children concentrate better in school and
-                    during activities.
-                  </p>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="benefit-card">
-                  <div class="benefit-icon">
-                    <i class="fas fa-smile"></i>
-                  </div>
-                  <h3>Reduces Anxiety</h3>
-                  <p>
-                    Regular practice helps children manage worries and feel more
-                    calm.
-                  </p>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="benefit-card">
-                  <div class="benefit-icon">
-                    <i class="fas fa-heart"></i>
-                  </div>
-                  <h3>Emotional Regulation</h3>
-                  <p>
-                    Kids learn to understand and manage their emotions in
-                    healthy ways.
-                  </p>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="benefit-card">
-                  <div class="benefit-icon">
-                    <i class="fas fa-moon"></i>
-                  </div>
-                  <h3>Better Sleep</h3>
-                  <p>
-                    Meditation can help children relax and fall asleep more
-                    easily.
-                  </p>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="benefit-card">
-                  <div class="benefit-icon">
-                    <i class="fas fa-users"></i>
-                  </div>
-                  <h3>Social Skills</h3>
-                  <p>
-                    Mindfulness helps children develop empathy and better
-                    communication.
-                  </p>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="benefit-card">
-                  <div class="benefit-icon">
-                    <i class="fas fa-lightbulb"></i>
-                  </div>
-                  <h3>Creativity Boost</h3>
-                  <p>
-                    A calm mind has more space for creative thinking and
-                    problem-solving.
-                  </p>
-                </div>
+              <div class="hp-callout" style="margin:0">
+                <span aria-hidden="true">💡</span>
+                <p style="margin:0;font-size:0.88rem" data-en="Complete 3 breathing cycles to earn +15 Happiness XP! You can also enable Rain in our Sound Studio while breathing." data-hi="3 श्वास चक्र पूरे करें और +15 खुशी अंक पाएँ! शांत वातावरण के लिए ध्वनि स्टूडियो में बारिश भी चला सकते हैं।">Complete 3 breathing cycles to earn +15 Happiness XP! You can also enable Rain in our Sound Studio while breathing.</p>
               </div>
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- Guided Videos -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-section-header hp-reveal">
+            <h2 data-en="Guided Meditation Videos" data-hi="मार्गदर्शित ध्यान वीडियो">Guided Meditation Videos</h2>
+          </div>
+          <div class="hp-grid hp-grid-3">
+            <article class="hp-card hp-reveal" data-tilt data-tilt-max="7">
+              <img class="vid-thumb" src="https://i.ytimg.com/vi/O-6f5wQXSu8/hqdefault.jpg" alt="Breathing with Friends" loading="lazy" />
+              <h3 data-en="Breathing with Friends" data-hi="दोस्तों के साथ श्वास अभ्यास">Breathing with Friends</h3>
+              <p data-en="Gentle guided breathing session to calm busy thoughts in 8 minutes." data-hi="8 मिनट में मन शांत करने वाला आसान श्वास अभ्यास।">Gentle guided breathing session to calm busy thoughts in 8 minutes.</p>
+              <button type="button" class="hp-btn hp-btn-primary hp-btn-sm open-video" data-vid="O-6f5wQXSu8" data-vtitle="Breathing with Friends">▶ <span data-i18n="common.watchNow">Watch Video</span></button>
+            </article>
+            <article class="hp-card hp-reveal hp-reveal-delay-1" data-tilt data-tilt-max="7">
+              <img class="vid-thumb" src="https://i.ytimg.com/vi/Bk_qU7l-fcU/hqdefault.jpg" alt="Mindful Adventure" loading="lazy" />
+              <h3 data-en="Mindful Forest Adventure" data-hi="शांत जंगल की यात्रा">Mindful Forest Adventure</h3>
+              <p data-en="Imagine walking through a peaceful forest to relax after school." data-hi="स्कूल के बाद विश्राम के लिए शांत जंगल की कल्पना करें।">Imagine walking through a peaceful forest to relax after school.</p>
+              <button type="button" class="hp-btn hp-btn-primary hp-btn-sm open-video" data-vid="Bk_qU7l-fcU" data-vtitle="Mindful Forest Adventure">▶ <span data-i18n="common.watchNow">Watch Video</span></button>
+            </article>
+            <article class="hp-card hp-reveal hp-reveal-delay-2" data-tilt data-tilt-max="7">
+              <img class="vid-thumb" src="https://i.ytimg.com/vi/ZBnPlqQFPKs/hqdefault.jpg" alt="Focus and Concentration" loading="lazy" />
+              <h3 data-en="Focus &amp; Concentration" data-hi="ध्यान और एकाग्रता">Focus &amp; Concentration</h3>
+              <p data-en="Reset your attention before homework or exams in just 7 minutes." data-hi="पढ़ाई या परीक्षा से पहले 7 मिनट में एकाग्रता बढ़ाएँ।">Reset your attention before homework or exams in just 7 minutes.</p>
+              <button type="button" class="hp-btn hp-btn-primary hp-btn-sm open-video" data-vid="ZBnPlqQFPKs" data-vtitle="Focus & Concentration">▶ <span data-i18n="common.watchNow">Watch Video</span></button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-section-header hp-reveal"><h2 data-en="Why Daily Meditation Helps Students" data-hi="दैनिक ध्यान विद्यार्थियों के लिए क्यों उपयोगी है">Why Daily Meditation Helps Students</h2></div>
+          <div class="hp-grid hp-grid-3">
+            <div class="hp-card hp-reveal"><div class="hp-icon-orb">🧠</div><h3 data-en="Sharper Focus" data-hi="बेहतर एकाग्रता">Sharper Focus</h3><p data-en="Calms wandering thoughts so studying feels easier and lighter." data-hi="भटकते विचारों को शांत कर पढ़ाई को आसान बनाता है।">Calms wandering thoughts so studying feels easier and lighter.</p></div>
+            <div class="hp-card hp-reveal"><div class="hp-icon-orb is-mint">😌</div><h3 data-en="Less Worry" data-hi="कम चिंता">Less Worry</h3><p data-en="Slow exhales signal your nervous system that you are safe." data-hi="धीमी साँस शरीर और दिमाग़ को सुरक्षित महसूस कराती है।">Slow exhales signal your nervous system that you are safe.</p></div>
+            <div class="hp-card hp-reveal"><div class="hp-icon-orb is-iris">🌙</div><h3 data-en="Deeper Sleep" data-hi="गहरी नींद">Deeper Sleep</h3><p data-en="The 4-7-8 rhythm prepares your mind for restful sleep." data-hi="4-7-8 तकनीक अच्छी और गहरी नींद में मदद करती है।">The 4-7-8 rhythm prepares your mind for restful sleep.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Accessible Video Modal -->
+    <div class="hp-modal-backdrop is-centered" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <div class="hp-video-dialog">
+        <div class="hp-video-header">
+          <strong id="video-modal-title">Video</strong>
+          <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="close-video-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="hp-video-aspect"><iframe id="video-iframe" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Guided video"></iframe></div>
       </div>
     </div>
 
-    <footer class="playful-footer">
-      <div class="footer-background">
-        <div class="footer-bubbles" id="footerBubbles"></div>
-        <div class="footer-rainbow"></div>
-      </div>
+    <div id="hp-footer-mount"></div>
 
-      <div class="footer-content">
-        <div class="footer-logo">
-          <a href="index.html">
-            <img
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle-footer"></span>
-          </a>
-        </div>
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const PATTERNS = {
+          box: {
+            descEn: 'Box Breathing (4-4-4-4): Balances focus and calms exam jitters fast.',
+            descHi: 'बॉक्स ब्रीदिंग (4-4-4-4): ध्यान बढ़ाता है और घबराहट जल्दी कम करता है।',
+            steps: [
+              { phase: 'inhale', dur: 4, en: 'Inhale', hi: 'साँस लें', freq: 396 },
+              { phase: 'hold', dur: 4, en: 'Hold', hi: 'रोकें', freq: 528 },
+              { phase: 'exhale', dur: 4, en: 'Exhale', hi: 'छोड़ें', freq: 330 },
+              { phase: 'hold', dur: 4, en: 'Rest', hi: 'विश्राम', freq: 294 }
+            ]
+          },
+          sleep: {
+            descEn: '4-7-8 Sleep Calm: Lengthens your exhale to gently slow your heartbeat.',
+            descHi: '4-7-8 नींद शांति: लंबी साँस छोड़ने से नींद आसानी से आती है।',
+            steps: [
+              { phase: 'inhale', dur: 4, en: 'Inhale', hi: 'साँस लें', freq: 352 },
+              { phase: 'hold', dur: 7, en: 'Hold', hi: 'रोकें', freq: 440 },
+              { phase: 'exhale', dur: 8, en: 'Exhale', hi: 'छोड़ें', freq: 264 }
+            ]
+          },
+          balance: {
+            descEn: 'Coherent Balance (5-5): Smooth equal rhythm for everyday clarity.',
+            descHi: 'संतुलित श्वास (5-5): रोज़ाना की शांति के लिए समान लय।',
+            steps: [
+              { phase: 'inhale', dur: 5, en: 'Inhale', hi: 'साँस लें', freq: 440 },
+              { phase: 'exhale', dur: 5, en: 'Exhale', hi: 'छोड़ें', freq: 330 }
+            ]
+          },
+          kids: {
+            descEn: 'Gentle Kids Bubble Breath (3-2-4): Easy and playful for young learners.',
+            descHi: 'बच्चों हेतु बबल श्वास (3-2-4): छोटे बच्चों के लिए सरल और मज़ेदार।',
+            steps: [
+              { phase: 'inhale', dur: 3, en: 'Smell Flower', hi: 'फूल सूँघें', freq: 523 },
+              { phase: 'hold', dur: 2, en: 'Hold', hi: 'रोकें', freq: 587 },
+              { phase: 'exhale', dur: 4, en: 'Blow Bubble', hi: 'बुलबुला उड़ाएँ', freq: 392 }
+            ]
+          }
+        };
 
-        <div class="footer-links">
-          <a href="index.html" class="footer-link">
-            <span class="link-icon">🏠</span>
-            <span class="link-text">Home</span>
-          </a>
-          <a href="insights.html" class="footer-link">
-            <span class="link-icon">💡</span>
-            <span class="link-text">Insights</span>
-          </a>
-          <a href="activities.html" class="footer-link">
-            <span class="link-icon">🎯</span>
-            <span class="link-text">Activities</span>
-          </a>
-          <a href="quotes.html" class="footer-link">
-            <span class="link-icon">🗣️</span>
-            <span class="link-text">Quotes</span>
-          </a>
-          <a href="tips.html" class="footer-link">
-            <span class="link-icon">💎</span>
-            <span class="link-text">Tips</span>
-          </a>
-        </div>
+        let activePattern = 'box';
+        let running = false;
+        let chimes = true;
+        let timer = null;
+        let stepIdx = 0;
+        let secLeft = 0;
+        let cycles = 0;
 
-        <div class="footer-info">
-          <p class="footer-team">
-            <strong>Team Captivators</strong>
-            <br />
-            <a href="http://www.avcoe.org/">
-              Amrutvahini College of Engineering
-            </a>
-            <br />
-            Sangamner, Maharashtra
-          </p>
-        </div>
-      </div>
-    </footer>
+        const orb = document.getElementById('breath-orb');
+        const phaseEl = document.getElementById('breath-phase');
+        const countEl = document.getElementById('breath-count');
+        const cyclesEl = document.getElementById('breath-cycles');
+        const toggleBtn = document.getElementById('breath-toggle');
+        const lang = () => window.HappitudeI18n.getLang();
 
-    <script src="script/navbar.js"></script>
-    <script src="script/meditation.js"></script>
+        function updateCycleText() {
+          cyclesEl.textContent = lang() === 'hi' ? `पूरे हुए चक्र: ${cycles}` : `Cycles completed: ${cycles}`;
+        }
+
+        function tick() {
+          const p = PATTERNS[activePattern];
+          const step = p.steps[stepIdx];
+          if (secLeft <= 0) {
+            secLeft = step.dur;
+            orb.className = 'hp-breath-orb phase-' + step.phase;
+            orb.style.transitionDuration = `${step.dur}s`;
+            phaseEl.textContent = lang() === 'hi' ? step.hi : step.en;
+            if (chimes && window.HappitudeAudio) window.HappitudeAudio.playChime(step.freq, 0.9, 0.08);
+          }
+          countEl.textContent = String(secLeft);
+          secLeft--;
+          if (secLeft < 0) {
+            stepIdx++;
+            if (stepIdx >= p.steps.length) {
+              stepIdx = 0;
+              cycles++;
+              updateCycleText();
+              if (cycles === 3) {
+                window.HappitudeCore?.addXP(15, 'Completed 3 calm breathing cycles!', '3 शांत श्वास चक्र पूरे करने के लिए!');
+                window.Happitude3D?.burstConfetti({ count: 35 });
+              }
+            }
+          }
+        }
+
+        function stop() {
+          running = false;
+          clearInterval(timer);
+          orb.className = 'hp-breath-orb';
+          phaseEl.textContent = lang() === 'hi' ? 'तैयार' : 'Ready';
+          countEl.textContent = '•';
+          toggleBtn.innerHTML = `▶ <span>${lang() === 'hi' ? 'शुरू करें' : 'Start Breathing'}</span>`;
+        }
+
+        toggleBtn.addEventListener('click', () => {
+          if (running) stop();
+          else {
+            running = true;
+            stepIdx = 0;
+            secLeft = 0;
+            toggleBtn.innerHTML = `⏹ <span>${lang() === 'hi' ? 'रोकें' : 'Stop'}</span>`;
+            tick();
+            timer = setInterval(tick, 1000);
+          }
+        });
+
+        document.querySelectorAll('[data-pattern]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activePattern = btn.dataset.pattern;
+            document.querySelectorAll('[data-pattern]').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            document.getElementById('pattern-desc').textContent = lang() === 'hi' ? PATTERNS[activePattern].descHi : PATTERNS[activePattern].descEn;
+            if (running) { stop(); toggleBtn.click(); }
+          });
+        });
+
+        document.getElementById('chime-toggle').addEventListener('click', (e) => {
+          chimes = !chimes;
+          e.currentTarget.setAttribute('aria-pressed', chimes ? 'true' : 'false');
+          e.currentTarget.innerHTML = chimes ? `🔔 <span>${lang() === 'hi' ? 'घंटी: चालू' : 'Chimes: On'}</span>` : `🔕 <span>${lang() === 'hi' ? 'घंटी: बंद' : 'Chimes: Off'}</span>`;
+        });
+
+        document.getElementById('bowl-btn').addEventListener('click', () => window.HappitudeAudio?.playBowl(256, 4.5, 0.16));
+
+        // Video modal
+        const modal = document.getElementById('video-modal');
+        const iframe = document.getElementById('video-iframe');
+        document.querySelectorAll('.open-video').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('video-modal-title').textContent = btn.dataset.vtitle || 'Video';
+            iframe.src = `https://www.youtube.com/embed/${btn.dataset.vid}?autoplay=1`;
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+        const closeV = () => { modal.classList.remove('is-open'); iframe.src = ''; document.body.style.overflow = ''; };
+        document.getElementById('close-video-modal').addEventListener('click', closeV);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeV(); });
+        document.addEventListener('happitude:langchange', updateCycleText);
+      })();
+    </script>
   </body>
 </html>

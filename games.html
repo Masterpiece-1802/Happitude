@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindful Mini-Games Arcade (4 Built-In Calm Games) — Happitude</title>
+    <meta name="description" content="Play 4 joyful, calming browser mini-games inside Happitude: Bubble Pop Calm with harmonic chimes, 3D Emotion Match Memory, Focus Flow Color Calm, and Bilingual Gratitude Word Scramble!" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/games.html" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <style>
+      .game-pane { display: none; }
+      .game-pane.is-active { display: block; }
+      #bubble-canvas { width: 100%; height: 340px; border-radius: 20px; background: linear-gradient(180deg, rgba(14, 165, 233, 0.12), rgba(16, 185, 129, 0.18)); border: 2px solid var(--border-strong); cursor: pointer; display: block; touch-action: manipulation; }
+      .mem-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 460px; margin: 1.2rem auto; }
+      .mem-tile { aspect-ratio: 1; font-size: 2rem; border: 0; background: transparent; padding: 0; }
+      .mem-tile .hp-flip-front { background: var(--grad-primary); color: #fff; font-size: 1.6rem; font-weight: 700; border-radius: 16px; box-shadow: var(--shadow-sm); }
+      .mem-tile .hp-flip-back { background: var(--bg-card-solid); border: 2px solid var(--brand-sky); border-radius: 16px; }
+      .mem-tile.is-matched .hp-flip-back { background: rgba(16, 185, 129, 0.18); border-color: var(--brand-mint); }
+      .focus-word { font-family: var(--font-display); font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; margin: 1.1rem 0; }
+      .scramble-word { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: 0.25em; color: var(--brand-iris); margin: 1rem 0; }
+    </style>
+  </head>
+
+  <body data-title-en="Mindful Mini-Games Arcade — Happitude" data-title-hi="माइंडफुल मिनी-गेम्स आर्केड — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
+
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <a href="activities.html" data-i18n="nav.activities">Activities</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.gamesShort">Games</span>
+          </nav>
+          <div id="hp-subnav-mount"></div>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">🎮 <span data-en="4 Built-In Joyful Games · Zero Ads" data-hi="4 शांत व मज़ेदार खेल · विज्ञापन-मुक्त">4 Built-In Joyful Games · Zero Ads</span></div>
+            <h1 data-en="Mindful Mini-Games Arcade" data-hi="माइंडफुल मिनी-गेम्स आर्केड">Mindful Mini-Games Arcade</h1>
+            <p class="hp-lead" style="max-width:640px;margin:0 auto" data-en="Unwind, smile, and sharpen gentle focus with four interactive games crafted to calm your busy brain." data-hi="मन हल्का करें, मुस्कुराएँ और इन चार शांत खेलों के साथ अपनी एकाग्रता बढ़ाएँ।">Unwind, smile, and sharpen gentle focus with four interactive games crafted to calm your busy brain.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-pills" role="tablist">
+            <button type="button" class="hp-pill is-active" data-g="bubble" data-en="🫧 Bubble Pop Calm" data-hi="🫧 शांत बबल पॉप">🫧 Bubble Pop Calm</button>
+            <button type="button" class="hp-pill" data-g="memory" data-en="🧠 Emotion Match (3D)" data-hi="🧠 इमोशन मैच (3D)">🧠 Emotion Match (3D)</button>
+            <button type="button" class="hp-pill" data-g="focus" data-en="🎨 Focus Flow" data-hi="🎨 फ़ोकस फ़्लो">🎨 Focus Flow</button>
+            <button type="button" class="hp-pill" data-g="word" data-en="🧩 Word Scramble" data-hi="🧩 शब्द पहेली">🧩 Word Scramble</button>
+          </div>
+
+          <!-- Game 1: Bubble Pop Calm -->
+          <div class="hp-card game-pane is-active text-center" id="pane-bubble">
+            <div class="flex-between mb-2">
+              <strong id="bubble-score" style="font-size:1.1rem">Popped: 0</strong>
+              <span class="hp-badge hp-badge-mint" data-en="Tap floating bubbles for harmonic chimes!" data-hi="मधुर ध्वनि के लिए बुलबुलों पर टैप करें!">Tap floating bubbles for harmonic chimes!</span>
+            </div>
+            <canvas id="bubble-canvas"></canvas>
+          </div>
+
+          <!-- Game 2: Emotion Match 3D Flip -->
+          <div class="hp-card game-pane text-center" id="pane-memory">
+            <div class="flex-between mb-1">
+              <span style="font-weight:700" id="mem-stats">Moves: 0 · Pairs: 0/6</span>
+              <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="mem-reset">🔄 <span data-en="New Game" data-hi="नया खेल">New Game</span></button>
+            </div>
+            <div class="mem-grid" id="mem-grid"></div>
+          </div>
+
+          <!-- Game 3: Focus Flow (Gentle Stroop) -->
+          <div class="hp-card game-pane text-center" id="pane-focus" style="max-width:620px;margin:0 auto">
+            <span class="hp-badge hp-badge-iris" data-en="Tap the COLOR of the text (not the word!)" data-hi="शब्द नहीं, उसके रंग पर टैप करें!">Tap the COLOR of the text (not the word!)</span>
+            <div class="focus-word" id="focus-word">SKY</div>
+            <div class="hp-grid hp-grid-2" id="focus-btns"></div>
+            <p class="mt-2" style="font-weight:700" id="focus-score">Streak: 0</p>
+          </div>
+
+          <!-- Game 4: Word Scramble -->
+          <div class="hp-card game-pane text-center" id="pane-word" style="max-width:620px;margin:0 auto">
+            <span class="hp-badge hp-badge-sun" id="word-hint">Hint: Warm feeling inside</span>
+            <div class="scramble-word" id="scramble-letters">P H Y P A</div>
+            <div style="display:flex;gap:8px;max-width:340px;margin:0 auto">
+              <input type="text" class="hp-input" id="word-guess" placeholder="Type word..." style="text-transform:uppercase;text-align:center;font-weight:700" />
+              <button type="button" class="hp-btn hp-btn-primary" id="word-check" data-en="Check" data-hi="जाँचें">Check</button>
+            </div>
+            <p class="mt-2" style="font-weight:700" id="word-msg"></p>
+            <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="word-next" data-en="Skip Word →" data-hi="अगला शब्द →">Skip Word →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const lang = () => window.HappitudeI18n.getLang();
+        document.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('[data-g]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          document.querySelectorAll('.game-pane').forEach((p) => p.classList.toggle('is-active', p.id === 'pane-' + b.dataset.g));
+          if (b.dataset.g === 'bubble') sizeBubbleCanvas();
+        }));
+
+        /* 1. Bubble Pop Calm */
+        const bCanvas = document.getElementById('bubble-canvas');
+        const bCtx = bCanvas.getContext('2d');
+        const B_COLS = ['#0ea5e9', '#10b981', '#7c3aed', '#f59e0b', '#f472b6', '#06b6d4'];
+        const PENT = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+        let bubbles = [], popped = 0;
+        function sizeBubbleCanvas() {
+          const r = bCanvas.getBoundingClientRect();
+          bCanvas.width = Math.max(300, r.width);
+          bCanvas.height = 340;
+        }
+        sizeBubbleCanvas();
+        window.addEventListener('resize', sizeBubbleCanvas);
+        function spawnBubble() {
+          const r = 18 + Math.random() * 24;
+          bubbles.push({ x: r + Math.random() * (bCanvas.width - r * 2), y: bCanvas.height + r, r, vy: 0.6 + Math.random() * 1.1, col: B_COLS[Math.floor(Math.random() * B_COLS.length)], phase: Math.random() * 6 });
+        }
+        for (let i = 0; i < 10; i++) { spawnBubble(); bubbles[i].y = Math.random() * 320; }
+        function drawBubbles() {
+          bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+          bubbles.forEach((b) => {
+            b.y -= b.vy; b.phase += 0.03; b.x += Math.sin(b.phase) * 0.4;
+            const g = bCtx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, 3, b.x, b.y, b.r);
+            g.addColorStop(0, 'rgba(255,255,255,0.85)');
+            g.addColorStop(0.6, b.col + '66');
+            g.addColorStop(1, b.col + 'AA');
+            bCtx.beginPath(); bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); bCtx.fillStyle = g; bCtx.fill();
+            bCtx.strokeStyle = 'rgba(255,255,255,0.7)'; bCtx.lineWidth = 1.5; bCtx.stroke();
+          });
+          bubbles = bubbles.filter((b) => b.y > -b.r - 10);
+          while (bubbles.length < 11) spawnBubble();
+          requestAnimationFrame(drawBubbles);
+        }
+        bCanvas.addEventListener('pointerdown', (e) => {
+          const rect = bCanvas.getBoundingClientRect();
+          const x = e.clientX - rect.left, y = e.clientY - rect.top;
+          for (let i = bubbles.length - 1; i >= 0; i--) {
+            const b = bubbles[i];
+            if (Math.hypot(x - b.x, y - b.y) <= b.r + 10) {
+              bubbles.splice(i, 1); popped++;
+              document.getElementById('bubble-score').textContent = (lang() === 'hi' ? 'फोड़े: ' : 'Popped: ') + popped;
+              window.HappitudeAudio?.playChime(PENT[popped % PENT.length], 0.65, 0.11);
+              if (popped === 15) window.HappitudeCore.addXP(10, 'Calm bubble session complete!', 'बबल पॉप खेल पूरा!');
+              break;
+            }
+          }
+        });
+        drawBubbles();
+
+        /* 2. Emotion Match 3D Flip */
+        const EMOJIS = ['😊', '🌈', '🌻', '🦋', '🌟', '💚'];
+        let flipped = [], moves = 0, pairs = 0;
+        function initMem() {
+          const deck = [...EMOJIS, ...EMOJIS].sort(() => Math.random() - 0.5);
+          flipped = []; moves = 0; pairs = 0;
+          updateMemStats();
+          const host = document.getElementById('mem-grid');
+          host.innerHTML = deck.map((em) => `
+            <button type="button" class="hp-flip-card mem-tile" data-em="${em}" aria-label="Memory card">
+              <div class="hp-flip-inner">
+                <div class="hp-flip-front">?</div>
+                <div class="hp-flip-back">${em}</div>
+              </div>
+            </button>
+          `).join('');
+          host.querySelectorAll('.mem-tile').forEach((card) => card.addEventListener('click', () => {
+            if (card.classList.contains('is-flipped') || card.classList.contains('is-matched') || flipped.length === 2) return;
+            card.classList.add('is-flipped');
+            window.HappitudeAudio?.playChime(440, 0.25, 0.06);
+            flipped.push(card);
+            if (flipped.length === 2) {
+              moves++; updateMemStats();
+              const [a, b] = flipped;
+              if (a.dataset.em === b.dataset.em) {
+                setTimeout(() => {
+                  a.classList.add('is-matched'); b.classList.add('is-matched'); flipped = []; pairs++; updateMemStats();
+                  window.HappitudeAudio?.playChime(659, 0.45, 0.1);
+                  if (pairs === 6) {
+                    window.Happitude3D?.burstConfetti({ count: 55 });
+                    window.HappitudeCore.addXP(15, `Won Emotion Match in ${moves} moves!`, `${moves} चालों में इमोशन मैच जीता!`);
+                  }
+                }, 400);
+              } else {
+                setTimeout(() => { a.classList.remove('is-flipped'); b.classList.remove('is-flipped'); flipped = []; }, 780);
+              }
+            }
+          }));
+        }
+        function updateMemStats() {
+          document.getElementById('mem-stats').textContent = lang() === 'hi' ? `चालें: ${moves} · जोड़ियाँ: ${pairs}/6` : `Moves: ${moves} · Pairs: ${pairs}/6`;
+        }
+        document.getElementById('mem-reset').addEventListener('click', initMem);
+        initMem();
+
+        /* 3. Focus Flow (Stroop) */
+        const COLORS = [
+          { name: 'SKY BLUE', hi: 'आसमानी', hex: '#0ea5e9' },
+          { name: 'EMERALD', hi: 'हरा', hex: '#10b981' },
+          { name: 'SUNSET', hi: 'नारंगी', hex: '#f97316' },
+          { name: 'VIOLET', hi: 'बैंगनी', hex: '#7c3aed' }
+        ];
+        let streak = 0, targetHex = '';
+        function nextFocus() {
+          const word = COLORS[Math.floor(Math.random() * COLORS.length)];
+          const ink = COLORS[Math.floor(Math.random() * COLORS.length)];
+          targetHex = ink.hex;
+          const el = document.getElementById('focus-word');
+          el.textContent = lang() === 'hi' ? word.hi : word.name;
+          el.style.color = ink.hex;
+          document.getElementById('focus-btns').innerHTML = COLORS.map((c) => `
+            <button type="button" class="hp-btn" style="background:${c.hex};color:#fff" data-hex="${c.hex}">${lang() === 'hi' ? c.hi : c.name}</button>
+          `).join('');
+          document.querySelectorAll('[data-hex]').forEach((b) => b.addEventListener('click', () => {
+            if (b.dataset.hex === targetHex) {
+              streak++;
+              window.HappitudeAudio?.playChime(587, 0.35, 0.08);
+              if (streak === 5) window.HappitudeCore.addXP(10, '5-in-a-row Focus streak!', 'फ़ोकस फ़्लो में 5 लगातार सही!');
+            } else {
+              streak = 0;
+              window.HappitudeCore.toast(lang() === 'hi' ? 'फिर से कोशिश करें!' : 'Try again — watch the ink color!', 'info', 1600);
+            }
+            document.getElementById('focus-score').textContent = (lang() === 'hi' ? 'लगातार सही: ' : 'Streak: ') + streak;
+            nextFocus();
+          }));
+        }
+        nextFocus();
+
+        /* 4. Word Scramble */
+        const WORDS = [
+          { word: 'HAPPY', hint: 'Warm joyful feeling inside', hi: 'खुशी से जुड़ा शब्द' },
+          { word: 'BRAVE', hint: 'Having courage even when nervous', hi: 'साहस से जुड़ा शब्द' },
+          { word: 'SMILE', hint: 'Something kind you can share for free', hi: 'जो आप मुफ़्त में बाँट सकते हैं' },
+          { word: 'PEACE', hint: 'Calm and quiet inside your mind', hi: 'मन की शांति' },
+          { word: 'KIND', hint: 'Being gentle and helpful to others', hi: 'दूसरों के प्रति दयालु होना' }
+        ];
+        let wi = 0;
+        function scramble(s) {
+          let arr = s.split('');
+          do { arr.sort(() => Math.random() - 0.5); } while (arr.join('') === s);
+          return arr.join(' ');
+        }
+        function renderWord() {
+          const w = WORDS[wi];
+          document.getElementById('word-hint').textContent = (lang() === 'hi' ? 'संकेत: ' + w.hi : 'Hint: ' + w.hint);
+          document.getElementById('scramble-letters').textContent = scramble(w.word);
+          document.getElementById('word-guess').value = '';
+          document.getElementById('word-msg').textContent = '';
+        }
+        document.getElementById('word-check').addEventListener('click', () => {
+          const guess = document.getElementById('word-guess').value.trim().toUpperCase();
+          if (guess === WORDS[wi].word) {
+            window.Happitude3D?.burstConfetti({ count: 35 });
+            window.HappitudeAudio?.playChime(659, 0.55, 0.1);
+            window.HappitudeCore.addXP(10, 'Solved the word puzzle!', 'शब्द पहेली हल की!');
+            wi = (wi + 1) % WORDS.length;
+            setTimeout(renderWord, 700);
+          } else {
+            document.getElementById('word-msg').textContent = lang() === 'hi' ? 'लगभग सही! एक बार फिर कोशिश करें।' : 'Almost! Give it another try.';
+          }
+        });
+        document.getElementById('word-next').addEventListener('click', () => { wi = (wi + 1) % WORDS.length; renderWord(); });
+        renderWord();
+        document.addEventListener('happitude:langchange', () => { updateMemStats(); nextFocus(); renderWord(); });
+      })();
+    </script>
+  </body>
+</html>

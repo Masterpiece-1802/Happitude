@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://happitude.pages.dev/sitemap.xml

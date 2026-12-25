@@ -1,217 +1,462 @@
 <!DOCTYPE html>
-<html class="has-navbar-fixed-top">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Home</title>
-
+    <title>Happitude — Interactive Mental Well-Being & Happiness Platform for Students</title>
+    <meta name="description" content="Free, safe, bilingual (English & Hindi) mental well-being assessment, 3D breathing exercises, mood tracker, gratitude journal, mindful games, sound studio, and school insights for children & students in India." />
+    <meta name="keywords" content="Happitude, student mental well-being, children happiness test, school wellness survey, mindfulness for kids India, Hindi English mental health app, Tele-MANAS 14416, mood tracker, breathing exercise, Smart India Hackathon" />
+    <meta name="author" content="Team Captivators — Amrutvahini College of Engineering, Sangamner" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/?lang=hi" />
+    <link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Happitude" />
+    <meta property="og:title" content="Happitude — How Happy Are You Today?" />
+    <meta property="og:description" content="Interactive 3D mental well-being platform for students, kids, teachers & parents in English & Hindi." />
+    <meta property="og:url" content="https://happitude.pages.dev/" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Happitude — Student Mental Well-Being Platform" />
+    <meta name="twitter:description" content="Take a free bilingual happiness quiz, play mindful games, breathe in 3D, and explore school wellness insights." />
+    <meta name="twitter:image" content="https://happitude.pages.dev/images/og-cover.png" />
+
+    <!-- Fonts: Fredoka + Plus Jakarta Sans + Noto Sans Devanagari + Atkinson Hyperlegible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
     <link rel="stylesheet" href="style/index.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    />
 
-    <script
-      src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-      integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="
-      crossorigin="anonymous"
-    ></script>
-
-    <link rel="stylesheet" href="style/navbar.css" />
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://happitude.pages.dev/#website",
+          "url": "https://happitude.pages.dev/",
+          "name": "Happitude",
+          "inLanguage": ["en-IN", "hi-IN"],
+          "description": "Interactive bilingual mental well-being assessment and wellness platform for children, students, teachers, and parents in India.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://happitude.pages.dev/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://happitude.pages.dev/#org",
+          "name": "Team Captivators — Happitude",
+          "url": "https://happitude.pages.dev/",
+          "logo": "https://happitude.pages.dev/images/logo.png",
+          "sameAs": ["https://github.com/Masterpiece-1802/happitude"],
+          "parentOrganization": {
+            "@type": "CollegeOrUniversity",
+            "name": "Amrutvahini College of Engineering, Sangamner",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Sangamner",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            }
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Happitude Mental Well-Being Companion",
+          "url": "https://happitude.pages.dev/",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "Web Browser",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+          "inLanguage": ["en", "hi"],
+          "featureList": [
+            "Weighted student happiness self-assessment",
+            "School environment star-rating survey",
+            "State and school analytics dashboard",
+            "3D guided breathing & meditation",
+            "Private local mood tracker and gratitude journal",
+            "Built-in mindful mini-games & ambient sound mixer",
+            "English and Hindi bilingual support",
+            "Accessibility drawer with Read-Aloud and dyslexia font"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Happitude free and safe for school students?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Happitude is completely free, open-source (MIT), and ad-free. The Mood Tracker, Gratitude Journal, Water Tracker, and Drawing Canvas stay 100% inside your own browser without uploading personal entries."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use Happitude in both English and Hindi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Use the EN / हिं language toggle in the navigation bar anytime to switch the interface, guidance, breathing cues, games, journal prompts, and Read-Aloud voice between English and Hindi."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the Happiness Test a medical diagnosis?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Happitude is an educational self-reflection tool, not a clinical diagnosis. For urgent or ongoing support in India, call Tele-MANAS (14416), CHILDLINE (1098), or NCERT Manodarpan (8448440632)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I take the quiz without creating an account?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Guest / Offline Mode on the registration page lets anyone complete the full bilingual happiness assessment privately without entering a name or email."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
 
-  <body>
-    <nav class="playful-navbar" role="navigation" aria-label="main navigation">
-      <div class="nav-background">
-        <div class="bubble-container" id="bubbleContainer"></div>
-        <div class="nav-rainbow"></div>
-      </div>
+  <body data-title-en="Happitude — Interactive Mental Well-Being & Happiness Platform for Students" data-title-hi="हैप्पीट्यूड — विद्यार्थियों के लिए मानसिक स्वास्थ्य और खुशी मंच">
+    <div id="hp-navbar-mount"></div>
 
-      <div class="navbar-container">
-        <div class="navbar-brand">
-          <a class="navbar-item logo-container" href="index.html">
-            <img
-              class="nav-logo"
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle"></span>
-          </a>
-
-          <button class="playful-burger" id="playfulBurger" aria-label="menu">
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-          </button>
-        </div>
-
-        <div class="navbar-menu playful-menu" id="playfulMenu">
-          <div class="navbar-start">
-            <a class="navbar-item playful-nav-item" href="index.html">
-              <span class="nav-icon">🏠</span>
-              <span class="nav-text">Home</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="insights.html">
-              <span class="nav-icon">💡</span>
-              <span class="nav-text">Insights</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="activities.html">
-              <span class="nav-icon">🎯</span>
-              <span class="nav-text">Activities</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="quotes.html">
-              <span class="nav-icon">🗣️</span>
-              <span class="nav-text">Quotes</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="tips.html">
-              <span class="nav-icon">💎</span>
-              <span class="nav-text">Tips</span>
-              <span class="nav-bubble"></span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="nav-progress"></div>
-    </nav>
-
-    <div class="hero is-fullheight">
-      <!-- Floating elements 
-      <div class="floating-elements">
-        <div class="floating-icon">😊</div>
-        <div class="floating-icon">🌟</div>
-        <div class="floating-icon">🎈</div>
-        <div class="floating-icon">🎨</div>
-        <div class="floating-icon">🎁</div>
-      </div>-->
-
-      <section class="section">
-        <div class="columns is-vcentered">
-          <div class="column">
-            <div class="box playful-box" id="mainBox">
-              <h1 class="title is-1 has-text-centered-mobile">
-                How Happy Are <br />You?
+    <main id="main-content">
+      <!-- ==================== 3D HERO ==================== -->
+      <section class="home-hero">
+        <div class="hp-container">
+          <div class="home-hero-grid">
+            <div class="home-hero-copy hp-reveal is-visible">
+              <div class="hp-eyebrow" data-i18n="home.badge">Safe · Free · Bilingual (EN / हिं) · Built for India</div>
+              <h1>
+                <span data-i18n="home.h1a">How Happy Are</span><br />
+                <span class="hp-gradient-joy" data-i18n="home.h1b">You Today?</span>
               </h1>
-              <p class="subtitle">
-                Think you might be naturally happier than average? Take this
-                quiz to find out and then learn some expert tips to boost your
-                mood.
+              <p class="hp-lead" data-i18n="home.lead">
+                A playful, science-inspired mental well-being space where students check in with their feelings, explore 3D breathing &amp; games, journal privately, and discover real happiness insights.
               </p>
 
-              <a
-                class="button is-success is-outlined is-medium playful-button"
-                href="login.html"
-              >
-                <span>Take test</span>
-              </a>
-
-              <div class="confetti-container" id="confettiContainer"></div>
-            </div>
-          </div>
-          <div class="column">
-            <div class="tile is-ancestor">
-              <div class="tile is-5 is-vertical is-parent">
-                <div class="tile is-child box playful-quote-box" id="quoteBox">
-                  <p class="title">"Quote"</p>
-                  <p class="quote-content">
-                    There is some kind of sweet innocence in being human, in not
-                    having to be just happy or just sad, in the nature of being
-                    able to be both broken and whole, at the same time.
-                  </p>
-                  <div class="quote-decoration">❝</div>
-                </div>
+              <div class="home-hero-ctas">
+                <a class="hp-btn hp-btn-primary hp-btn-lg" href="login.html">
+                  <span data-i18n="home.ctaTest">Take Happiness Test</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a class="hp-btn hp-btn-secondary hp-btn-lg" href="mood-tracker.html">
+                  <span aria-hidden="true">🌱</span>
+                  <span data-i18n="home.ctaMood">Quick Mood Check</span>
+                </a>
               </div>
-              <div class="tile is-parent">
-                <div class="tile is-child box playful-image-box">
-                  <div class="image-container">
-                    <img
-                      src="images/Surf Van - Vintage Beach Welcome Mat.jpg"
-                      alt="Surf Van at Beach"
-                    />
+
+              <div class="home-trust-row">
+                <span class="hp-badge hp-badge-mint">✓ <span data-i18n="home.trust1">Free &amp; Student-Safe</span></span>
+                <span class="hp-badge">🎓 <span data-i18n="home.trust2">Grades 1–12 &amp; Staff</span></span>
+                <span class="hp-badge hp-badge-iris">🔒 <span data-i18n="home.trust3">Private Local Tools</span></span>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Mood Check Card -->
+            <div class="home-hero-visual">
+              <div class="home-float-chip chip-1 hp-float" aria-hidden="true">
+                <span>🏆</span>
+                <span><strong id="home-xp-val">0</strong> XP</span>
+              </div>
+              <div class="home-float-chip chip-2 hp-float-slow" aria-hidden="true">
+                <span>🌐</span>
+                <span data-en="English · हिंदी" data-hi="हिंदी · English">English · हिंदी</span>
+              </div>
+
+              <div class="hp-card home-mood-card" data-tilt data-tilt-max="10">
+                <div class="tilt-layer">
+                  <div class="home-mood-head">
+                    <div class="home-hero-orb" aria-hidden="true">
+                      <span id="home-mood-face">😊</span>
+                    </div>
+                    <div>
+                      <h2 style="font-size:1.3rem;margin-bottom:0.2rem" data-i18n="home.checkTitle">How are you feeling right now?</h2>
+                      <p style="font-size:0.88rem;margin:0;color:var(--text-muted)" data-i18n="home.checkSub">Tap an emotion for a gentle instant tip!</p>
+                    </div>
                   </div>
-                  <p class="image-caption">
-                    "It's so incredible to finally be understood."
-                  </p>
-                  <div class="sparkle-overlay"></div>
+
+                  <div class="home-mood-grid" role="group" aria-label="Quick mood selector">
+                    <button type="button" class="home-mood-btn" data-mood="joy" aria-pressed="false">
+                      <span class="emoji" aria-hidden="true">😄</span>
+                      <span class="label" data-en="Joyful" data-hi="खुश">Joyful</span>
+                    </button>
+                    <button type="button" class="home-mood-btn" data-mood="calm" aria-pressed="false">
+                      <span class="emoji" aria-hidden="true">😌</span>
+                      <span class="label" data-en="Calm" data-hi="शांत">Calm</span>
+                    </button>
+                    <button type="button" class="home-mood-btn" data-mood="okay" aria-pressed="false">
+                      <span class="emoji" aria-hidden="true">😐</span>
+                      <span class="label" data-en="Okay" data-hi="ठीक">Okay</span>
+                    </button>
+                    <button type="button" class="home-mood-btn" data-mood="worried" aria-pressed="false">
+                      <span class="emoji" aria-hidden="true">😟</span>
+                      <span class="label" data-en="Worried" data-hi="चिंतित">Worried</span>
+                    </button>
+                    <button type="button" class="home-mood-btn" data-mood="tired" aria-pressed="false">
+                      <span class="emoji" aria-hidden="true">😴</span>
+                      <span class="label" data-en="Tired" data-hi="थका">Tired</span>
+                    </button>
+                    <button type="button" class="home-mood-btn" data-mood="sad" aria-pressed="false">
+                      <span class="emoji" aria-hidden="true">🥺</span>
+                      <span class="label" data-en="Low" data-hi="उदास">Low</span>
+                    </button>
+                  </div>
+
+                  <div class="home-mood-response" id="home-mood-response" aria-live="polite">
+                    <p id="home-mood-tip" style="margin:0;font-weight:600;color:var(--text-primary)" data-en="Tip: Every feeling is welcome here. Pick an emoji above to begin!" data-hi="सुझाव: हर भावना का यहाँ स्वागत है। शुरू करने के लिए ऊपर कोई इमोजी चुनें!">
+                      Tip: Every feeling is welcome here. Pick an emoji above to begin!
+                    </p>
+                    <div id="home-mood-action" class="mt-1"></div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </div>
 
-    <footer class="playful-footer">
-      <div class="footer-background">
-        <div class="footer-bubbles" id="footerBubbles"></div>
-        <div class="footer-rainbow"></div>
-      </div>
-
-      <div class="footer-content">
-        <div class="footer-logo">
-          <a href="index.html">
-            <img
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle-footer"></span>
-          </a>
+      <!-- ==================== COMMUNITY PULSE STATS ==================== -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-card home-stats-strip hp-reveal">
+            <div class="home-stat">
+              <div class="home-stat-num hp-gradient-text" id="stat-users">—</div>
+              <div class="home-stat-lbl" data-i18n="home.stat1Label">Self-Check Assessments</div>
+            </div>
+            <div class="home-stat">
+              <div class="home-stat-num hp-gradient-joy" id="stat-states">—</div>
+              <div class="home-stat-lbl" data-i18n="home.stat2Label">States Represented</div>
+            </div>
+            <div class="home-stat">
+              <div class="home-stat-num" style="color:var(--brand-mint)" id="stat-avg">—</div>
+              <div class="home-stat-lbl" data-i18n="home.stat3Label">Avg. Happiness Score</div>
+            </div>
+            <div class="home-stat">
+              <div class="home-stat-num" style="color:var(--brand-sun)">18+</div>
+              <div class="home-stat-lbl" data-i18n="home.stat4Label">Interactive Tools</div>
+            </div>
+          </div>
+          <p class="text-center mt-1" style="font-size:0.78rem;color:var(--text-muted)" id="stat-source-note"></p>
         </div>
+      </section>
 
-        <div class="footer-links">
-          <a href="index.html" class="footer-link">
-            <span class="link-icon">🏠</span>
-            <span class="link-text">Home</span>
-          </a>
-          <a href="insights.html" class="footer-link">
-            <span class="link-icon">💡</span>
-            <span class="link-text">Insights</span>
-          </a>
-          <a href="activities.html" class="footer-link">
-            <span class="link-icon">🎯</span>
-            <span class="link-text">Activities</span>
-          </a>
-          <a href="quotes.html" class="footer-link">
-            <span class="link-icon">🗣️</span>
-            <span class="link-text">Quotes</span>
-          </a>
-          <a href="tips.html" class="footer-link">
-            <span class="link-icon">💎</span>
-            <span class="link-text">Tips</span>
-          </a>
-        </div>
+      <!-- ==================== BENTO 3D TOOLKIT ==================== -->
+      <section class="hp-section">
+        <div class="hp-container">
+          <div class="hp-section-header hp-reveal">
+            <div class="hp-eyebrow" data-i18n="home.bentoEyebrow">Explore Your Toolkit</div>
+            <h2 data-i18n="home.bentoTitle">Everything You Need to Feel Grounded &amp; Bright</h2>
+            <p class="hp-lead" data-i18n="home.bentoLead">Designed with empathy, vivid 3D craft, keyboard accessibility, and instant English/Hindi switching.</p>
+          </div>
 
-        <div class="footer-info">
-          <p class="footer-team">
-            <strong>Team Captivators</strong>
-            <br />
-            <a href="http://www.avcoe.org/">
-              Amrutvahini College of Engineering
+          <div class="hp-grid hp-grid-3">
+            <a class="hp-card home-feature-card hp-reveal" href="login.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb">🧠</div>
+              <h3 data-i18n="home.c1Title">Happiness Self-Test</h3>
+              <p data-i18n="home.c1Desc">Weighted emotion-based quiz for Grades 1–4, 5–8, 9–12 &amp; Staff with instant strengths dashboard.</p>
+              <span class="home-card-link" data-en="Start Assessment →" data-hi="परीक्षण शुरू करें →">Start Assessment →</span>
             </a>
-            <br />
-            Sangamner, Maharashtra
-          </p>
-        </div>
-      </div>
-    </footer>
 
-    <script src="script/navbar.js"></script>
-    <script src="script/index.js"></script>
+            <a class="hp-card home-feature-card hp-reveal hp-reveal-delay-1" href="meditation.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb is-mint">🧘</div>
+              <h3 data-i18n="home.c2Title">3D Breathing &amp; Calm</h3>
+              <p data-i18n="home.c2Desc">Follow the luminous 3D orb through Box Breathing, 4-7-8 Sleep Calm, and singing bowl cues.</p>
+              <span class="home-card-link" data-en="Breathe Now →" data-hi="अभी साँस लें →">Breathe Now →</span>
+            </a>
+
+            <a class="hp-card home-feature-card hp-reveal hp-reveal-delay-2" href="mood-tracker.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb is-sun">🌱</div>
+              <h3 data-i18n="home.c3Title">Mood Tracker &amp; Garden</h3>
+              <p data-i18n="home.c3Desc">Log daily feelings and watch your private Emotion Garden bloom with every check-in.</p>
+              <span class="home-card-link" data-en="Plant a Mood →" data-hi="मूड दर्ज करें →">Plant a Mood →</span>
+            </a>
+
+            <a class="hp-card home-feature-card hp-reveal" href="games.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb is-coral">🎮</div>
+              <h3 data-i18n="home.c4Title">Mindful Mini-Games</h3>
+              <p data-i18n="home.c4Desc">Play Bubble Pop Calm, Emotion Match, Focus Flow &amp; Word Scramble right in your browser.</p>
+              <span class="home-card-link" data-en="Open Arcade →" data-hi="आर्केड खोलें →">Open Arcade →</span>
+            </a>
+
+            <a class="hp-card home-feature-card hp-reveal hp-reveal-delay-1" href="music.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb is-iris">🎵</div>
+              <h3 data-i18n="home.c5Title">Sound Studio Mixer</h3>
+              <p data-i18n="home.c5Desc">Blend rain, ocean waves, forest breeze &amp; play piano, guitar, xylophone or drums live.</p>
+              <span class="home-card-link" data-en="Mix Sounds →" data-hi="ध्वनि बनाएँ →">Mix Sounds →</span>
+            </a>
+
+            <a class="hp-card home-feature-card hp-reveal hp-reveal-delay-2" href="journal.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb">📔</div>
+              <h3 data-i18n="home.c6Title">Private Journal</h3>
+              <p data-i18n="home.c6Desc">Write gratitude &amp; big feelings with guided prompts. 100% browser-only — never uploaded.</p>
+              <span class="home-card-link" data-en="Open Diary →" data-hi="डायरी खोलें →">Open Diary →</span>
+            </a>
+
+            <a class="hp-card home-feature-card hp-reveal" href="insights.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb is-mint">📊</div>
+              <h3 data-i18n="home.c7Title">Regional Insights</h3>
+              <p data-i18n="home.c7Desc">Interactive Chart.js analytics across states &amp; schools with CSV &amp; PNG export.</p>
+              <span class="home-card-link" data-en="View Analytics →" data-hi="विश्लेषण देखें →">View Analytics →</span>
+            </a>
+
+            <a class="hp-card home-feature-card hp-reveal hp-reveal-delay-1" href="resources.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb is-sun">📚</div>
+              <h3 data-i18n="home.c8Title">Parents &amp; Teachers</h3>
+              <p data-i18n="home.c8Desc">Age-wise emotional milestones, classroom 5-minute routines &amp; expert conversation starters.</p>
+              <span class="home-card-link" data-en="Read Guides →" data-hi="गाइड पढ़ें →">Read Guides →</span>
+            </a>
+
+            <a class="hp-card home-feature-card hp-reveal hp-reveal-delay-2" href="support.html" data-tilt data-tilt-max="8">
+              <div class="hp-icon-orb is-coral">💚</div>
+              <h3 data-i18n="home.c9Title">Support &amp; Helplines</h3>
+              <p data-i18n="home.c9Desc">5-4-3-2-1 grounding, Worry Box &amp; 24/7 verified Indian helplines (Tele-MANAS 14416, Childline 1098).</p>
+              <span class="home-card-link" data-en="Get Support →" data-hi="सहायता पाएँ →">Get Support →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DAILY QUOTE 3D SHOWCASE ==================== -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-card home-quote-banner hp-reveal" data-tilt data-tilt-max="5">
+            <div class="tilt-layer">
+              <div class="hp-badge hp-badge-sun mb-2">✨ <span data-en="Daily Spark of Positivity" data-hi="आज का सकारात्मक विचार">Daily Spark of Positivity</span></div>
+              <blockquote class="home-quote-text" id="home-daily-quote">
+                "There is some kind of sweet innocence in being human, in not having to be just happy or just sad, in the nature of being able to be both broken and whole, at the same time."
+              </blockquote>
+              <p class="home-quote-author" id="home-daily-author">— Happitude Collection</p>
+              <div class="flex-center mt-2">
+                <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="home-next-quote">🔄 <span data-en="Next Quote" data-hi="अगला विचार">Next Quote</span></button>
+                <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="home-speak-quote">🔊 <span data-en="Read Aloud" data-hi="पढ़कर सुनाएँ">Read Aloud</span></button>
+                <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="home-copy-quote">📋 <span data-i18n="common.copy">Copy</span></button>
+                <a class="hp-btn hp-btn-ghost hp-btn-sm" href="quotes.html" data-en="All Quotes →" data-hi="सभी उद्धरण →">All Quotes →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOW IT WORKS ==================== -->
+      <section class="hp-section">
+        <div class="hp-container">
+          <div class="hp-section-header hp-reveal">
+            <div class="hp-eyebrow" data-i18n="home.howEyebrow">Simple 3-Step Journey</div>
+            <h2 data-i18n="home.howTitle">Start Feeling Lighter in Under 3 Minutes</h2>
+          </div>
+
+          <div class="hp-grid hp-grid-3">
+            <div class="hp-card home-step-card hp-reveal">
+              <div class="home-step-num">1</div>
+              <h3 data-i18n="home.step1Title">Check In Safely</h3>
+              <p data-i18n="home.step1Desc">Choose your class (or Guest Mode) and answer gentle emotion-based questions — no grades, no judgment.</p>
+            </div>
+            <div class="hp-card home-step-card hp-reveal hp-reveal-delay-1">
+              <div class="home-step-num" style="background:var(--grad-mint)">2</div>
+              <h3 data-i18n="home.step2Title">See Your Snapshot</h3>
+              <p data-i18n="home.step2Desc">Receive a personalized score gauge, strengths summary, and optional School Environment Survey.</p>
+            </div>
+            <div class="hp-card home-step-card hp-reveal hp-reveal-delay-2">
+              <div class="home-step-num" style="background:var(--grad-iris)">3</div>
+              <h3 data-i18n="home.step3Title">Play &amp; Grow Daily</h3>
+              <p data-i18n="home.step3Desc">Pick a 3-minute calm breath, mindful game, yoga stretch, ambient rain mix, or gratitude note.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== RICH TEXT FAQ ==================== -->
+      <section class="hp-section-sm">
+        <div class="hp-container" style="max-width:860px">
+          <div class="hp-section-header hp-reveal">
+            <div class="hp-eyebrow" data-i18n="home.faqEyebrow">Questions &amp; Answers</div>
+            <h2 data-i18n="home.faqTitle">Frequently Asked Questions</h2>
+          </div>
+          <div class="hp-faq-list hp-reveal">
+            <details class="hp-faq-item" open>
+              <summary data-i18n="home.faq1Q">Is Happitude free and safe for school students?</summary>
+              <div class="hp-faq-body" data-i18n="home.faq1A">Yes! Happitude is completely free, open-source (MIT), and ad-free. Your Mood Tracker, Gratitude Journal, Water Tracker, and Drawing Canvas stay 100% inside your own browser — never uploaded to any server.</div>
+            </details>
+            <details class="hp-faq-item">
+              <summary data-i18n="home.faq2Q">Can I use Happitude in both English and Hindi?</summary>
+              <div class="hp-faq-body" data-i18n="home.faq2A">Absolutely! Click the EN / हिं toggle in the top bar anytime to switch the entire interface, quiz guidance, breathing instructions, games, journal prompts, and Read-Aloud voice between English and Hindi.</div>
+            </details>
+            <details class="hp-faq-item">
+              <summary data-i18n="home.faq3Q">Is the Happiness Test a medical diagnosis?</summary>
+              <div class="hp-faq-body" data-i18n="home.faq3A">No. Happitude is a friendly educational self-reflection tool, not a clinical diagnosis. If you or a child is experiencing persistent distress, please speak to a trusted adult or call Tele-MANAS (14416) or CHILDLINE (1098) 24/7 toll-free.</div>
+            </details>
+            <details class="hp-faq-item">
+              <summary data-i18n="home.faq4Q">Can I take the quiz without creating an account?</summary>
+              <div class="hp-faq-body" data-i18n="home.faq4A">Yes! On the registration page, you can use Guest / Offline Mode to take the complete bilingual happiness assessment instantly without sharing your name or email.</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HELPLINE TRUST BAR ==================== -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-helpline-bar hp-reveal">
+            <div>
+              <h3 style="font-size:1.15rem;margin-bottom:0.2rem" data-i18n="home.helpTitle">Need someone kind to talk to right now?</h3>
+              <p style="margin:0;font-size:0.9rem" data-i18n="home.helpSub">Free, confidential 24/7 support across India — you are never alone.</p>
+            </div>
+            <div class="hp-helpline-chips">
+              <a class="hp-helpline-chip" href="tel:14416">📞 Tele-MANAS: <strong>14416</strong></a>
+              <a class="hp-helpline-chip" href="tel:1098">🧒 CHILDLINE: <strong>1098</strong></a>
+              <a class="hp-helpline-chip" href="tel:8448440632">🎓 Manodarpan: <strong>8448440632</strong></a>
+              <a class="hp-btn hp-btn-primary hp-btn-sm" href="support.html" data-en="More Help →" data-hi="और सहायता →">More Help →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FINAL CTA ==================== -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="home-final-cta hp-reveal">
+            <h2 style="color:#fff" data-i18n="home.ctaBannerTitle">Ready to brighten your day?</h2>
+            <p style="color:rgba(255,255,255,0.9);max-width:560px;margin:0 auto 1.6rem" data-i18n="home.ctaBannerSub">Take the 2-minute Happiness Check-In or jump straight into a calming activity.</p>
+            <div class="flex-center">
+              <a class="hp-btn hp-btn-lg" style="background:#fff;color:#0284c7" href="login.html" data-i18n="home.ctaTest">Take Happiness Test</a>
+              <a class="hp-btn hp-btn-lg" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.45)" href="games.html" data-en="🎮 Play Mindful Games" data-hi="🎮 शांत खेल खेलें">🎮 Play Mindful Games</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script type="module" src="script/index.js"></script>
   </body>
 </html>

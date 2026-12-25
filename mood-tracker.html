@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Mood Tracker &amp; Emotion Garden — Happitude</title>
+    <meta name="description" content="Track your daily emotions privately in your browser, visualize mood trends with Chart.js, build streaks, and watch your interactive Emotion Garden bloom with every check-in. English & Hindi." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/mood-tracker.html" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <style>
+      .mood-pick-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.65rem; }
+      @media (max-width: 720px) { .mood-pick-grid { grid-template-columns: repeat(3, 1fr); } }
+      .m-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0.9rem 0.4rem; border-radius: 16px; border: 2px solid var(--border-subtle); background: var(--bg-subtle); cursor: pointer; font-family: inherit; transition: all 200ms var(--ease-bounce); color: var(--text-primary); }
+      .m-btn span.em { font-size: 1.9rem; }
+      .m-btn.is-active { background: var(--grad-primary); color: #fff; border-color: transparent; transform: translateY(-4px); box-shadow: 0 10px 22px -6px rgba(14, 165, 233, 0.5); }
+      .garden-box { min-height: 150px; border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(186, 230, 253, 0.38) 0%, rgba(167, 243, 208, 0.42) 100%); border: 1px solid var(--border-strong); padding: 1.25rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; justify-content: center; }
+      .garden-flower { font-size: 2.2rem; animation: floatY 4s ease-in-out infinite; cursor: default; }
+      .mood-log-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0.85rem 1rem; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); margin-bottom: 0.55rem; flex-wrap: wrap; }
+      .tag-chip { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border-subtle); background: var(--bg-card-solid); font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--text-secondary); }
+      .tag-chip.is-active { background: var(--brand-sky); color: #fff; border-color: var(--brand-sky); }
+    </style>
+  </head>
+
+  <body data-title-en="Mood Tracker & Emotion Garden — Happitude" data-title-hi="मूड ट्रैकर और भावना बगीचा — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
+
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.mood">Mood Tracker</span>
+          </nav>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">🌱 <span data-en="100% Private · Saved Locally" data-hi="100% निजी · केवल आपके ब्राउज़र में">100% Private · Saved Locally</span></div>
+            <h1 data-en="Daily Mood Tracker &amp; Emotion Garden" data-hi="दैनिक मूड ट्रैकर और भावना बगीचा">Daily Mood Tracker &amp; Emotion Garden</h1>
+            <p class="hp-lead" style="max-width:650px;margin:0 auto" data-en="Check in once a day, spot your mood patterns, and plant a glowing flower in your personal garden!" data-hi="हर दिन अपना मूड दर्ज करें, पैटर्न समझें और अपने बगीचे में एक नया फूल खिलाएँ!">Check in once a day, spot your mood patterns, and plant a glowing flower in your personal garden!</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-grid hp-grid-2">
+            <!-- Check-In Form -->
+            <div class="hp-card hp-reveal is-visible">
+              <h2 style="font-size:1.45rem" data-en="Log Today’s Feeling" data-hi="आज की भावना दर्ज करें">Log Today’s Feeling</h2>
+              <div class="mood-pick-grid mb-2" id="mood-picks"></div>
+              <label class="hp-label" for="mood-note" data-en="What influenced your mood? (optional)" data-hi="आपके मूड की वजह क्या रही? (वैकल्पिक)">What influenced your mood? (optional)</label>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0.85rem" id="mood-tags"></div>
+              <textarea class="hp-textarea mb-2" id="mood-note" style="min-height:78px" data-ph-en="Write a short note to your future self..." data-ph-hi="अपने लिए एक छोटी टिप्पणी लिखें..." placeholder="Write a short note to your future self..."></textarea>
+              <button type="button" class="hp-btn hp-btn-primary" style="width:100%" id="save-mood">🌱 <span data-en="Save Mood & Plant Flower" data-hi="मूड सहेजें और फूल लगाएँ">Save Mood &amp; Plant Flower</span></button>
+            </div>
+
+            <!-- Emotion Garden + Stats -->
+            <div class="hp-card hp-reveal is-visible">
+              <div class="flex-between mb-1">
+                <h2 style="font-size:1.45rem;margin:0" data-en="Your Emotion Garden" data-hi="आपका भावना बगीचा">Your Emotion Garden</h2>
+                <span class="hp-badge hp-badge-mint" id="garden-count">0 blooms</span>
+              </div>
+              <div class="garden-box mb-2" id="garden-box"></div>
+              <div style="height:210px;position:relative"><canvas id="moodChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- History -->
+          <div class="hp-card mt-3 hp-reveal">
+            <div class="flex-between mb-2">
+              <h2 style="font-size:1.35rem;margin:0" data-en="Recent Check-Ins" data-hi="हाल के चेक-इन">Recent Check-Ins</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="export-moods">📄 <span data-en="Export CSV" data-hi="CSV निर्यात">Export CSV</span></button>
+                <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="clear-moods" data-i18n="common.clear">Clear</button>
+              </div>
+            </div>
+            <div id="mood-history"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const MOODS = [
+          { id: 'joy', em: '😄', score: 5, flower: '🌻', en: 'Joyful', hi: 'खुश' },
+          { id: 'calm', em: '😌', score: 4, flower: '🌸', en: 'Calm', hi: 'शांत' },
+          { id: 'proud', em: '🤩', score: 5, flower: '🌺', en: 'Proud', hi: 'गर्वित' },
+          { id: 'okay', em: '😐', score: 3, flower: '🌼', en: 'Okay', hi: 'ठीक' },
+          { id: 'tired', em: '😴', score: 2, flower: '🌷', en: 'Tired', hi: 'थका' },
+          { id: 'low', em: '🥺', score: 1, flower: '🪻', en: 'Low', hi: 'उदास' }
+        ];
+        const TAGS = [
+          { id: 'school', en: 'School', hi: 'स्कूल' },
+          { id: 'friends', en: 'Friends', hi: 'दोस्त' },
+          { id: 'family', en: 'Family', hi: 'परिवार' },
+          { id: 'sleep', en: 'Sleep', hi: 'नींद' },
+          { id: 'play', en: 'Play / Sports', hi: 'खेल' },
+          { id: 'study', en: 'Exams / Study', hi: 'पढ़ाई' }
+        ];
+        let picked = 'joy';
+        const pickedTags = new Set();
+        let chart = null;
+        const lang = () => window.HappitudeI18n.getLang();
+        const getLog = () => window.HappitudeCore.readStore('happitude_mood_log', []);
+
+        function renderForm() {
+          document.getElementById('mood-picks').innerHTML = MOODS.map((m) => `
+            <button type="button" class="m-btn ${picked === m.id ? 'is-active' : ''}" data-m="${m.id}">
+              <span class="em">${m.em}</span><span style="font-size:0.78rem;font-weight:700">${lang() === 'hi' ? m.hi : m.en}</span>
+            </button>
+          `).join('');
+          document.querySelectorAll('.m-btn').forEach((b) => b.addEventListener('click', () => { picked = b.dataset.m; renderForm(); }));
+
+          document.getElementById('mood-tags').innerHTML = TAGS.map((t) => `
+            <button type="button" class="tag-chip ${pickedTags.has(t.id) ? 'is-active' : ''}" data-tag="${t.id}">${lang() === 'hi' ? t.hi : t.en}</button>
+          `).join('');
+          document.querySelectorAll('[data-tag]').forEach((b) => b.addEventListener('click', () => {
+            const id = b.dataset.tag;
+            if (pickedTags.has(id)) pickedTags.delete(id); else pickedTags.add(id);
+            renderForm();
+          }));
+        }
+
+        function renderAll() {
+          const log = getLog();
+          document.getElementById('garden-count').textContent = lang() === 'hi' ? `${log.length} फूल` : `${log.length} blooms`;
+          const gBox = document.getElementById('garden-box');
+          gBox.innerHTML = log.length
+            ? log.slice(0, 28).map((entry, idx) => {
+                const m = MOODS.find((x) => x.id === entry.mood) || MOODS[0];
+                return `<span class="garden-flower" style="animation-delay:${(idx * 0.25).toFixed(2)}s" title="${entry.date}: ${m.en}">${m.flower}</span>`;
+              }).join('')
+            : `<p style="margin:0;color:var(--text-muted);font-weight:600">${lang() === 'hi' ? 'अपना पहला फूल खिलाने के लिए आज का मूड सहेजें!' : 'Log your first mood to plant your first flower!'}</p>`;
+
+          const hist = document.getElementById('mood-history');
+          hist.innerHTML = log.length
+            ? log.slice(0, 12).map((e) => {
+                const m = MOODS.find((x) => x.id === e.mood) || MOODS[0];
+                return `
+                  <div class="mood-log-item">
+                    <div>
+                      <strong>${m.em} ${lang() === 'hi' ? m.hi : m.en}</strong>
+                      <span style="color:var(--text-muted);font-size:0.82rem;margin-left:8px">${e.date}</span>
+                      ${e.note ? `<p style="margin:4px 0 0;font-size:0.88rem">${e.note.replace(/</g, '&lt;')}</p>` : ''}
+                    </div>
+                    <div style="display:flex;gap:4px;flex-wrap:wrap">${(e.tags || []).map((t) => `<span class="hp-badge">${t}</span>`).join('')}</div>
+                  </div>
+                `;
+              }).join('')
+            : `<p class="text-center" style="color:var(--text-muted);padding:1.2rem 0">${lang() === 'hi' ? 'अभी कोई प्रविष्टि नहीं।' : 'No check-ins yet.'}</p>`;
+
+          // Chart
+          const last7 = log.slice(0, 7).reverse();
+          const canvas = document.getElementById('moodChart');
+          if (typeof Chart !== 'undefined' && canvas) {
+            if (chart) chart.destroy();
+            chart = new Chart(canvas, {
+              type: 'line',
+              data: {
+                labels: last7.map((e) => e.date.slice(5)),
+                datasets: [{
+                  label: lang() === 'hi' ? 'मूड स्कोर' : 'Mood Score',
+                  data: last7.map((e) => e.score),
+                  borderColor: '#10b981',
+                  backgroundColor: 'rgba(16,185,129,0.2)',
+                  fill: true,
+                  tension: 0.4,
+                  borderWidth: 3,
+                  pointRadius: 5
+                }]
+              },
+              options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 5, ticks: { stepSize: 1 } } }, plugins: { legend: { display: false } } }
+            });
+          }
+        }
+
+        document.getElementById('save-mood').addEventListener('click', () => {
+          const m = MOODS.find((x) => x.id === picked) || MOODS[0];
+          const log = getLog();
+          log.unshift({
+            date: new Date().toISOString().slice(0, 10),
+            mood: m.id,
+            score: m.score,
+            tags: [...pickedTags],
+            note: document.getElementById('mood-note').value.trim()
+          });
+          window.HappitudeCore.writeStore('happitude_mood_log', log);
+          document.getElementById('mood-note').value = '';
+          pickedTags.clear();
+          window.HappitudeAudio?.playChime(587, 0.7, 0.1);
+          window.Happitude3D?.burstConfetti({ count: 32 });
+          window.HappitudeCore.addXP(10, 'Planted a flower in your Mood Garden!', 'मूड बगीचे में एक फूल खिलाने के लिए!');
+          renderForm(); renderAll();
+        });
+
+        document.getElementById('export-moods').addEventListener('click', () => {
+          const csv = 'Date,Mood,Score,Tags,Note\n' + getLog().map((e) => `${e.date},${e.mood},${e.score},"${(e.tags || []).join(';') }","${(e.note || '').replace(/"/g, '""')}"`).join('\n');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+          a.download = 'happitude-mood-log.csv';
+          a.click();
+        });
+        document.getElementById('clear-moods').addEventListener('click', () => {
+          window.HappitudeCore.writeStore('happitude_mood_log', []);
+          renderAll();
+          window.HappitudeCore.toast(lang() === 'hi' ? 'मूड लॉग साफ़ हो गया।' : 'Mood log cleared.', 'info');
+        });
+
+        renderForm(); renderAll();
+        document.addEventListener('happitude:langchange', () => { renderForm(); renderAll(); });
+      })();
+    </script>
+  </body>
+</html>

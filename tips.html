@@ -1,711 +1,357 @@
 <!DOCTYPE html>
-<html class="has-navbar-fixed-top">
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tips & Tricks</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Wellness Tips, Habit Trackers &amp; Drawing Canvas — Happitude</title>
+    <meta name="description" content="Interactive healthy habits toolkit for students: Morning Power Phrases with audio, persistent Water Tracker, 5-min Exercise Timer, Sleep Calculator, Rainbow Snacks, Drawing Canvas & Would You Rather!" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/tips.html" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="style/tips.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <script
-      src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-      integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="
-      crossorigin="anonymous"
-    ></script>
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
 
-    <link rel="stylesheet" href="style/navbar.css" />
+    <style>
+      .tip-pane { display: none; }
+      .tip-pane.is-active { display: block; animation: toastIn 280ms var(--ease-spring); }
+      .cups-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 1rem 0; }
+      .cup-btn {
+        width: 48px; height: 60px; border-radius: 8px 8px 16px 16px;
+        border: 2px solid var(--brand-sky); background: var(--bg-subtle);
+        font-weight: 700; color: var(--text-accent); cursor: pointer; transition: all 220ms var(--ease-bounce);
+      }
+      .cup-btn.is-filled { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff; transform: translateY(-4px); box-shadow: 0 8px 18px -4px rgba(14, 165, 233, 0.5); }
+      .rainbow-btn { width: 42px; height: 42px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: transform 180ms ease; }
+      .rainbow-btn.is-picked { transform: scale(1.18); border-color: var(--text-primary); box-shadow: var(--shadow-md); }
+      #feelings-canvas { width: 100%; height: 240px; background: #ffffff; border-radius: 16px; border: 2px solid var(--border-strong); cursor: crosshair; touch-action: none; display: block; }
+      .swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+      .swatch.is-active { border-color: var(--text-primary); transform: scale(1.15); }
+      .action-check { display: flex; align-items: center; gap: 10px; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--bg-subtle); margin-bottom: 0.5rem; cursor: pointer; }
+      .action-check input { width: 20px; height: 20px; accent-color: var(--brand-mint); }
+      .action-check.is-done span { text-decoration: line-through; color: var(--brand-emerald); }
+    </style>
   </head>
 
-  <body>
-    <nav class="playful-navbar" role="navigation" aria-label="main navigation">
-      <div class="nav-background">
-        <div class="bubble-container" id="bubbleContainer"></div>
-        <div class="nav-rainbow"></div>
-      </div>
+  <body data-title-en="Daily Tips & Healthy Habits — Happitude" data-title-hi="दैनिक सुझाव व अच्छी आदतें — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
 
-      <div class="navbar-container">
-        <div class="navbar-brand">
-          <a class="navbar-item logo-container" href="index.html">
-            <img
-              class="nav-logo"
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle"></span>
-          </a>
-
-          <button class="playful-burger" id="playfulBurger" aria-label="menu">
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-            <span class="burger-bar"></span>
-          </button>
-        </div>
-
-        <div class="navbar-menu playful-menu" id="playfulMenu">
-          <div class="navbar-start">
-            <a class="navbar-item playful-nav-item" href="index.html">
-              <span class="nav-icon">🏠</span>
-              <span class="nav-text">Home</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="insights.html">
-              <span class="nav-icon">💡</span>
-              <span class="nav-text">Insights</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="activities.html">
-              <span class="nav-icon">🎯</span>
-              <span class="nav-text">Activities</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="quotes.html">
-              <span class="nav-icon">🗣️</span>
-              <span class="nav-text">Quotes</span>
-              <span class="nav-bubble"></span>
-            </a>
-
-            <a class="navbar-item playful-nav-item" href="tips.html">
-              <span class="nav-icon">💎</span>
-              <span class="nav-text">Tips</span>
-              <span class="nav-bubble"></span>
-            </a>
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.tips">Tips</span>
+          </nav>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">💎 <span data-en="Interactive Daily Habits Lab" data-hi="दैनिक अच्छी आदतों की प्रयोगशाला">Interactive Daily Habits Lab</span></div>
+            <h1 data-en="Daily Tips &amp; Healthy Habits" data-hi="दैनिक सुझाव और अच्छी आदतें">Daily Tips &amp; Healthy Habits</h1>
+            <p class="hp-lead" style="max-width:660px;margin:0 auto" data-en="Build joyful routines for mind, body, sleep, nutrition &amp; creativity — every tracker saves privately in your browser!" data-hi="मन, शरीर, नींद, पोषण और रचनात्मकता के लिए अच्छी आदतें बनाएँ — सब कुछ ब्राउज़र में सेव रहता है!">Build joyful routines for mind, body, sleep, nutrition &amp; creativity — every tracker saves privately in your browser!</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="nav-progress"></div>
-    </nav>
-
-    <div class="hero is-fullheight">
-      <div class="hero-body">
-        <div class="container">
-          <div class="header-decoration">
-            <div class="decoration-star">⭐</div>
-            <h1 class="title has-text-centered main-title">
-              Fun for Awesome Kids!
-            </h1>
-            <div class="decoration-star">🌟</div>
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-pills" role="tablist" aria-label="Tips sections">
+            <button type="button" class="hp-pill is-active" data-tab="positive" role="tab" aria-selected="true" data-en="✨ Positive Thinking" data-hi="✨ सकारात्मक सोच">✨ Positive Thinking</button>
+            <button type="button" class="hp-pill" data-tab="health" role="tab" aria-selected="false" data-en="💧 Water, Move & Sleep" data-hi="💧 पानी, व्यायाम व नींद">💧 Water, Move &amp; Sleep</button>
+            <button type="button" class="hp-pill" data-tab="food" role="tab" aria-selected="false" data-en="🌈 Healthy Snacks" data-hi="🌈 स्वस्थ नाश्ता">🌈 Healthy Snacks</button>
+            <button type="button" class="hp-pill" data-tab="journal" role="tab" aria-selected="false" data-en="🎨 Draw Your Feelings" data-hi="🎨 भावनाएँ ड्रॉ करें">🎨 Draw Your Feelings</button>
+            <button type="button" class="hp-pill" data-tab="fun" role="tab" aria-selected="false" data-en="🤔 Would You Rather" data-hi="🤔 आप क्या चुनेंगे?">🤔 Would You Rather</button>
           </div>
 
-          <div class="tab-content">
-            <!-- Positive Thinking Tab -->
-            <div class="tab-pane is-active" id="positive">
-              <div class="columns is-multiline">
-                <div class="column is-half">
-                  <div class="box tip-card">
-                    <div class="card-header">
-                      <h2 class="subtitle">Morning Power Phrases! 🌅</h2>
-                      <button
-                        class="button is-small play-audio"
-                        data-audio="morning"
-                      >
-                        <span class="icon"><i class="fas fa-play"></i></span>
-                      </button>
-                    </div>
-                    <p class="message-body">
-                      Say these every morning to start your day with power!
-                    </p>
-                    <div class="affirmations">
-                      <div class="affirmation">I am strong. 💪</div>
-                      <div class="affirmation">I am awesome. 😎</div>
-                      <div class="affirmation">I am powerful. ⚡</div>
-                      <div class="affirmation">I am smart. 🧠</div>
-                      <div class="affirmation">I am brave. 🦸‍♂️</div>
-                    </div>
-                    <button class="button is-fullwidth is-info shuffle-btn">
-                      <span class="icon"><i class="fas fa-random"></i></span>
-                      <span>Shuffle Affirmations</span>
-                    </button>
-                  </div>
+          <!-- TAB 1: POSITIVE THINKING -->
+          <div class="tip-pane is-active" id="tab-positive">
+            <div class="hp-grid hp-grid-2">
+              <div class="hp-card">
+                <div class="flex-between mb-1">
+                  <h2 style="font-size:1.35rem;margin:0" data-en="🌅 Morning Power Phrases" data-hi="🌅 सुबह के ऊर्जा वाक्य">🌅 Morning Power Phrases</h2>
+                  <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="speak-phrases">🔊 <span data-i18n="common.listen">Listen</span></button>
                 </div>
-
-                <div class="column is-half">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">Positive Action Challenge 🌟</h2>
-                    <p class="message-body">
-                      Do one of these every day to spread positivity!
-                    </p>
-                    <div class="actions">
-                      <div class="action-item">Compliment a friend 👏</div>
-                      <div class="action-item">
-                        Help someone without being asked 🤝
-                      </div>
-                      <div class="action-item">
-                        Say thank you to three people 🙏
-                      </div>
-                      <div class="action-item">
-                        Draw a happy picture for someone 🎨
-                      </div>
-                      <div class="action-item">
-                        Share something with a friend 🧩
-                      </div>
-                    </div>
-                    <div class="progress-container">
-                      <progress class="progress is-success" value="0" max="5">
-                        0%
-                      </progress>
-                      <p class="has-text-centered">
-                        <span id="progress-count">0</span>/5 days of positive
-                        actions!
-                      </p>
-                      <button
-                        class="button is-small is-fullwidth reset-progress mt-2"
-                      >
-                        Reset Progress
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="column is-full">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">Positive Thought of the Day 💭</h2>
-                    <div class="thought-container">
-                      <p id="daily-thought">
-                        Click the button to get a positive thought!
-                      </p>
-                      <button class="button is-info" id="new-thought">
-                        <span class="icon"
-                          ><i class="fas fa-sync-alt"></i
-                        ></span>
-                        <span>New Thought</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <div id="phrases-list" class="mt-2" style="display:grid;gap:8px"></div>
               </div>
-            </div>
-
-            <!-- Health & Fitness Tab -->
-            <div class="tab-pane" id="health">
-              <div class="columns is-multiline">
-                <div class="column is-half">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">💧 Water Reminder</h2>
-                    <p class="message-body">
-                      Not drinking enough water can make you tired! Goal: 5-7
-                      cups daily.
-                    </p>
-                    <div class="water-tracker">
-                      <div class="cups-container">
-                        <div class="cup" data-number="1"><span>1</span></div>
-                        <div class="cup" data-number="2"><span>2</span></div>
-                        <div class="cup" data-number="3"><span>3</span></div>
-                        <div class="cup" data-number="4"><span>4</span></div>
-                        <div class="cup" data-number="5"><span>5</span></div>
-                        <div class="cup" data-number="6"><span>6</span></div>
-                        <div class="cup" data-number="7"><span>7</span></div>
-                      </div>
-                      <button class="button is-info is-fullwidth add-water">
-                        <span class="icon"><i class="fas fa-plus"></i></span>
-                        <span>I Drank a Cup!</span>
-                      </button>
-                      <button
-                        class="button is-text is-small is-fullwidth reset-water mt-2"
-                      >
-                        Reset Water Tracker
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="column is-half">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">🏃‍♂️ Fun Exercises</h2>
-                    <p class="message-body">
-                      Get moving with these fun activities!
-                    </p>
-                    <div class="exercises">
-                      <div class="exercise">
-                        <span class="icon"><i class="fas fa-running"></i></span>
-                        <span>Jump roping</span>
-                      </div>
-                      <div class="exercise">
-                        <span class="icon"><i class="fas fa-star"></i></span>
-                        <span>Jumping Jacks</span>
-                      </div>
-                      <div class="exercise">
-                        <span class="icon"><i class="fas fa-wind"></i></span>
-                        <span>Running</span>
-                      </div>
-                      <div class="exercise">
-                        <span class="icon"><i class="fas fa-running"></i></span>
-                        <span>Running in place</span>
-                      </div>
-                      <div class="exercise">
-                        <span class="icon"><i class="fas fa-fire"></i></span>
-                        <span>Push-ups</span>
-                      </div>
-                    </div>
-                    <div class="exercise-timer">
-                      <h3 class="is-size-5">5-Minute Exercise Challenge ⏱️</h3>
-                      <div class="timer-display">05:00</div>
-                      <button class="button is-success start-timer">
-                        <span class="icon"><i class="fas fa-play"></i></span>
-                        <span>Start Timer</span>
-                      </button>
-                      <button class="button is-danger reset-timer ml-2">
-                        <span class="icon"><i class="fas fa-redo"></i></span>
-                        <span>Reset</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="column is-full">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">Sleep Tracker 😴</h2>
-                    <p class="message-body">
-                      Kids need 9-12 hours of sleep each night!
-                    </p>
-                    <div class="sleep-tracker">
-                      <div class="field">
-                        <label class="label"
-                          >What time did you go to bed?</label
-                        >
-                        <div class="control">
-                          <input class="input" type="time" id="bedtime" />
-                        </div>
-                      </div>
-                      <div class="field">
-                        <label class="label">What time did you wake up?</label>
-                        <div class="control">
-                          <input class="input" type="time" id="waketime" />
-                        </div>
-                      </div>
-                      <button class="button is-info" id="calculate-sleep">
-                        Calculate My Sleep
-                      </button>
-                      <div class="sleep-result mt-3" id="sleep-result"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Healthy Snacks Tab -->
-            <div class="tab-pane" id="food">
-              <div class="columns is-multiline">
-                <div class="column is-half">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">🍎 Yummy Healthy Snacks</h2>
-                    <p class="message-body">
-                      Try these delicious and healthy snacks!
-                    </p>
-                    <div class="snacks">
-                      <div class="snack">
-                        <div class="snack-image">
-                          <div class="image-placeholder">🍪</div>
-                        </div>
-                        <div class="snack-info">
-                          <h4>Whole-grain Crackers</h4>
-                          <p>Great with cheese or peanut butter!</p>
-                        </div>
-                      </div>
-                      <div class="snack">
-                        <div class="snack-image">
-                          <div class="image-placeholder">🍎</div>
-                        </div>
-                        <div class="snack-info">
-                          <h4>Sliced Apple</h4>
-                          <p>Sweet, crunchy, and delicious!</p>
-                        </div>
-                      </div>
-                      <div class="snack">
-                        <div class="snack-image">
-                          <div class="image-placeholder">🥜</div>
-                        </div>
-                        <div class="snack-info">
-                          <h4>Trail Mix</h4>
-                          <p>Nuts, seeds, and dried fruit mix!</p>
-                        </div>
-                      </div>
-                      <div class="snack">
-                        <div class="snack-image">
-                          <div class="image-placeholder">🍓</div>
-                        </div>
-                        <div class="snack-info">
-                          <h4>Berries</h4>
-                          <p>Strawberries, blueberries, raspberries!</p>
-                        </div>
-                      </div>
-                      <div class="snack">
-                        <div class="snack-image">
-                          <div class="image-placeholder">🥛</div>
-                        </div>
-                        <div class="snack-info">
-                          <h4>Yogurt</h4>
-                          <p>Add some fruit for extra flavor!</p>
-                        </div>
-                      </div>
-                    </div>
-                    <button
-                      class="button is-fullwidth is-info mt-3"
-                      id="random-snack"
-                    >
-                      <span class="icon"><i class="fas fa-random"></i></span>
-                      <span>Suggest a Random Snack</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="column is-half">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">🌈 Eat the Rainbow</h2>
-                    <p class="message-body">
-                      Try to eat fruits and vegetables of different colors every
-                      day!
-                    </p>
-                    <div class="rainbow-chart">
-                      <div class="color-item red">
-                        <span class="color-dot"></span>
-                        <span>Red: Apples, Strawberries</span>
-                      </div>
-                      <div class="color-item orange">
-                        <span class="color-dot"></span>
-                        <span>Orange: Oranges, Carrots</span>
-                      </div>
-                      <div class="color-item yellow">
-                        <span class="color-dot"></span>
-                        <span>Yellow: Bananas, Corn</span>
-                      </div>
-                      <div class="color-item green">
-                        <span class="color-dot"></span>
-                        <span>Green: Broccoli, Grapes</span>
-                      </div>
-                      <div class="color-item blue">
-                        <span class="color-dot"></span>
-                        <span>Blue/Purple: Blueberries, Plums</span>
-                      </div>
-                    </div>
-                    <div class="rainbow-tracker">
-                      <h3 class="is-size-5">Today I ate these colors:</h3>
-                      <div class="color-selector">
-                        <span class="color-option red" data-color="red"></span>
-                        <span
-                          class="color-option orange"
-                          data-color="orange"
-                        ></span>
-                        <span
-                          class="color-option yellow"
-                          data-color="yellow"
-                        ></span>
-                        <span
-                          class="color-option green"
-                          data-color="green"
-                        ></span>
-                        <span
-                          class="color-option blue"
-                          data-color="blue"
-                        ></span>
-                      </div>
-                      <div class="achievement-badge mt-3" id="rainbow-badge">
-                        <span class="icon">🌈</span>
-                        <span>Rainbow Eater!</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="column is-full">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">Fun Food Facts 🍽️</h2>
-                    <div class="food-facts">
-                      <div class="food-fact active">
-                        <p>Carrots were originally purple, not orange!</p>
-                      </div>
-                      <div class="food-fact">
-                        <p>
-                          Strawberries are the only fruit with seeds on the
-                          outside.
-                        </p>
-                      </div>
-                      <div class="food-fact">
-                        <p>Apples float in water because they are 25% air!</p>
-                      </div>
-                      <div class="food-fact">
-                        <p>Broccoli is actually a flower!</p>
-                      </div>
-                    </div>
-                    <button
-                      class="button is-info is-fullwidth mt-3"
-                      id="next-fact"
-                    >
-                      Next Fun Fact
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Journaling Tab -->
-            <div class="tab-pane" id="journal">
-              <div class="columns">
-                <div class="column">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">📝 Journaling Prompts</h2>
-                    <p class="message-body">
-                      Answer these fun questions in your journal!
-                    </p>
-                    <div class="prompts">
-                      <div class="prompt">
-                        <p>Describe the happiest day of your life.</p>
-                        <button class="button is-small is-info prompt-btn">
-                          I did this!
-                        </button>
-                      </div>
-                      <div class="prompt">
-                        <p>What is one thing you would like to be better at?</p>
-                        <button class="button is-small is-info prompt-btn">
-                          I did this!
-                        </button>
-                      </div>
-                      <div class="prompt">
-                        <p>Describe yourself in 10 words.</p>
-                        <button class="button is-small is-info prompt-btn">
-                          I did this!
-                        </button>
-                      </div>
-                      <div class="prompt">
-                        <p>What are three things you are grateful for?</p>
-                        <button class="button is-small is-info prompt-btn">
-                          I did this!
-                        </button>
-                      </div>
-                      <div class="prompt">
-                        <p>
-                          If you could have any superpower, what would it be?
-                        </p>
-                        <button class="button is-small is-info prompt-btn">
-                          I did this!
-                        </button>
-                      </div>
-                    </div>
-                    <button class="button is-fullwidth is-info shuffle-prompts">
-                      <span class="icon"><i class="fas fa-random"></i></span>
-                      <span>Get New Prompts</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="column">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">🎨 Draw Your Feelings</h2>
-                    <p class="message-body">
-                      Sometimes drawing can help express how you feel!
-                    </p>
-                    <div class="drawing-area">
-                      <canvas
-                        id="drawingCanvas"
-                        width="300"
-                        height="200"
-                      ></canvas>
-                      <div class="drawing-controls">
-                        <button class="button is-small is-danger clear-canvas">
-                          <span class="icon"><i class="fas fa-trash"></i></span>
-                          <span>Clear</span>
-                        </button>
-                        <div class="color-picker">
-                          <span
-                            class="color-choice red"
-                            data-color="#ff3860"
-                          ></span>
-                          <span
-                            class="color-choice blue"
-                            data-color="#3273dc"
-                          ></span>
-                          <span
-                            class="color-choice green"
-                            data-color="#23d160"
-                          ></span>
-                          <span
-                            class="color-choice yellow"
-                            data-color="#ffdd57"
-                          ></span>
-                          <span
-                            class="color-choice purple"
-                            data-color="#9b59b6"
-                          ></span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="emotion-guide">
-                      <h3 class="is-size-5">Color Feelings Guide</h3>
-                      <p>
-                        Red = Energy, Blue = Calm, Green = Peace, Yellow =
-                        Happiness, Purple = Creativity
-                      </p>
-                    </div>
-                    <button
-                      class="button is-info is-fullwidth mt-3"
-                      id="save-drawing"
-                    >
-                      <span class="icon"><i class="fas fa-save"></i></span>
-                      <span>Save My Drawing</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Fun Games Tab -->
-            <div class="tab-pane" id="games">
-              <div class="columns is-multiline">
-                <div class="column is-half">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">Memory Game 🧠</h2>
-                    <p class="message-body">
-                      Match the pairs to train your memory!
-                    </p>
-                    <div class="memory-game">
-                      <div class="memory-grid" id="memory-grid">
-                        <!-- Cards will be generated by JavaScript -->
-                      </div>
-                      <div class="memory-stats">
-                        <p>Moves: <span id="move-count">0</span></p>
-                        <p>Pairs found: <span id="pairs-found">0</span>/6</p>
-                      </div>
-                      <button
-                        class="button is-info is-fullwidth mt-3"
-                        id="reset-memory"
-                      >
-                        <span class="icon"><i class="fas fa-redo"></i></span>
-                        <span>New Game</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="column is-half">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">Breathing Exercise 🌬️</h2>
-                    <p class="message-body">
-                      Follow the circle to practice calm breathing!
-                    </p>
-                    <div class="breathing-exercise">
-                      <div class="breathing-circle" id="breathing-circle">
-                        <span>Breathe In</span>
-                      </div>
-                      <div class="breathing-instructions">
-                        <p>
-                          Breathe in as the circle expands, breathe out as it
-                          contracts
-                        </p>
-                      </div>
-                      <button
-                        class="button is-info is-fullwidth mt-3"
-                        id="start-breathing"
-                      >
-                        <span class="icon"><i class="fas fa-play"></i></span>
-                        <span>Start Breathing Exercise</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="column is-full">
-                  <div class="box tip-card">
-                    <h2 class="subtitle">Would You Rather? 🤔</h2>
-                    <p class="message-body">Fun questions to make you think!</p>
-                    <div class="question-game">
-                      <div class="question" id="wyr-question">
-                        Would you rather be able to fly or be invisible?
-                      </div>
-                      <div class="buttons are-medium is-centered mt-4">
-                        <button class="button is-primary option-a">
-                          Option A
-                        </button>
-                        <button class="button is-info option-b">
-                          Option B
-                        </button>
-                      </div>
-                      <button
-                        class="button is-info is-fullwidth mt-3"
-                        id="next-question"
-                      >
-                        <span class="icon"><i class="fas fa-forward"></i></span>
-                        <span>Next Question</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
+              <div class="hp-card">
+                <h2 style="font-size:1.35rem" data-en="🌟 5-Step Kindness Checklist" data-hi="🌟 5-चरण दयालुता सूची">🌟 5-Step Kindness Checklist</h2>
+                <div id="actions-list" class="mt-2"></div>
+                <div class="hp-progress mt-2"><div class="hp-progress-fill" id="actions-bar"></div></div>
+                <p style="font-size:0.86rem;font-weight:700;margin:0.5rem 0 0" id="actions-label">0 / 5</p>
               </div>
             </div>
           </div>
+
+          <!-- TAB 2: HEALTH -->
+          <div class="tip-pane" id="tab-health">
+            <div class="hp-grid hp-grid-3">
+              <div class="hp-card text-center">
+                <h2 style="font-size:1.35rem" data-en="💧 Water Tracker" data-hi="💧 पानी ट्रैकर">💧 Water Tracker</h2>
+                <p style="font-size:0.88rem" data-en="Goal: 7 cups a day! Tap each cup as you drink." data-hi="लक्ष्य: रोज़ 7 गिलास पानी!">Goal: 7 cups a day! Tap each cup as you drink.</p>
+                <div class="cups-row" id="cups-row"></div>
+                <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="reset-water" data-i18n="common.reset">Reset</button>
+              </div>
+              <div class="hp-card text-center">
+                <h2 style="font-size:1.35rem" data-en="⏱️ 5-Min Move Timer" data-hi="⏱️ 5-मिनट व्यायाम टाइमर">⏱️ 5-Min Move Timer</h2>
+                <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--brand-emerald);margin:1rem 0" id="ex-timer">05:00</div>
+                <div class="flex-center">
+                  <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="ex-start">▶ <span data-en="Start" data-hi="शुरू">Start</span></button>
+                  <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="ex-reset" data-i18n="common.reset">Reset</button>
+                </div>
+              </div>
+              <div class="hp-card">
+                <h2 style="font-size:1.35rem" data-en="😴 Sleep Calculator" data-hi="😴 नींद कैलकुलेटर">😴 Sleep Calculator</h2>
+                <label class="hp-label" for="bedtime" data-en="Bedtime" data-hi="सोने का समय">Bedtime</label>
+                <input class="hp-input mb-2" type="time" id="bedtime" value="21:30" />
+                <label class="hp-label" for="waketime" data-en="Wake Time" data-hi="जागने का समय">Wake Time</label>
+                <input class="hp-input mb-2" type="time" id="waketime" value="06:30" />
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" style="width:100%" id="calc-sleep" data-en="Calculate Sleep" data-hi="नींद गणना करें">Calculate Sleep</button>
+                <p id="sleep-out" style="margin:0.8rem 0 0;font-weight:700;font-size:0.9rem"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: FOOD -->
+          <div class="tip-pane" id="tab-food">
+            <div class="hp-grid hp-grid-2">
+              <div class="hp-card text-center">
+                <h2 style="font-size:1.35rem" data-en="🌈 Eat the Rainbow" data-hi="🌈 इंद्रधनुष आहार">🌈 Eat the Rainbow</h2>
+                <p style="font-size:0.9rem" data-en="Tap each fruit/veggie color you enjoyed today!" data-hi="आज आपने जो रंगों के फल या सब्ज़ियाँ खाईं उन पर टैप करें!">Tap each fruit/veggie color you enjoyed today!</p>
+                <div class="flex-center mt-2" id="rainbow-row"></div>
+                <p class="mt-2" id="rainbow-status" style="font-weight:700"></p>
+              </div>
+              <div class="hp-card text-center">
+                <h2 style="font-size:1.35rem" data-en="🍎 Healthy Snack Picker" data-hi="🍎 स्वस्थ नाश्ता चुनें">🍎 Healthy Snack Picker</h2>
+                <div id="snack-pick" style="font-size:1.3rem;font-family:var(--font-display);margin:1.3rem 0">🍎 Sliced Apple + Peanut Butter</div>
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="rand-snack">🎲 <span data-en="Suggest Another" data-hi="दूसरा सुझाव दें">Suggest Another</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: DRAW YOUR FEELINGS -->
+          <div class="tip-pane" id="tab-journal">
+            <div class="hp-card">
+              <div class="flex-between mb-2">
+                <div>
+                  <h2 style="font-size:1.45rem;margin:0" data-en="🎨 Draw Your Feelings Canvas" data-hi="🎨 अपनी भावनाएँ ड्रॉ करें">🎨 Draw Your Feelings Canvas</h2>
+                  <p style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--text-muted)" data-en="Red = Energy · Blue = Calm · Green = Peace · Yellow = Joy · Purple = Creativity" data-hi="लाल = ऊर्जा · नीला = शांति · हरा = सुकून · पीला = खुशी · बैंगनी = रचनात्मकता">Red = Energy · Blue = Calm · Green = Peace · Yellow = Joy · Purple = Creativity</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="download-art">💾 <span data-en="Download PNG" data-hi="PNG डाउनलोड करें">Download PNG</span></button>
+                  <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="clear-art">🗑️ <span data-i18n="common.clear">Clear</span></button>
+                </div>
+              </div>
+              <canvas id="feelings-canvas"></canvas>
+              <div class="flex-center mt-2" id="swatches"></div>
+            </div>
+          </div>
+
+          <!-- TAB 5: WOULD YOU RATHER -->
+          <div class="tip-pane" id="tab-fun">
+            <div class="hp-card text-center" style="max-width:680px;margin:0 auto">
+              <div class="hp-badge hp-badge-iris mb-1" data-en="Fun Brain Break" data-hi="मज़ेदार दिमागी विराम">Fun Brain Break</div>
+              <h2 id="wyr-q" style="font-size:1.65rem;margin:0.5rem 0 1.4rem">Would you rather be able to fly or be invisible?</h2>
+              <div class="hp-grid hp-grid-2">
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-lg" id="wyr-a">Fly</button>
+                <button type="button" class="hp-btn hp-btn-iris hp-btn-lg" id="wyr-b">Be Invisible</button>
+              </div>
+              <p id="wyr-msg" style="margin:1rem 0 0.8rem;font-weight:700;min-height:1.4rem;color:var(--text-accent)"></p>
+              <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="wyr-next"><span data-en="Next Question →" data-hi="अगला प्रश्न →">Next Question →</span></button>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
 
-    <footer class="playful-footer">
-      <div class="footer-background">
-        <div class="footer-bubbles" id="footerBubbles"></div>
-        <div class="footer-rainbow"></div>
-      </div>
+    <div id="hp-footer-mount"></div>
 
-      <div class="footer-content">
-        <div class="footer-logo">
-          <a href="index.html">
-            <img
-              src="images/logo.png"
-              alt="Logo"
-              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1IiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzMzIj5Mb2dvPC90ZXh0Pjwvc3ZnPg=='"
-            />
-            <span class="logo-sparkle-footer"></span>
-          </a>
-        </div>
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const lang = () => window.HappitudeI18n.getLang();
 
-        <div class="footer-links">
-          <a href="index.html" class="footer-link">
-            <span class="link-icon">🏠</span>
-            <span class="link-text">Home</span>
-          </a>
-          <a href="insights.html" class="footer-link">
-            <span class="link-icon">💡</span>
-            <span class="link-text">Insights</span>
-          </a>
-          <a href="activities.html" class="footer-link">
-            <span class="link-icon">🎯</span>
-            <span class="link-text">Activities</span>
-          </a>
-          <a href="quotes.html" class="footer-link">
-            <span class="link-icon">🗣️</span>
-            <span class="link-text">Quotes</span>
-          </a>
-          <a href="tips.html" class="footer-link">
-            <span class="link-icon">💎</span>
-            <span class="link-text">Tips</span>
-          </a>
-        </div>
+        // Tab Switching (+ URL hash support like tips.html#journal)
+        function showTab(id) {
+          document.querySelectorAll('[data-tab]').forEach((b) => {
+            const on = b.dataset.tab === id;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tip-pane').forEach((p) => p.classList.toggle('is-active', p.id === 'tab-' + id));
+          if (id === 'journal') resizeCanvas();
+        }
+        document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
-        <div class="footer-info">
-          <p class="footer-team">
-            <strong>Team Captivators</strong>
-            <br />
-            <a href="http://www.avcoe.org/">
-              Amrutvahini College of Engineering
-            </a>
-            <br />
-            Sangamner, Maharashtra
-          </p>
-        </div>
-      </div>
-    </footer>
+        // Positive Thinking
+        const PHRASES = [
+          { en: 'I am strong and resilient. 💪', hi: 'मैं मज़बूत और आत्मविश्वासी हूँ। 💪' },
+          { en: 'I am kind to myself and others. 💛', hi: 'मैं खुद और दूसरों के प्रति दयालु हूँ। 💛' },
+          { en: 'I am curious and love learning. 🧠', hi: 'मैं जिज्ञासु हूँ और सीखना पसंद करता/करती हूँ। 🧠' },
+          { en: 'I am calm, focused, and brave. 🦸', hi: 'मैं शांत, एकाग्र और बहादुर हूँ। 🦸' }
+        ];
+        const ACTIONS = [
+          { id: 'a1', en: 'Compliment a friend today', hi: 'आज किसी दोस्त की तारीफ़ करें' },
+          { id: 'a2', en: 'Help someone without being asked', hi: 'बिना कहे किसी की मदद करें' },
+          { id: 'a3', en: 'Say thank you to 3 people', hi: '3 लोगों को धन्यवाद कहें' },
+          { id: 'a4', en: 'Draw or write something cheerful', hi: 'कुछ खुशियों भरा लिखें या बनाएँ' },
+          { id: 'a5', en: 'Share something with a classmate', hi: 'किसी सहपाठी के साथ कुछ साझा करें' }
+        ];
+        const aState = window.HappitudeCore.readStore('happitude_tip_actions', {});
+        function renderPositive() {
+          document.getElementById('phrases-list').innerHTML = PHRASES.map((p) => `<div style="padding:0.75rem 1rem;border-radius:12px;background:var(--bg-subtle);font-weight:700">${lang() === 'hi' ? p.hi : p.en}</div>`).join('');
+          const list = document.getElementById('actions-list');
+          list.innerHTML = ACTIONS.map((a) => `<label class="action-check ${aState[a.id] ? 'is-done' : ''}"><input type="checkbox" data-aid="${a.id}" ${aState[a.id] ? 'checked' : ''} /><span>${lang() === 'hi' ? a.hi : a.en}</span></label>`).join('');
+          list.querySelectorAll('input').forEach((inp) => inp.addEventListener('change', () => {
+            aState[inp.dataset.aid] = inp.checked;
+            window.HappitudeCore.writeStore('happitude_tip_actions', aState);
+            renderPositive();
+            if (Object.values(aState).filter(Boolean).length === 5) window.Happitude3D?.burstConfetti({ count: 50 });
+          }));
+          const c = ACTIONS.filter((a) => aState[a.id]).length;
+          document.getElementById('actions-bar').style.width = `${c * 20}%`;
+          document.getElementById('actions-label').textContent = `${c} / 5`;
+        }
+        document.getElementById('speak-phrases').addEventListener('click', () => {
+          window.HappitudeCore.speak(PHRASES.map((p) => lang() === 'hi' ? p.hi : p.en).join('. '), lang());
+        });
 
-    <script src="script/navbar.js"></script>
+        // Water Tracker (persistent)
+        let water = window.HappitudeCore.readStore('happitude_water', 0);
+        function renderWater() {
+          document.getElementById('cups-row').innerHTML = Array.from({ length: 7 }, (_, i) => `
+            <button type="button" class="cup-btn ${i < water ? 'is-filled' : ''}" data-cup="${i + 1}" aria-label="Cup ${i + 1}">${i + 1}</button>
+          `).join('');
+          document.querySelectorAll('.cup-btn').forEach((b) => b.addEventListener('click', () => {
+            const n = Number(b.dataset.cup);
+            water = n === water ? n - 1 : n;
+            window.HappitudeCore.writeStore('happitude_water', water);
+            window.HappitudeAudio?.playChime(440 + water * 45, 0.25, 0.07);
+            renderWater();
+            if (water === 7) window.HappitudeCore.addXP(10, 'Hydration goal reached! 7/7 cups!', '7 गिलास पानी का लक्ष्य पूरा!');
+          }));
+        }
+        document.getElementById('reset-water').addEventListener('click', () => { water = 0; window.HappitudeCore.writeStore('happitude_water', 0); renderWater(); });
 
-    <script type="text/javascript" src="script/tips.js"></script>
+        // Exercise Timer
+        let exSec = 300, exTimer = null;
+        const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        document.getElementById('ex-start').addEventListener('click', (e) => {
+          if (exTimer) { clearInterval(exTimer); exTimer = null; e.currentTarget.textContent = '▶ ' + (lang() === 'hi' ? 'शुरू' : 'Start'); return; }
+          e.currentTarget.textContent = '⏸ ' + (lang() === 'hi' ? 'रोकें' : 'Pause');
+          exTimer = setInterval(() => {
+            exSec--;
+            document.getElementById('ex-timer').textContent = fmt(Math.max(0, exSec));
+            if (exSec <= 0) { clearInterval(exTimer); exTimer = null; window.HappitudeAudio?.playBowl(330, 2.5, 0.14); window.HappitudeCore.addXP(15, '5-min workout complete!', '5-मिनट व्यायाम पूरा!'); }
+          }, 1000);
+        });
+        document.getElementById('ex-reset').addEventListener('click', () => { clearInterval(exTimer); exTimer = null; exSec = 300; document.getElementById('ex-timer').textContent = '05:00'; });
+
+        // Sleep Calc
+        document.getElementById('calc-sleep').addEventListener('click', () => {
+          const [bh, bm] = document.getElementById('bedtime').value.split(':').map(Number);
+          const [wh, wm] = document.getElementById('waketime').value.split(':').map(Number);
+          let mins = (wh * 60 + wm) - (bh * 60 + bm);
+          if (mins <= 0) mins += 1440;
+          const h = Math.floor(mins / 60), m = mins % 60;
+          document.getElementById('sleep-out').textContent = h >= 9
+            ? (lang() === 'hi' ? `🌟 ${h} घंटे ${m} मिनट — शानदार नींद!` : `🌟 ${h}h ${m}m — Awesome student rest!`)
+            : (h >= 7
+              ? (lang() === 'hi' ? `😊 ${h} घंटे ${m} मिनट — अच्छी नींद!` : `😊 ${h}h ${m}m — Pretty good rest!`)
+              : (lang() === 'hi' ? `😴 ${h} घंटे ${m} मिनट — आज थोड़ा जल्दी सोने का प्रयास करें।` : `😴 ${h}h ${m}m — Try resting a bit earlier tonight.`));
+        });
+
+        // Rainbow & Snacks
+        const R_COLS = ['#f43f5e', '#f97316', '#facc15', '#10b981', '#7c3aed'];
+        const picked = new Set(window.HappitudeCore.readStore('happitude_rainbow', []));
+        function renderRainbow() {
+          document.getElementById('rainbow-row').innerHTML = R_COLS.map((c, i) => `<button type="button" class="rainbow-btn ${picked.has(i) ? 'is-picked' : ''}" style="background:${c}" data-ri="${i}" aria-label="Color ${i + 1}"></button>`).join('');
+          document.querySelectorAll('[data-ri]').forEach((b) => b.addEventListener('click', () => {
+            const i = Number(b.dataset.ri);
+            if (picked.has(i)) picked.delete(i); else picked.add(i);
+            window.HappitudeCore.writeStore('happitude_rainbow', [...picked]);
+            renderRainbow();
+            if (picked.size === 5) window.Happitude3D?.burstConfetti({ count: 40 });
+          }));
+          document.getElementById('rainbow-status').textContent = picked.size === 5
+            ? (lang() === 'hi' ? '🌈 वाह! आप रेनबो ईटर हैं!' : '🌈 Yay! You ate the whole rainbow!')
+            : `${picked.size} / 5`;
+        }
+        const SNACKS = [
+          { en: '🍎 Sliced Apple + Peanut Butter', hi: '🍎 कटा सेब + मूँगफली मक्खन' },
+          { en: '🍌 Banana + Roasted Almonds', hi: '🍌 केला + भुने बादाम' },
+          { en: '🥣 Fresh Curd + Sweet Berries', hi: '🥣 ताज़ा दही + फल' },
+          { en: '🥕 Carrot Sticks + Sprouts', hi: '🥕 गाजर और अंकुरित चना' },
+          { en: '🌽 Steamed Sweet Corn + Lemon', hi: '🌽 उबला मक्का + नींबू' }
+        ];
+        document.getElementById('rand-snack').addEventListener('click', () => {
+          const s = SNACKS[Math.floor(Math.random() * SNACKS.length)];
+          document.getElementById('snack-pick').textContent = lang() === 'hi' ? s.hi : s.en;
+        });
+
+        // Drawing Canvas (fixed pointer coordinates + real PNG download!)
+        const canvas = document.getElementById('feelings-canvas');
+        const ctx = canvas.getContext('2d');
+        const SWATCHES = ['#f43f5e', '#0ea5e9', '#10b981', '#facc15', '#7c3aed', '#0f172a'];
+        let brush = '#0ea5e9', drawing = false;
+        function resizeCanvas() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width < 10) return;
+          canvas.width = rect.width;
+          canvas.height = 240;
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 5;
+        }
+        const pt = (e) => {
+          const r = canvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        };
+        canvas.addEventListener('pointerdown', (e) => { drawing = true; const p = pt(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+        canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = pt(e); ctx.strokeStyle = brush; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+        window.addEventListener('pointerup', () => { drawing = false; });
+        document.getElementById('swatches').innerHTML = SWATCHES.map((c, i) => `<button type="button" class="swatch ${i === 1 ? 'is-active' : ''}" style="background:${c}" data-col="${c}" aria-label="Color ${c}"></button>`).join('');
+        document.querySelectorAll('.swatch').forEach((s) => s.addEventListener('click', () => {
+          brush = s.dataset.col;
+          document.querySelectorAll('.swatch').forEach((x) => x.classList.remove('is-active'));
+          s.classList.add('is-active');
+        }));
+        document.getElementById('clear-art').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+        document.getElementById('download-art').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = 'happitude-feelings-art.png';
+          a.click();
+          window.HappitudeCore.toast(lang() === 'hi' ? 'आपकी कला PNG में सेव हो गई!' : 'Your drawing downloaded as PNG!', 'success');
+        });
+
+        // Would You Rather
+        const WYR = [
+          { qEn: 'Would you rather be able to fly or be invisible?', qHi: 'आप उड़ना चाहेंगे या अदृश्य होना?', aEn: 'Fly', aHi: 'उड़ना', bEn: 'Be Invisible', bHi: 'अदृश्य होना' },
+          { qEn: 'Would you rather have a pet dragon or a pet dolphin?', qHi: 'आप पालतू ड्रैगन चाहेंगे या डॉल्फ़िन?', aEn: 'Dragon', aHi: 'ड्रैगन', bEn: 'Dolphin', bHi: 'डॉल्फ़िन' },
+          { qEn: 'Would you rather talk to animals or speak every language?', qHi: 'आप जानवरों से बात करना चाहेंगे या सभी भाषाएँ बोलना?', aEn: 'Talk to Animals', aHi: 'जानवरों से बात', bEn: 'All Languages', bHi: 'सभी भाषाएँ' },
+          { qEn: 'Would you rather live in a treehouse or on a cozy boat?', qHi: 'आप ट्रीहाउस में रहना चाहेंगे या नाव पर?', aEn: 'Treehouse', aHi: 'ट्रीहाउस', bEn: 'Cozy Boat', bHi: 'नाव पर' }
+        ];
+        let wi = 0;
+        function renderWYR() {
+          const w = WYR[wi];
+          document.getElementById('wyr-q').textContent = lang() === 'hi' ? w.qHi : w.qEn;
+          document.getElementById('wyr-a').textContent = lang() === 'hi' ? w.aHi : w.aEn;
+          document.getElementById('wyr-b').textContent = lang() === 'hi' ? w.bHi : w.bEn;
+          document.getElementById('wyr-msg').textContent = '';
+        }
+        document.getElementById('wyr-a').addEventListener('click', () => { document.getElementById('wyr-msg').textContent = lang() === 'hi' ? 'बढ़िया चुनाव! ✨' : 'Awesome pick! ✨'; window.HappitudeAudio?.playChime(523, 0.35, 0.08); });
+        document.getElementById('wyr-b').addEventListener('click', () => { document.getElementById('wyr-msg').textContent = lang() === 'hi' ? 'शानदार कल्पना! 🌟' : 'So imaginative! 🌟'; window.HappitudeAudio?.playChime(659, 0.35, 0.08); });
+        document.getElementById('wyr-next').addEventListener('click', () => { wi = (wi + 1) % WYR.length; renderWYR(); });
+
+        renderPositive(); renderWater(); renderRainbow(); renderWYR();
+        if (location.hash === '#journal') showTab('journal');
+        document.addEventListener('happitude:langchange', () => { renderPositive(); renderRainbow(); renderWYR(); });
+      })();
+    </script>
   </body>
 </html>

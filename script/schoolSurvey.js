@@ -1,256 +1,190 @@
+/* ==========================================================================
+   HAPPITUDE SCHOOL ENVIRONMENT SURVEY v2.0
+   - Preserves Firebase schoolSurvey/ and result/<id>/survey schema
+   - Fixes localStorage.clear() bug (now ONLY clears id & score!)
+   - Fixes leading-slash /login.html redirect bug
+   - Adds bilingual fallback questions + glowing 3D star rating buttons
+   ========================================================================== */
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.9.2/firebase-app.js";
-import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/9.9.2/firebase-database.js"
-
-//to check if id exists
-const id = localStorage.getItem("id")
-checkId()
-// list of question IDs in the order which they must be shown
-var questionIds = null;
-
-// mapping of question ids to question objects
-var questions = null;
-
-// mapping of question id to answer
-const selections = {};
-
-//total score
-var totalScore = 0;
-var maxScore = 5;
-
-const happinessScore = localStorage.getItem("score")
-
-// Index of question ID in `questionIds` of the question currently being displayed
-var currentQuestionIndex = 0;
+import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/9.9.2/firebase-database.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDRHTl7hx5umlfi2HFnXt2kCDbNZPCw4iI",
-    authDomain: "happiness-f3909.firebaseapp.com",
-    projectId: "happiness-f3909",
-    storageBucket: "happiness-f3909.appspot.com",
-    messagingSenderId: "833703649555",
-    appId: "1:833703649555:web:c56123255b7bb49e023ae6",
-    databaseURL: "https://happiness-f3909-default-rtdb.firebaseio.com/"
+  apiKey: "AIzaSyDRHTl7hx5umlfi2HFnXt2kCDbNZPCw4iI",
+  authDomain: "happiness-f3909.firebaseapp.com",
+  projectId: "happiness-f3909",
+  storageBucket: "happiness-f3909.appspot.com",
+  messagingSenderId: "833703649555",
+  appId: "1:833703649555:web:c56123255b7bb49e023ae6",
+  databaseURL: "https://happiness-f3909-default-rtdb.firebaseio.com/"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const database = getDatabase(app);
-const quizRef = ref(database, 'schoolSurvey/');
-
-const resultRef = ref(database, 'result/' + id)
-
-// Read questions from database
-get(quizRef).then((snap) => {
-    const questions = snap.val();
-    presentQuestions(questions);
-});
-
-
-/**
- * Starts presenting questions received from Firebase
- *
- * @param {*} q the questions object from Firebase
- */
-function presentQuestions(q) {
-    questions = q;
-    questionIds = Object.keys(q);
-    currentQuestionIndex = 0;
-
-    displayQuestion();
-}
-
-function getAnswerForCurrentQuestion() {
-    return +$('input[name="answer"]:checked').val();
-}
-
-// set handlers for buttons on window load
-window.onload = () => {
-    const quizView = $('#quiz');
-
-    $('#next').on('click', function (e) {
-        e.preventDefault();
-
-        // Suspend click listener during fade animation
-        if (quizView.is(':animated')) {
-            return false;
-        }
-
-        const currentQuestionId = questionIds[currentQuestionIndex];
-        selections[currentQuestionId] = getAnswerForCurrentQuestion();
-
-        // If no user selection, progress is stopped
-        if (isNaN(selections[currentQuestionId])) {
-            alert('Please make a selection!');
-            return;
-        }
-
-        currentQuestionIndex = Math.min(questionIds.length - 1, currentQuestionIndex + 1);
-        displayQuestion();
-    });
-
-    $('#prev').on('click', function (e) {
-        e.preventDefault();
-        if (quizView.is(':animated')) {
-            return false;
-        }
-
-        const currentQuestionId = questionIds[currentQuestionIndex];
-        selections[currentQuestionId] = getAnswerForCurrentQuestion();
-
-        if (isNaN(selections[currentQuestionId])) {
-            alert('Please make a selection!');
-            return;
-        }
-
-        currentQuestionIndex = Math.max(0, currentQuestionIndex - 1);
-        displayQuestion();
-    });
-
-    $('#submit').on('click', function (e) {
-        e.preventDefault();
-        if (quizView.is(':animated')) {
-            return false;
-        }
-
-        const currentQuestionId = questionIds[currentQuestionIndex];
-        selections[currentQuestionId] = getAnswerForCurrentQuestion();
-
-
-        if (isNaN(selections[currentQuestionId])) {
-            alert('Please make a selection!');
-            return;
-        }
-
-        //Calculation of total score
-        // var summationWeight = 0;
-        // const weightedScores = questionIds.map((questionId) => {
-        //     const invert = questions[questionId].invert;
-        //     const weight = questions[questionId].weight;
-        //     const selection = selections[questionId];
-
-        //     summationWeight = summationWeight + weight;
-
-        //     return ((invert ? selection + 1 : maxScore - selection) / 5) * weight;
-        // });
-        // const weightedMean = weightedScores.reduce((a, b) => a + b) / summationWeight;
-
-
-        // console.log(weightedMean);
-        displayResult(Number(happinessScore));
-        updateResult(selections, resultRef);
-        localStorage.clear("id","score")
-    });
+const FALLBACK_SURVEY = {
+  s1: { question: 'How safe, respected, and welcome do you feel at your school?', hi: 'आप अपने स्कूल में कितना सुरक्षित, सम्मानित और अपना महसूस करते हैं?' },
+  s2: { question: 'How approachable and supportive are teachers when you need help?', hi: 'मदद की ज़रूरत होने पर शिक्षक कितने सहयोगी और सरलता से उपलब्ध होते हैं?' },
+  s3: { question: 'How joyful and encouraging is the playground, sports & activity space?', hi: 'खेल का मैदान और गतिविधियाँ कितनी आनंदमय और उत्साहजनक हैं?' },
+  s4: { question: 'How well does your school celebrate effort, kindness, and creativity?', hi: 'आपका स्कूल मेहनत, दयालुता और रचनात्मकता को कितना प्रोत्साहित करता है?' },
+  s5: { question: 'Overall, how happy are you to be part of your school community?', hi: 'कुल मिलाकर, अपने स्कूल समुदाय का हिस्सा बनकर आप कितने खुश हैं?' }
 };
 
-/** 
- * Creates a list of the answer choices as radio inputs
- */
-function createOptions() {
-    const radioList = $('<ul>');
-    const options = ["⭐","⭐⭐","⭐⭐⭐","⭐⭐⭐⭐","⭐⭐⭐⭐⭐"];
+const CAPTIONS = [
+  { en: '1 / 5 — Needs a lot of care', hi: '1 / 5 — बहुत सुधार की आवश्यकता' },
+  { en: '2 / 5 — Could be better', hi: '2 / 5 — थोड़ा बेहतर हो सकता है' },
+  { en: '3 / 5 — Fair & steady', hi: '3 / 5 — ठीक-ठाक' },
+  { en: '4 / 5 — Supportive & good', hi: '4 / 5 — सहयोगी और अच्छा' },
+  { en: '5 / 5 — Truly awesome!', hi: '5 / 5 — सचमुच शानदार!' }
+];
 
-    options.forEach((option, inx) => {
-        const item = $('<li>');
-        const input = `
-            <label class="radio">
-                <input type="radio" name="answer" value="${inx}"/>
-                ${option}
-            </label>
-        `
-        item.append(input);
-        radioList.append(item);
-    });
+const id = localStorage.getItem('id') || '';
+const isGuest = !id || localStorage.getItem('happitude_guest') === 'true' || id.startsWith('guest_') || id.startsWith('local_');
+const rawScore = Number(localStorage.getItem('score'));
+const happinessScore = isNaN(rawScore) ? null : Math.round(rawScore * 100);
 
-    return radioList;
+let database = null;
+let resultRef = null;
+try {
+  const app = initializeApp(firebaseConfig);
+  database = getDatabase(app);
+  if (id) resultRef = ref(database, 'result/' + id);
+} catch {}
+
+let questions = null;
+let qIds = [];
+const selections = {};
+let idx = 0;
+let done = false;
+
+const getLang = () => (window.HappitudeI18n ? window.HappitudeI18n.getLang() : 'en');
+const qText = (q) => (getLang() === 'hi' && q.hi ? q.hi : q.question);
+
+async function init() {
+  const badge = document.getElementById('survey-mode-badge');
+  if (database && !isGuest) {
+    try {
+      const snap = await Promise.race([
+        get(ref(database, 'schoolSurvey/')),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4500))
+      ]);
+      const data = snap && snap.val();
+      if (data && typeof data === 'object' && Object.keys(data).length > 0) {
+        questions = data;
+        qIds = Object.keys(data);
+        if (badge) { badge.className = 'hp-badge hp-badge-mint'; badge.textContent = getLang() === 'hi' ? '● लाइव सर्वेक्षण' : '● Live Survey'; }
+        render();
+        return;
+      }
+    } catch {}
+  }
+  questions = FALLBACK_SURVEY;
+  qIds = Object.keys(FALLBACK_SURVEY);
+  if (badge) { badge.className = 'hp-badge hp-badge-iris'; badge.textContent = getLang() === 'hi' ? '🔒 निजी मोड' : '🔒 Private Mode'; }
+  render();
 }
 
-/** 
- * Creates and returns the div that contains the questions and 
- * the answer selections
- */
-function createQuestionElement(question, questionNumber) {
-    const qElement = $('<div>', {
-        id: 'question'
+function render() {
+  if (done || !qIds.length) return;
+  const lang = getLang();
+  const qid = qIds[idx];
+  const selected = selections[qid];
+  const pct = Math.round((idx / qIds.length) * 100);
+
+  document.getElementById('survey-counter').textContent = lang === 'hi'
+    ? `प्रश्न ${idx + 1} / ${qIds.length}`
+    : `Question ${idx + 1} of ${qIds.length}`;
+  document.getElementById('survey-progress-fill').style.width = `${pct}%`;
+
+  const host = document.getElementById('quiz');
+  host.innerHTML = `
+    <div class="text-center">
+      <span class="hp-badge mb-1">${lang === 'hi' ? `प्रश्न #${idx + 1}` : `Question #${idx + 1}`}</span>
+      <h2 class="survey-q">${qText(questions[qid])}</h2>
+      <div class="star-row" role="radiogroup" aria-label="Star rating 1 to 5">
+        ${[0, 1, 2, 3, 4].map((v) => `
+          <button type="button" class="star-btn ${selected !== undefined && v <= selected ? 'is-lit' : ''}" data-star="${v}" aria-label="${v + 1} stars" aria-pressed="${selected === v}">⭐</button>
+        `).join('')}
+      </div>
+      <div class="star-caption" id="star-caption">${selected !== undefined ? (lang === 'hi' ? CAPTIONS[selected].hi : CAPTIONS[selected].en) : (lang === 'hi' ? 'रेट करने के लिए कोई सितारा चुनें' : 'Tap a star to rate')}</div>
+    </div>
+  `;
+
+  host.querySelectorAll('.star-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = Number(btn.dataset.star);
+      selections[qid] = val;
+      host.querySelectorAll('.star-btn').forEach((b) => {
+        const bv = Number(b.dataset.star);
+        b.classList.toggle('is-lit', bv <= val);
+        b.setAttribute('aria-pressed', bv === val ? 'true' : 'false');
+      });
+      document.getElementById('star-caption').textContent = lang === 'hi' ? CAPTIONS[val].hi : CAPTIONS[val].en;
+      if (window.HappitudeAudio) window.HappitudeAudio.playChime(440 + val * 85, 0.35, 0.09);
     });
+  });
 
-    const header = $(`<h2 class="subtitle is-size-4">Question #${questionNumber}</h2>`);
-    qElement.append(header);
-    qElement.append($('<h3 class="is-size-5 has-text-weight-bold mb-3">').append(question.question));
-
-    const radioButtons = createOptions();
-    qElement.append(radioButtons);
-
-    return qElement;
+  document.getElementById('prev').style.display = idx > 0 ? 'inline-flex' : 'none';
+  document.getElementById('next').style.display = idx < qIds.length - 1 ? 'inline-flex' : 'none';
+  document.getElementById('submit').style.display = idx === qIds.length - 1 ? 'inline-flex' : 'none';
 }
 
-/**
- * Removes any question currently being displayed from view and display 
- * the one required according to `currentQuestionIndex`
- */
-function displayQuestion() {
+function finish() {
+  done = true;
+  if (database && resultRef && !isGuest) {
+    try { update(resultRef, { survey: selections }).catch(() => {}); } catch {}
+  }
+  // Safe targeted cleanup — NEVER call localStorage.clear()!
+  localStorage.removeItem('id');
+  localStorage.removeItem('score');
+  localStorage.removeItem('happitude_guest');
 
-    const quizView = $('#quiz');
-    const currentQuestionId = questionIds[currentQuestionIndex];
-    const question = questions[currentQuestionId];
+  const lang = getLang();
+  const values = Object.values(selections);
+  const avgStars = values.length ? (values.reduce((a, b) => a + b + 1, 0) / values.length).toFixed(1) : '—';
 
-    const progress = $("#progress");
-    progress.attr("max", questionIds.length);
-    progress.val(currentQuestionIndex);
+  document.getElementById('survey-progress-fill').style.width = '100%';
+  document.getElementById('survey-controls').style.display = 'none';
+  document.getElementById('survey-counter').textContent = lang === 'hi' ? 'धन्यवाद!' : 'Thank you!';
+  document.getElementById('quiz').innerHTML = `
+    <div class="text-center" style="padding:1rem 0">
+      <div style="font-size:3.6rem;margin-bottom:0.5rem">🎉</div>
+      <h2>${lang === 'hi' ? 'आपकी राय हमारे लिए अनमोल है!' : 'Thank You for Sharing Your Voice!'}</h2>
+      <p style="max-width:520px;margin:0.6rem auto 1.4rem">
+        ${lang === 'hi'
+          ? `स्कूल रेटिंग औसत: <strong>${avgStars} / 5 ⭐</strong>${happinessScore !== null ? ` · खुशी स्कोर: <strong>${happinessScore}/100</strong>` : ''}`
+          : `School rating average: <strong>${avgStars} / 5 ⭐</strong>${happinessScore !== null ? ` · Happiness score: <strong>${happinessScore}/100</strong>` : ''}`}
+      </p>
+      <div class="flex-center">
+        <a class="hp-btn hp-btn-primary" href="insights.html">📊 ${lang === 'hi' ? 'इनसाइट्स देखें' : 'View Live Insights'}</a>
+        <a class="hp-btn hp-btn-secondary" href="mood-tracker.html">🌱 ${lang === 'hi' ? 'मूड बगीचा' : 'Mood Garden'}</a>
+        <a class="hp-btn hp-btn-ghost" href="activities.html">🎯 ${lang === 'hi' ? 'गतिविधियाँ' : 'Explore Activities'}</a>
+      </div>
+    </div>
+  `;
 
-    quizView.fadeOut(function () {
-        $('#question').remove();
-
-        quizView.append(createQuestionElement(question, currentQuestionIndex + 1)).fadeIn();
-
-        const selectedOption = selections[currentQuestionId];
-
-        // Make the appropriate radio button checked if this question was previously answered
-        if (!(isNaN(selectedOption))) {
-            $('input[value=' + selectedOption + ']').prop('checked', true);
-        }
-
-        // Show/hide prev and next buttons depending on
-        // whether or not we are at first or last question
-        if (currentQuestionIndex > 0) {
-            $('#prev').show();
-        } else {
-            $('#prev').hide();
-        }
-        if (currentQuestionIndex < questionIds.length - 1) {
-            $('#next').show();
-            $('#submit').hide()
-        } else {
-            $('#next').hide();
-            $('#submit').show();
-        }
-    });
+  window.HappitudeCore?.addXP(20, 'Completed School Environment Survey!', 'स्कूल सर्वेक्षण पूरा करने के लिए!');
+  window.Happitude3D?.burstConfetti({ count: 60 });
+  window.HappitudeAudio?.playBowl(330, 2.5, 0.12);
 }
 
-//To display the final result
-function displayResult(score) {
-
-    $('#title').hide()
-    const quizView = $('#quiz');
-
-    quizView.fadeOut(function () {
-        $('#question').remove();
-
-        quizView.append(`Your score is ${score * 100}`).fadeIn();
-        $('#prev').hide();
-        $('#submit').hide();
-    });
-}
-
-//Update result to database
-function updateResult(result, resultReference) {
-    console.log(result)
-    update(resultReference, {
-        survey: result
-    });
-}
-//to redirect to login page if id doesnot exist
-function checkId() {
-    if (!id) {
-        window.location = "/login.html"
+document.addEventListener('DOMContentLoaded', () => {
+  init();
+  document.getElementById('next')?.addEventListener('click', () => {
+    if (selections[qIds[idx]] === undefined) {
+      window.HappitudeCore?.toast(getLang() === 'hi' ? 'कृपया पहले एक सितारा चुनें!' : 'Please tap a star rating first!', 'warning');
+      return;
     }
-}
+    idx = Math.min(qIds.length - 1, idx + 1);
+    render();
+  });
+  document.getElementById('prev')?.addEventListener('click', () => {
+    idx = Math.max(0, idx - 1);
+    render();
+  });
+  document.getElementById('submit')?.addEventListener('click', () => {
+    if (selections[qIds[idx]] === undefined) {
+      window.HappitudeCore?.toast(getLang() === 'hi' ? 'कृपया पहले एक सितारा चुनें!' : 'Please tap a star rating first!', 'warning');
+      return;
+    }
+    finish();
+  });
+  document.addEventListener('happitude:langchange', () => { if (!done && questions) render(); });
+});
