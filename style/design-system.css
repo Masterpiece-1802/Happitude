@@ -249,40 +249,74 @@ main#main-content {
 /* Scrolling Affirmation Marquee */
 .hp-marquee {
   overflow: hidden;
-  padding: 0.78rem 0;
+  padding: 0.9rem 0;
+  margin: 0.5rem 0;
   background: var(--bg-card);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 .hp-marquee-track {
   display: flex;
-  gap: 2.2rem;
+  align-items: center;
+  gap: 1.15rem;
   width: max-content;
-  animation: marqueeScroll 34s linear infinite;
+  flex-wrap: nowrap;
+  animation: marqueeScroll 36s linear infinite;
 }
 .hp-marquee:hover .hp-marquee-track { animation-play-state: paused; }
 .hp-marquee-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--text-secondary);
+  font-size: 0.9rem;
+  color: var(--text-primary);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 @keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
-[data-motion="reduced"] .hp-spotlight,
-[data-motion="reduced"] .hp-marquee-track { animation: none !important; }
 [data-motion="reduced"] .hp-spotlight { display: none !important; }
+[data-motion="reduced"] .hp-marquee {
+  -webkit-mask-image: none;
+  mask-image: none;
+  padding: 0.9rem 1rem;
+}
+[data-motion="reduced"] .hp-marquee-track {
+  animation: none !important;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+[data-motion="reduced"] .hp-marquee-dup { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .hp-spotlight { display: none !important; }
-  .hp-marquee-track { animation: none !important; }
+  .hp-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding: 0.9rem 1rem;
+  }
+  .hp-marquee-track {
+    animation: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+  .hp-marquee-dup { display: none; }
 }
 
 html[lang="hi"] {
