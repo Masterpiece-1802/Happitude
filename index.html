@@ -133,6 +133,22 @@
                 "@type": "Answer",
                 "text": "Yes. Guest / Offline Mode on the registration page lets anyone complete the full bilingual happiness assessment privately without entering a name or email."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I customize the colors, font size, or Read-Aloud voice?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click the Accessibility button in the bottom-right corner anytime to choose from 4 color accent themes (Sky, Mint, Sunset, Lavender), scale text up to A++, enable Easy-Read font, High Contrast, Reduced Motion, or listen aloud in English or Hindi."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does my Wellness Passport and XP work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click the trophy pill in the top bar. Every mood check-in, breathing session, game, journal entry, and 30-day quest earns Happiness XP and unlocks badges stored privately inside your browser."
+              }
             }
           ]
         }
@@ -257,11 +273,96 @@
               <div class="home-stat-lbl" data-i18n="home.stat3Label">Avg. Happiness Score</div>
             </div>
             <div class="home-stat">
-              <div class="home-stat-num" style="color:var(--brand-sun)">18+</div>
+              <div class="home-stat-num" style="color:var(--brand-sun)">24+</div>
               <div class="home-stat-lbl" data-i18n="home.stat4Label">Interactive Tools</div>
             </div>
           </div>
           <p class="text-center mt-1" style="font-size:0.78rem;color:var(--text-muted)" id="stat-source-note"></p>
+        </div>
+      </section>
+
+      <!-- ==================== SCROLLING AFFIRMATION MARQUEE ==================== -->
+      <div class="hp-marquee" aria-hidden="true">
+        <div class="hp-marquee-track">
+          <span class="hp-marquee-item">🌈 <span data-en="Every feeling is welcome here" data-hi="हर भावना का यहाँ स्वागत है">Every feeling is welcome here</span></span>
+          <span class="hp-marquee-item">🧘 <span data-en="One slow breath changes everything" data-hi="एक गहरी साँस सब बदल देती है">One slow breath changes everything</span></span>
+          <span class="hp-marquee-item">💛 <span data-en="Your effort matters more than marks" data-hi="अंकों से अधिक आपकी मेहनत महत्वपूर्ण है">Your effort matters more than marks</span></span>
+          <span class="hp-marquee-item">✨ <span data-en="Small daily steps create lasting joy" data-hi="छोटे दैनिक कदम स्थायी खुशी लाते हैं">Small daily steps create lasting joy</span></span>
+          <span class="hp-marquee-item">📞 <span data-en="Free 24/7 support: Tele-MANAS 14416" data-hi="निःशुल्क 24/7 सहायता: 14416">Free 24/7 support: Tele-MANAS 14416</span></span>
+          <span class="hp-marquee-item">🌈 <span data-en="Every feeling is welcome here" data-hi="हर भावना का यहाँ स्वागत है">Every feeling is welcome here</span></span>
+          <span class="hp-marquee-item">🧘 <span data-en="One slow breath changes everything" data-hi="एक गहरी साँस सब बदल देती है">One slow breath changes everything</span></span>
+          <span class="hp-marquee-item">💛 <span data-en="Your effort matters more than marks" data-hi="अंकों से अधिक आपकी मेहनत महत्वपूर्ण है">Your effort matters more than marks</span></span>
+          <span class="hp-marquee-item">✨ <span data-en="Small daily steps create lasting joy" data-hi="छोटे दैनिक कदम स्थायी खुशी लाते हैं">Small daily steps create lasting joy</span></span>
+          <span class="hp-marquee-item">📞 <span data-en="Free 24/7 support: Tele-MANAS 14416" data-hi="निःशुल्क 24/7 सहायता: 14416">Free 24/7 support: Tele-MANAS 14416</span></span>
+        </div>
+      </div>
+
+      <!-- ==================== CHOOSE YOUR SPACE (PERSONAS) ==================== -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-section-header hp-reveal">
+            <div class="hp-eyebrow">🧭 <span data-en="Tailored For Everyone" data-hi="हर किसी के लिए ख़ास">Tailored For Everyone</span></div>
+            <h2 data-en="Choose Your Space" data-hi="अपनी जगह चुनें">Choose Your Space</h2>
+          </div>
+          <div class="hp-grid hp-grid-4">
+            <a class="hp-card hp-reveal text-center" href="games.html" data-tilt data-tilt-max="8" style="text-decoration:none;color:inherit">
+              <div style="font-size:2.6rem;margin-bottom:0.45rem">🎈</div>
+              <h3 data-en="Young Kids" data-hi="नन्हे बच्चे">Young Kids</h3>
+              <p style="font-size:0.86rem;margin:0" data-en="Mandala art, bubble chimes, animal yoga & cozy bedtime stories." data-hi="मंडला कला, बबल खेल, बाल योग और मीठी कहानियाँ।">Mandala art, bubble chimes, animal yoga &amp; cozy bedtime stories.</p>
+            </a>
+            <a class="hp-card hp-reveal hp-reveal-delay-1 text-center" href="exam-calm.html" data-tilt data-tilt-max="8" style="text-decoration:none;color:inherit">
+              <div style="font-size:2.6rem;margin-bottom:0.45rem">🎓</div>
+              <h3 data-en="Students &amp; Exams" data-hi="छात्र व परीक्षा">Students &amp; Exams</h3>
+              <p style="font-size:0.86rem;margin:0" data-en="Pomodoro study timer, rain mixer, focus tips & check-in quiz." data-hi="पोमोडोरो टाइमर, बारिश की ध्वनि व शांत पढ़ाई टिप्स।">Pomodoro study timer, rain mixer, focus tips &amp; check-in quiz.</p>
+            </a>
+            <a class="hp-card hp-reveal hp-reveal-delay-2 text-center" href="resources.html" data-tilt data-tilt-max="8" style="text-decoration:none;color:inherit">
+              <div style="font-size:2.6rem;margin-bottom:0.45rem">👨‍🏫</div>
+              <h3 data-en="Parents &amp; Teachers" data-hi="अभिभावक व शिक्षक">Parents &amp; Teachers</h3>
+              <p style="font-size:0.86rem;margin:0" data-en="5-min classroom routines, conversation cards & live analytics." data-hi="5-मिनट कक्षा रूटीन, बातचीत कार्ड और विश्लेषण।">5-min classroom routines, conversation cards &amp; live analytics.</p>
+            </a>
+            <a class="hp-card hp-reveal hp-reveal-delay-3 text-center" href="support.html" data-tilt data-tilt-max="8" style="text-decoration:none;color:inherit">
+              <div style="font-size:2.6rem;margin-bottom:0.45rem">💚</div>
+              <h3 data-en="Need Calm Now" data-hi="अभी शांति चाहिए">Need Calm Now</h3>
+              <p style="font-size:0.86rem;margin:0" data-en="5-4-3-2-1 grounding, Worry Box & free 24/7 India helplines." data-hi="ग्राउंडिंग, चिंता बॉक्स व 24/7 निःशुल्क हेल्पलाइन।">5-4-3-2-1 grounding, Worry Box &amp; free 24/7 India helplines.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NEW IN v3.0 SPOTLIGHT ==================== -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-card hp-card-glow hp-reveal" style="padding:clamp(1.6rem,3.5vw,2.6rem)">
+            <div class="flex-between mb-2">
+              <div>
+                <span class="hp-badge hp-badge-sun">✨ <span data-en="NEW · v3.0 Interactive Gems" data-hi="नया · v3.0 इंटरएक्टिव टूल्स">NEW · v3.0 Interactive Gems</span></span>
+                <h2 style="margin:0.45rem 0 0" data-en="Four Brand-New Experiences to Explore" data-hi="चार बिल्कुल नए अनुभव आज़माएँ">Four Brand-New Experiences to Explore</h2>
+              </div>
+              <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" onclick="window.HappitudeCore?.openPassport()">🏆 <span data-en="Open My Passport" data-hi="मेरा पासपोर्ट खोलें">Open My Passport</span></button>
+            </div>
+            <div class="hp-grid hp-grid-4">
+              <a class="hp-card" href="emotions-wheel.html" style="text-decoration:none;color:inherit;background:var(--bg-subtle)">
+                <div style="font-size:2rem">🎡</div>
+                <h3 style="font-size:1.08rem;margin:0.4rem 0 0.2rem" data-i18n="nav.wheel">Emotions Wheel</h3>
+                <p style="font-size:0.83rem;margin:0" data-i18n="nav.wheelDesc">Explore 24 feelings in depth</p>
+              </a>
+              <a class="hp-card" href="challenges.html" style="text-decoration:none;color:inherit;background:var(--bg-subtle)">
+                <div style="font-size:2rem">🗓️</div>
+                <h3 style="font-size:1.08rem;margin:0.4rem 0 0.2rem" data-i18n="nav.challenges">30-Day Challenge</h3>
+                <p style="font-size:0.83rem;margin:0" data-i18n="nav.challengesDesc">Daily joyful quests &amp; certificate</p>
+              </a>
+              <a class="hp-card" href="exam-calm.html" style="text-decoration:none;color:inherit;background:var(--bg-subtle)">
+                <div style="font-size:2rem">📝</div>
+                <h3 style="font-size:1.08rem;margin:0.4rem 0 0.2rem" data-i18n="nav.exam">Exam Calm Hub</h3>
+                <p style="font-size:0.83rem;margin:0" data-i18n="nav.examDesc">Pomodoro timer &amp; study reset</p>
+              </a>
+              <a class="hp-card" href="sleep-stories.html" style="text-decoration:none;color:inherit;background:var(--bg-subtle)">
+                <div style="font-size:2rem">🌙</div>
+                <h3 style="font-size:1.08rem;margin:0.4rem 0 0.2rem" data-i18n="nav.sleep">Sleep Sanctuary</h3>
+                <p style="font-size:0.83rem;margin:0" data-i18n="nav.sleepDesc">Body scan, tales &amp; sleep timer</p>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -414,6 +515,38 @@
               <summary data-i18n="home.faq4Q">Can I take the quiz without creating an account?</summary>
               <div class="hp-faq-body" data-i18n="home.faq4A">Yes! On the registration page, you can use Guest / Offline Mode to take the complete bilingual happiness assessment instantly without sharing your name or email.</div>
             </details>
+            <details class="hp-faq-item">
+              <summary data-en="How do I customize the colors, font size, or Read-Aloud voice?" data-hi="मैं रंग, फ़ॉन्ट आकार या पढ़कर सुनाने की आवाज़ कैसे बदलूँ?">How do I customize the colors, font size, or Read-Aloud voice?</summary>
+              <div class="hp-faq-body" data-en="Click the Accessibility button (♿) in the bottom-right corner anytime to choose from 4 color accent themes (Sky, Mint, Sunset, Lavender), scale text up to A++, turn on Easy-Read font, High Contrast, Reduced Motion, or listen to any page aloud in English or Hindi." data-hi="नीचे दाईं ओर दिए गए सुगम्यता बटन (♿) पर क्लिक करें और 4 रंग थीम, बड़ा फ़ॉन्ट (A++), आसान पढ़ाई फ़ॉन्ट, हाई कॉन्ट्रास्ट या पढ़कर सुनाने की सुविधा चुनें।">Click the Accessibility button (♿) in the bottom-right corner anytime to choose from 4 color accent themes (Sky, Mint, Sunset, Lavender), scale text up to A++, turn on Easy-Read font, High Contrast, Reduced Motion, or listen to any page aloud in English or Hindi.</div>
+            </details>
+            <details class="hp-faq-item">
+              <summary data-en="How does my Wellness Passport & XP work?" data-hi="मेरा वेलनेस पासपोर्ट और खुशी अंक (XP) कैसे काम करते हैं?">How does my Wellness Passport &amp; XP work?</summary>
+              <div class="hp-faq-body" data-en="Click the trophy pill (🏆) in the top bar! Every mood check-in, breathing session, game, journal entry, and 30-day quest earns gentle Happiness XP and unlocks badges — stored privately inside your own browser." data-hi="ऊपर बार में दिए गए ट्रॉफी बटन (🏆) पर क्लिक करें! हर मूड चेक-इन, श्वास अभ्यास, खेल और डायरी नोट से आपको खुशी अंक (XP) और बैज मिलते हैं।">Click the trophy pill (🏆) in the top bar! Every mood check-in, breathing session, game, journal entry, and 30-day quest earns gentle Happiness XP and unlocks badges — stored privately inside your own browser.</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== COMMUNITY VOICES ==================== -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-section-header hp-reveal">
+            <div class="hp-eyebrow">💬 <span data-en="Illustrative Reflections" data-hi="प्रेरक अनुभव">Illustrative Reflections</span></div>
+            <h2 data-en="How Students &amp; Teachers Use Happitude" data-hi="छात्र और शिक्षक हैप्पीट्यूड का उपयोग कैसे करते हैं">How Students &amp; Teachers Use Happitude</h2>
+          </div>
+          <div class="hp-grid hp-grid-3">
+            <blockquote class="hp-card hp-reveal" style="margin:0" data-tilt data-tilt-max="6">
+              <p style="font-style:italic" data-en="“Before my maths test, I used the 3D Box Breathing orb and the rain mixer. My hands stopped shaking in two minutes!”" data-hi="“गणित की परीक्षा से पहले मैंने 3D बॉक्स ब्रीदिंग और बारिश की ध्वनि सुनी। दो मिनट में मेरा डर कम हो गया!”">“Before my maths test, I used the 3D Box Breathing orb and the rain mixer. My hands stopped shaking in two minutes!”</p>
+              <footer style="font-weight:700;color:var(--text-accent);font-size:0.88rem" data-en="— Grade 9 Student · Sample Reflection" data-hi="— कक्षा 9 विद्यार्थी · नमूना अनुभव">— Grade 9 Student · Sample Reflection</footer>
+            </blockquote>
+            <blockquote class="hp-card hp-reveal hp-reveal-delay-1" style="margin:0" data-tilt data-tilt-max="6">
+              <p style="font-style:italic" data-en="“The Hindi/English toggle makes morning check-ins inclusive for every child in our classroom — nobody feels left behind.”" data-hi="“हिंदी/अंग्रेज़ी टॉगल की वजह से हमारी पूरी कक्षा हर सुबह खुशी से जुड़ पाती है।”">“The Hindi/English toggle makes morning check-ins inclusive for every child in our classroom — nobody feels left behind.”</p>
+              <footer style="font-weight:700;color:var(--brand-emerald);font-size:0.88rem" data-en="— Primary Educator · Sample Reflection" data-hi="— प्राथमिक शिक्षिका · नमूना अनुभव">— Primary Educator · Sample Reflection</footer>
+            </blockquote>
+            <blockquote class="hp-card hp-reveal hp-reveal-delay-2" style="margin:0" data-tilt data-tilt-max="6">
+              <p style="font-style:italic" data-en="“My kids love planting a flower in their Emotion Garden each evening and talking through the Feelings Wheel together.”" data-hi="“मेरे बच्चों को हर शाम भावना बगीचे में फूल लगाना और चक्र पर बात करना बहुत पसंद है।”">“My kids love planting a flower in their Emotion Garden each evening and talking through the Feelings Wheel together.”</p>
+              <footer style="font-weight:700;color:var(--brand-iris);font-size:0.88rem" data-en="— Parent · Sample Reflection" data-hi="— अभिभावक · नमूना अनुभव">— Parent · Sample Reflection</footer>
+            </blockquote>
           </div>
         </div>
       </section>

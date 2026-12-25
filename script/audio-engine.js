@@ -277,12 +277,77 @@
       lp.frequency.value = 1400;
       src.connect(lp); lp.connect(master);
       src.start(); sources.push(src);
+    } else if (name === 'fire') {
+      const src = ac.createBufferSource();
+      src.buffer = createNoiseBuffer(ac, 3, 'brown');
+      src.loop = true;
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 520;
+      const crackle = ac.createBufferSource();
+      crackle.buffer = createNoiseBuffer(ac, 3, 'white');
+      crackle.loop = true;
+      const hp = ac.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.value = 3200;
+      hp.Q.value = 3;
+      const cg = ac.createGain();
+      cg.gain.value = 0.08;
+      const lfo = ac.createOscillator();
+      const lg = ac.createGain();
+      lfo.frequency.value = 5.5;
+      lg.gain.value = 0.07;
+      lfo.connect(lg); lg.connect(cg.gain);
+      src.connect(lp); lp.connect(master);
+      crackle.connect(hp); hp.connect(cg); cg.connect(master);
+      src.start(); crackle.start(); lfo.start();
+      sources.push(src, crackle, lfo);
+    } else if (name === 'crickets') {
+      const osc = ac.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = 4150;
+      const lfo = ac.createOscillator();
+      lfo.type = 'square';
+      lfo.frequency.value = 14;
+      const gate = ac.createGain();
+      gate.gain.value = 0.04;
+      const slow = ac.createOscillator();
+      slow.frequency.value = 0.65;
+      const sg = ac.createGain();
+      sg.gain.value = 0.04;
+      lfo.connect(gate.gain);
+      slow.connect(sg);
+      sg.connect(gate.gain);
+      osc.connect(gate);
+      gate.connect(master);
+      osc.start(); lfo.start(); slow.start();
+      sources.push(osc, lfo, slow);
     }
 
     ambientNodes[name] = { gain: master, sources };
   }
 
+  let melodyTimer = null;
+  function startMelody() {
+    if (melodyTimer) return;
+    const pent = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+    const step = () => {
+      const f = pent[Math.floor(Math.random() * pent.length)];
+      playChime(f, 2.2, 0.06);
+      if (Math.random() > 0.55) {
+        setTimeout(() => playChime(f * 1.5, 2.0, 0.035), 420);
+      }
+      melodyTimer = setTimeout(step, 1600 + Math.random() * 1400);
+    };
+    step();
+  }
+  function stopMelody() {
+    clearTimeout(melodyTimer);
+    melodyTimer = null;
+  }
+
   function stopAllAmbient() {
+    stopMelody();
     Object.keys(ambientNodes).forEach((k) => setAmbientVolume(k, 0));
   }
 
@@ -291,6 +356,8 @@
     playBowl,
     playNote,
     setAmbientVolume,
+    startMelody,
+    stopMelody,
     stopAllAmbient,
     ensureCtx
   };

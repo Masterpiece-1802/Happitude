@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleep Sanctuary, Guided Body Scan &amp; Bedtime Stories — Happitude</title>
+    <meta name="description" content="Wind down peacefully with Happitude's Sleep Sanctuary: 6-step guided body scan, auto-fading Rain/Ocean/Campfire sleep timer, and calming bilingual bedtime stories for kids & students." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="canonical" href="https://happitude.pages.dev/sleep-stories.html" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <style>
+      .twilight-card { background: linear-gradient(145deg, #1e1b4b 0%, #0f172a 55%, #064e3b 100%); color: #f8fafc; border: 1px solid rgba(167, 139, 250, 0.35); border-radius: var(--radius-xl); padding: clamp(1.8rem, 4vw, 3rem); text-align: center; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); }
+      .twilight-card h1, .twilight-card h2, .twilight-card p { color: #f1f5f9; }
+      .scan-box { padding: 1.8rem; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); max-width: 620px; margin: 1.5rem auto 0; }
+    </style>
+  </head>
+
+  <body data-title-en="Sleep Sanctuary & Body Scan — Happitude" data-title-hi="नींद आश्रय व बॉडी स्कैन — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
+
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <a href="activities.html" data-i18n="nav.activities">Activities</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.sleep">Sleep Sanctuary</span>
+          </nav>
+          <div id="hp-subnav-mount"></div>
+          <div class="twilight-card hp-reveal is-visible">
+            <div class="hp-badge" style="background:rgba(255,255,255,0.14);color:#fde68a;border-color:rgba(253,230,138,0.35)">🌙 <span data-en="Bedtime Wind-Down Studio" data-hi="सोने से पहले शांति स्टूडियो">Bedtime Wind-Down Studio</span></div>
+            <h1 class="mt-2" data-en="Sleep Sanctuary" data-hi="नींद आश्रय">Sleep Sanctuary</h1>
+            <p class="hp-lead" style="max-width:620px;margin:0 auto;opacity:0.9" data-en="Let your shoulders melt, listen to soft night rain with an auto-stop timer, and drift peacefully into dreamland." data-hi="अपने कंधे ढीले छोड़ें, ऑटो-स्टॉप टाइमर के साथ हल्की रात की बारिश सुनें और मीठी नींद में खो जाएँ।">Let your shoulders melt, listen to soft night rain with an auto-stop timer, and drift peacefully into dreamland.</p>
+
+            <div class="scan-box">
+              <div style="font-size:2.4rem" id="scan-icon">✨</div>
+              <h2 style="font-size:1.45rem;margin:0.4rem 0" id="scan-title">Forehead &amp; Eyes</h2>
+              <p id="scan-text" style="margin:0 0 1.2rem;opacity:0.9">Soften the space between your eyebrows. Let your eyelids rest gently closed like silk curtains.</p>
+              <div class="flex-center">
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="scan-next"><span data-en="Next Part →" data-hi="अगला हिस्सा →">Next Part →</span></button>
+                <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="scan-speak">🔊 <span data-en="Whisper Aloud" data-hi="सुनें">Whisper Aloud</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sleep Sound Auto-Timer -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-grid hp-grid-2">
+            <div class="hp-card hp-reveal">
+              <h2 style="font-size:1.4rem" data-en="🌧️ Bedtime Sound Sleep Timer" data-hi="🌧️ स्लीप साउंड टाइमर">🌧️ Bedtime Sound Sleep Timer</h2>
+              <p style="font-size:0.9rem" data-en="Plays soft ambient audio and turns itself off automatically so you sleep undisturbed." data-hi="शांत ध्वनि चलाता है और समय पूरा होने पर अपने आप बंद हो जाता है।">Plays soft ambient audio and turns itself off automatically so you sleep undisturbed.</p>
+              <div class="hp-pills" style="justify-content:flex-start;margin:0.9rem 0">
+                <button type="button" class="hp-pill is-active" data-sleep-snd="rain">🌧️ Rain</button>
+                <button type="button" class="hp-pill" data-sleep-snd="ocean">🌊 Ocean</button>
+                <button type="button" class="hp-pill" data-sleep-snd="fire">🔥 Campfire</button>
+                <button type="button" class="hp-pill" data-sleep-snd="crickets">🦗 Night</button>
+              </div>
+              <div class="flex-center" style="justify-content:flex-start">
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" data-sleep-min="5">5 min</button>
+                <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" data-sleep-min="10">10 min</button>
+                <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" data-sleep-min="15">15 min</button>
+                <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="sleep-stop" data-en="Stop" data-hi="बंद करें">Stop</button>
+              </div>
+              <p id="sleep-timer-status" style="margin:0.9rem 0 0;font-weight:700;color:var(--text-accent)"></p>
+            </div>
+
+            <div class="hp-card hp-reveal">
+              <h2 style="font-size:1.4rem" data-en="📖 Gentle Bedtime Mini-Tales" data-hi="📖 मीठी नींद की कहानियाँ">📖 Gentle Bedtime Mini-Tales</h2>
+              <div id="bed-tales" style="display:grid;gap:0.75rem;margin-top:0.8rem"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const SCAN = [
+          { ico: '✨', en: 'Forehead & Eyes', hi: 'माथा और आँखें', tEn: 'Soften the space between your eyebrows. Let your eyelids rest gently closed like silk curtains.', tHi: 'अपनी भौंहों के बीच की जगह को हल्का छोड़ें। पलकों को कोमलता से आराम दें।' },
+          { ico: '🌬️', en: 'Jaw & Shoulders', hi: 'जबड़ा और कंधे', tEn: 'Unclench your jaw and let both shoulders sink down toward the pillow like heavy clouds melting.', tHi: 'अपने जबड़े और दोनों कंधों को तकिए पर आराम से ढीला छोड़ दें।' },
+          { ico: '🤲', en: 'Arms & Hands', hi: 'बाँहें और हाथ', tEn: 'Relax every single finger one by one — thank your hands for helping you write, draw, and play today.', tHi: 'अपनी हर उँगली को आराम दें — आज की हर मेहनत के लिए अपने हाथों को धन्यवाद कहें।' },
+          { ico: '💛', en: 'Belly & Breath', hi: 'पेट और श्वास', tEn: 'Watch your tummy rise softly like a tiny boat on a calm lake, then sink gently down.', tHi: 'महसूस करें कि आपका पेट शांत झील की नाव की तरह धीरे ऊपर-नीचे हो रहा है।' },
+          { ico: '🦶', en: 'Legs & Toes', hi: 'पैर और पंजें', tEn: 'Let your knees, ankles, and toes grow warm, cozy, and super heavy. Goodnight, busy day!', tHi: 'अपने घुटनों, टखनों और पंजों को गर्म और भारी महसूस होने दें। शुभ रात्रि!' }
+        ];
+        const TALES = [
+          { en: 'The Moon Boat', hi: 'चाँद की नाव', bEn: 'High above the rooftops floats a silver crescent boat made of starlight. It rocks gently back and forth, humming a lullaby for every sleepy student ready for peaceful dreams.', bHi: 'छतों के बहुत ऊपर चाँदनी से बनी एक चाँदी की नाव धीरे-धीरे झूलती है और हर बच्चे को मीठे सपनों की लोरी सुनाती है।' },
+          { en: 'The Cozy Banyan Owl', hi: 'बरगद का शांत उल्लू', bEn: 'Little owl Tara kept watch over the quiet garden, counting fireflies one… two… three… until even the breeze tucked itself under the leaves to sleep.', bHi: 'नन्हीं उल्लू तारा शांत बगीचे में एक… दो… तीन… जुगनू गिनती रही, जब तक हवा भी पत्तों में सो न गई।' },
+          { en: 'Cloud Blanket Kingdom', hi: 'बादलों का रज़ाई महल', bEn: 'Every worry turns into a tiny puff of cotton that floats up to become the softest pillow in the sky. All you need to do tonight is breathe and rest.', bHi: 'हर छोटी चिंता रुई के गोले में बदलकर आसमान में मुलायम तकिया बन जाती है। बस गहरी साँस लें और आराम करें।' }
+        ];
+        let sIdx = 0, snd = 'rain', cdTimer = null, cdSec = 0;
+        const lang = () => window.HappitudeI18n.getLang();
+
+        function renderScan() {
+          const st = SCAN[sIdx];
+          document.getElementById('scan-icon').textContent = st.ico;
+          document.getElementById('scan-title').textContent = lang() === 'hi' ? st.hi : st.en;
+          document.getElementById('scan-text').textContent = lang() === 'hi' ? st.tHi : st.tEn;
+        }
+        function renderTales() {
+          const host = document.getElementById('bed-tales');
+          host.innerHTML = TALES.map((t, i) => `
+            <div style="padding:0.9rem 1.05rem;border-radius:14px;background:var(--bg-subtle);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <strong>🌙 ${lang() === 'hi' ? t.hi : t.en}</strong>
+              <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" data-tale="${i}">🔊 ${lang() === 'hi' ? 'सुनें' : 'Play'}</button>
+            </div>
+          `).join('');
+          host.querySelectorAll('[data-tale]').forEach((b) => b.addEventListener('click', () => {
+            const t = TALES[Number(b.dataset.tale)];
+            window.HappitudeCore.speak(lang() === 'hi' ? t.bHi : t.bEn, lang());
+          }));
+        }
+        document.getElementById('scan-next').addEventListener('click', () => { sIdx = (sIdx + 1) % SCAN.length; renderScan(); });
+        document.getElementById('scan-speak').addEventListener('click', () => {
+          const st = SCAN[sIdx];
+          window.HappitudeCore.speak(lang() === 'hi' ? `${st.hi}. ${st.tHi}` : `${st.en}. ${st.tEn}`, lang());
+        });
+
+        document.querySelectorAll('[data-sleep-snd]').forEach((b) => b.addEventListener('click', () => {
+          snd = b.dataset.sleepSnd;
+          document.querySelectorAll('[data-sleep-snd]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+        }));
+        document.querySelectorAll('[data-sleep-min]').forEach((b) => b.addEventListener('click', () => {
+          clearInterval(cdTimer);
+          window.HappitudeAudio?.stopAllAmbient();
+          window.HappitudeAudio?.setAmbientVolume(snd, 0.5);
+          cdSec = Number(b.dataset.sleepMin) * 60;
+          const upd = () => {
+            const m = Math.floor(cdSec / 60), s = cdSec % 60;
+            document.getElementById('sleep-timer-status').textContent = `🎵 ${snd} · ${m}:${String(s).padStart(2, '0')} ${lang() === 'hi' ? 'शेष' : 'remaining'}`;
+          };
+          upd();
+          cdTimer = setInterval(() => {
+            cdSec--;
+            if (cdSec <= 0) {
+              clearInterval(cdTimer); window.HappitudeAudio?.stopAllAmbient();
+              document.getElementById('sleep-timer-status').textContent = lang() === 'hi' ? 'शुभ रात्रि! ध्वनि धीरे से बंद हो गई।' : 'Goodnight! Sound gently stopped.';
+            } else upd();
+          }, 1000);
+        }));
+        document.getElementById('sleep-stop').addEventListener('click', () => {
+          clearInterval(cdTimer); window.HappitudeAudio?.stopAllAmbient();
+          document.getElementById('sleep-timer-status').textContent = '';
+        });
+
+        renderScan(); renderTales();
+        document.addEventListener('happitude:langchange', () => { renderScan(); renderTales(); });
+      })();
+    </script>
+  </body>
+</html>

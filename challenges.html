@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>30-Day Happiness &amp; Kindness Challenge — Happitude</title>
+    <meta name="description" content="Complete 30 joyful, bite-sized daily happiness and kindness missions in English & Hindi! Track progress locally, celebrate milestones, and print your personalized Happiness Certificate." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/challenges.html" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <style>
+      .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 1rem; }
+      .day-card { cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; border: 1.5px solid var(--border-glass); font-family: inherit; }
+      .day-card.is-done { background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.14)); border-color: var(--brand-mint); }
+      .day-num { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--text-accent); display: flex; justify-content: space-between; align-items: center; width: 100%; }
+      .cert-box { text-align: center; padding: 2.5rem 1.8rem; border: 4px double var(--brand-sun); border-radius: var(--radius-xl); background: linear-gradient(135deg, #fffdf5, #f0f9ff); color: #0f172a; }
+      [data-theme="dark"] .cert-box { background: linear-gradient(135deg, #1b2436, #0f2933); color: #f8fafc; }
+    </style>
+  </head>
+
+  <body data-title-en="30-Day Happiness Challenge — Happitude" data-title-hi="30-दिन खुशी चुनौती — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
+
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.challenges">30-Day Challenge</span>
+          </nav>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">🗓️ <span data-en="Tiny Daily Quests · Big Joy" data-hi="छोटे दैनिक मिशन · बड़ी खुशियाँ">Tiny Daily Quests · Big Joy</span></div>
+            <h1 data-en="30-Day Happiness Challenge" data-hi="30-दिन खुशी और दयालुता चुनौती">30-Day Happiness Challenge</h1>
+            <p class="hp-lead" style="max-width:650px;margin:0 auto 1.2rem" data-en="Tap any day once you complete its tiny joyful mission. Watch your progress bar climb and unlock your printable certificate!" data-hi="हर दिन का छोटा प्यारा मिशन पूरा करें और उस पर टैप करें। अपना प्रगति मीटर बढ़ाएँ और प्रमाणपत्र प्रिंट करें!">Tap any day once you complete its tiny joyful mission. Watch your progress bar climb and unlock your printable certificate!</p>
+            <div style="max-width:520px;margin:0 auto">
+              <div class="flex-between mb-1"><strong id="c30-label">0 / 30 Days</strong><span class="hp-badge hp-badge-sun" id="c30-milestone">Next milestone: Day 7</span></div>
+              <div class="hp-progress"><div class="hp-progress-fill" id="c30-bar"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-pills">
+            <button type="button" class="hp-pill is-active" data-cfilter="all" data-i18n="common.all">All</button>
+            <button type="button" class="hp-pill" data-cfilter="mind" data-en="🧠 Mind" data-hi="🧠 मन">🧠 Mind</button>
+            <button type="button" class="hp-pill" data-cfilter="kindness" data-en="💛 Kindness" data-hi="💛 दयालुता">💛 Kindness</button>
+            <button type="button" class="hp-pill" data-cfilter="body" data-en="🌿 Body" data-hi="🌿 शरीर">🌿 Body</button>
+            <button type="button" class="hp-pill" data-cfilter="create" data-en="🎨 Create" data-hi="🎨 सृजन">🎨 Create</button>
+          </div>
+          <div class="day-grid" id="day-grid"></div>
+        </div>
+      </section>
+
+      <!-- Printable Certificate -->
+      <section class="hp-section-sm">
+        <div class="hp-container" style="max-width:740px">
+          <div class="cert-box hp-reveal">
+            <div style="font-size:2.8rem">🏆</div>
+            <h2 style="margin:0.4rem 0;color:inherit" data-en="Happitude Brightness Certificate" data-hi="हैप्पीट्यूड खुशी प्रमाणपत्र">Happitude Brightness Certificate</h2>
+            <p style="color:inherit;opacity:0.85" data-en="Awarded to:" data-hi="यह प्रमाणपत्र प्रदान किया जाता है:">Awarded to:</p>
+            <input id="cert-name" class="hp-input text-center" style="max-width:320px;margin:0 auto 1rem;font-weight:700;font-size:1.1rem" data-ph-en="Type your name here" data-ph-hi="अपना नाम यहाँ लिखें" placeholder="Type your name here" />
+            <p style="color:inherit;opacity:0.88" id="cert-progress-txt">For completing 0 / 30 days of kindness, calm &amp; self-care!</p>
+            <div class="flex-center mt-2 hp-no-print">
+              <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" onclick="window.print()">🖨️ <span data-en="Print Certificate" data-hi="प्रमाणपत्र प्रिंट करें">Print Certificate</span></button>
+              <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="c30-reset" data-i18n="common.reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const QUESTS = [
+          ['mind', 'Write 3 things you love about today', 'आज की 3 अच्छी बातें लिखें'],
+          ['kindness', 'Compliment a friend or sibling', 'किसी मित्र या भाई-बहन की तारीफ़ करें'],
+          ['body', 'Drink 7 glasses of fresh water', '7 गिलास ताज़ा पानी पिएँ'],
+          ['create', 'Doodle how happiness looks to you', 'खुशी कैसी दिखती है, उसका चित्र बनाएँ'],
+          ['mind', 'Do 3 cycles of Box Breathing (4-4-4-4)', 'बॉक्स ब्रीदिंग के 3 चक्र करें'],
+          ['body', 'Take a 10-minute sunny outdoor walk', '10 मिनट धूप या बाहर टहलें'],
+          ['kindness', 'Thank a teacher or helper sincerely', 'किसी शिक्षक या सहयोगी को धन्यवाद कहें'],
+          ['mind', 'Take a 30-min break from all screens', '30 मिनट सभी स्क्रीन से दूर रहें'],
+          ['create', 'Compose a tune on the Sound Studio', 'ध्वनि स्टूडियो में अपनी धुन बनाएँ'],
+          ['body', 'Try 3 yoga poses for 30 seconds each', '30-30 सेकंड के 3 योगासन करें'],
+          ['kindness', 'Share a snack or stationery kindly', 'किसी के साथ नाश्ता या पेंसिल साझा करें'],
+          ['mind', 'Spot 5 pretty things in the sky', 'आसमान में 5 सुंदर चीज़ें देखें'],
+          ['create', 'Write a tiny 4-line happy poem', '4 पंक्तियों की एक प्यारी कविता लिखें'],
+          ['kindness', 'Call or hug a family member today', 'परिवार के किसी सदस्य को गले लगाएँ या कॉल करें'],
+          ['body', 'Go to bed 20 minutes earlier tonight', 'आज रात 20 मिनट पहले सोएँ'],
+          ['mind', 'Forgive yourself for one small mistake', 'अपनी एक छोटी गलती को माफ़ करें'],
+          ['create', 'Paint a Mandala in our Games Arcade', 'गेम्स आर्केड में एक मंडला बनाएँ'],
+          ['kindness', 'Tidy your room without being asked', 'बिना कहे अपना कमरा साफ़ करें'],
+          ['body', 'Dance to your favorite upbeat song', 'अपने पसंदीदा गाने पर दिल खोलकर नाचें'],
+          ['mind', 'Read one chapter just for pure fun', 'मज़े के लिए अपनी पसंद की किताब का एक अध्याय पढ़ें'],
+          ['kindness', 'Smile warmly at 5 people today', 'आज 5 लोगों से मुस्कुराकर मिलें'],
+          ['create', 'Learn 1 amazing fact about space/nature', 'अंतरिक्ष या प्रकृति का 1 रोचक तथ्य जानें'],
+          ['body', 'Eat 3 different colored fruits/veggies', '3 अलग रंगों के फल या सब्ज़ियाँ खाएँ'],
+          ['mind', 'Release one worry in our Worry Box', 'चिंता बॉक्स में एक चिंता उड़ा दें'],
+          ['kindness', 'Give someone a clean water glass', 'किसी को प्यार से एक गिलास पानी दें'],
+          ['create', 'Write a letter to your future self', 'भविष्य के अपने आप को एक पत्र लिखें'],
+          ['body', 'Stretch shoulders & neck after studying', 'पढ़ाई के बाद कंधों और गर्दन को स्ट्रेच करें'],
+          ['mind', 'Try our 5-4-3-2-1 sensory grounding', '5-4-3-2-1 ग्राउंडिंग अभ्यास करें'],
+          ['kindness', 'Notice & celebrate someone else’s win', 'किसी दूसरे की सफलता की सराहना करें'],
+          ['create', 'Celebrate completing all 30 joyful days!', '30 खुशहाल दिन पूरे होने का जश्न मनाएँ!']
+        ];
+        const done = new Set(window.HappitudeCore.readStore('happitude_30day', []));
+        let filter = 'all';
+        const lang = () => window.HappitudeI18n.getLang();
+
+        function render() {
+          const grid = document.getElementById('day-grid');
+          grid.innerHTML = QUESTS.map((q, i) => {
+            const d = i + 1;
+            if (filter !== 'all' && q[0] !== filter) return '';
+            const ok = done.has(d);
+            return `
+              <button type="button" class="hp-card day-card ${ok ? 'is-done' : ''}" data-day="${d}" aria-pressed="${ok}">
+                <div class="day-num"><span>${lang() === 'hi' ? `दिन ${d}` : `Day ${d}`}</span><span>${ok ? '✅' : '○'}</span></div>
+                <p style="margin:0.5rem 0;font-weight:600;color:var(--text-primary);font-size:0.92rem">${lang() === 'hi' ? q[2] : q[1]}</p>
+                <span class="hp-badge" style="align-self:flex-start">${q[0]}</span>
+              </button>
+            `;
+          }).join('');
+          grid.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => {
+            const d = Number(b.dataset.day);
+            if (done.has(d)) done.delete(d);
+            else {
+              done.add(d);
+              window.HappitudeAudio?.playChime(523 + (d % 8) * 38, 0.45, 0.08);
+              window.HappitudeCore.addXP(5, `Day ${d} quest complete!`, `दिन ${d} का मिशन पूरा!`);
+              if ([7, 14, 21, 30].includes(done.size)) {
+                window.Happitude3D?.burstConfetti({ count: 75 });
+                window.HappitudeAudio?.playBowl(330, 3.0, 0.14);
+              }
+            }
+            window.HappitudeCore.writeStore('happitude_30day', [...done]);
+            render();
+          }));
+          const count = done.size;
+          document.getElementById('c30-label').textContent = lang() === 'hi' ? `${count} / 30 दिन` : `${count} / 30 Days`;
+          document.getElementById('c30-bar').style.width = `${Math.round((count / 30) * 100)}%`;
+          const next = [7, 14, 21, 30].find((m) => count < m) || 30;
+          document.getElementById('c30-milestone').textContent = count === 30 ? '🎉 All 30 Complete!' : (lang() === 'hi' ? `अगला लक्ष्य: दिन ${next}` : `Next milestone: Day ${next}`);
+          document.getElementById('cert-progress-txt').textContent = lang() === 'hi'
+            ? `${count} / 30 दिनों की दयालुता, शांति और आत्म-देखभाल के लिए!`
+            : `For completing ${count} / 30 days of kindness, calm & self-care!`;
+        }
+        document.querySelectorAll('[data-cfilter]').forEach((b) => b.addEventListener('click', () => {
+          filter = b.dataset.cfilter;
+          document.querySelectorAll('[data-cfilter]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          render();
+        }));
+        document.getElementById('c30-reset').addEventListener('click', () => {
+          done.clear(); window.HappitudeCore.writeStore('happitude_30day', []); render();
+        });
+        render();
+        document.addEventListener('happitude:langchange', render);
+      })();
+    </script>
+  </body>
+</html>

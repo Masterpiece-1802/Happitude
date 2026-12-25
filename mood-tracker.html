@@ -71,6 +71,7 @@
                 <span class="hp-badge hp-badge-mint" id="garden-count">0 blooms</span>
               </div>
               <div class="garden-box mb-2" id="garden-box"></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:0.9rem;text-align:center" id="mood-summary-kpis"></div>
               <div style="height:210px;position:relative"><canvas id="moodChart"></canvas></div>
             </div>
           </div>
@@ -165,6 +166,17 @@
                 `;
               }).join('')
             : `<p class="text-center" style="color:var(--text-muted);padding:1.2rem 0">${lang() === 'hi' ? 'अभी कोई प्रविष्टि नहीं।' : 'No check-ins yet.'}</p>`;
+
+          const avgScore = log.length ? (log.reduce((s, e) => s + (Number(e.score) || 3), 0) / log.length).toFixed(1) : '—';
+          const freq = {};
+          log.forEach((e) => { freq[e.mood] = (freq[e.mood] || 0) + 1; });
+          const topId = Object.keys(freq).sort((a, b) => freq[b] - freq[a])[0];
+          const topMood = MOODS.find((x) => x.id === topId);
+          document.getElementById('mood-summary-kpis').innerHTML = `
+            <div style="padding:0.6rem;border-radius:12px;background:var(--bg-subtle)"><strong>${log.length}</strong><div style="font-size:0.74rem;color:var(--text-muted)">${lang()==='hi'?'कुल चेक-इन':'Check-Ins'}</div></div>
+            <div style="padding:0.6rem;border-radius:12px;background:var(--bg-subtle)"><strong>${avgScore}</strong><div style="font-size:0.74rem;color:var(--text-muted)">${lang()==='hi'?'औसत / 5':'Avg / 5'}</div></div>
+            <div style="padding:0.6rem;border-radius:12px;background:var(--bg-subtle)"><strong>${topMood ? topMood.em : '—'}</strong><div style="font-size:0.74rem;color:var(--text-muted)">${lang()==='hi'?'प्रमुख मूड':'Top Mood'}</div></div>
+          `;
 
           // Chart
           const last7 = log.slice(0, 7).reverse();

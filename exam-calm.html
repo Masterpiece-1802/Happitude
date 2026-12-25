@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam Calm &amp; Study Focus Hub (Pomodoro Timer) — Happitude</title>
+    <meta name="description" content="Beat exam stress with Happitude's built-in Pomodoro study timer (25/5, 15/3, 45/10), ambient rain toggle, exam-day calm checklist, and science-backed memory strategies in English & Hindi." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/exam-calm.html" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <style>
+      .pomo-display { font-family: var(--font-display); font-size: clamp(3.4rem, 9vw, 5.2rem); font-weight: 700; line-height: 1; margin: 1rem 0; background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+      .check-row { display: flex; align-items: center; gap: 10px; padding: 0.72rem 0.9rem; border-radius: 12px; background: var(--bg-subtle); margin-bottom: 0.5rem; cursor: pointer; }
+      .check-row input { width: 20px; height: 20px; accent-color: var(--brand-mint); }
+      .check-row.is-done span { text-decoration: line-through; color: var(--brand-emerald); }
+    </style>
+  </head>
+
+  <body data-title-en="Exam Calm & Focus Hub — Happitude" data-title-hi="परीक्षा शांति केंद्र — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
+
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <a href="activities.html" data-i18n="nav.activities">Activities</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.exam">Exam Calm Hub</span>
+          </nav>
+          <div id="hp-subnav-mount"></div>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">📝 <span data-en="Study Smart · Stay Calm" data-hi="स्मार्ट पढ़ाई · शांत मन">Study Smart · Stay Calm</span></div>
+            <h1 data-en="Exam Calm &amp; Focus Hub" data-hi="परीक्षा शांति और फ़ोकस केंद्र">Exam Calm &amp; Focus Hub</h1>
+            <p class="hp-lead" style="max-width:650px;margin:0 auto" data-en="Your marks do not define your worth. Focus calmly with our Pomodoro timer, gentle rain audio, and memory tips!" data-hi="अंक आपकी योग्यता तय नहीं करते। पोमोडोरो टाइमर, शांत बारिश की आवाज़ और स्मार्ट सुझावों के साथ तनावमुक्त पढ़ाई करें!">Your marks do not define your worth. Focus calmly with our Pomodoro timer, gentle rain audio, and memory tips!</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-grid hp-grid-2">
+            <!-- Pomodoro Study Timer -->
+            <div class="hp-card hp-card-glow text-center hp-reveal is-visible">
+              <span class="hp-badge hp-badge-iris" id="pomo-phase">Study Session</span>
+              <div class="pomo-display" id="pomo-clock">25:00</div>
+              <div class="hp-pills" style="margin:0.8rem 0 1.2rem">
+                <button type="button" class="hp-pill" data-pomo="15,3">15 / 3 <span data-en="Kids" data-hi="बच्चे">Kids</span></button>
+                <button type="button" class="hp-pill is-active" data-pomo="25,5">25 / 5 <span data-en="Classic" data-hi="क्लासिक">Classic</span></button>
+                <button type="button" class="hp-pill" data-pomo="45,10">45 / 10 <span data-en="Deep" data-hi="डीप">Deep</span></button>
+              </div>
+              <div class="flex-center">
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-lg" id="pomo-start">▶ <span data-en="Start Focus" data-hi="फ़ोकस शुरू">Start Focus</span></button>
+                <button type="button" class="hp-btn hp-btn-secondary" id="pomo-rain" aria-pressed="false">🌧️ <span data-en="Rain: Off" data-hi="बारिश: बंद">Rain: Off</span></button>
+                <button type="button" class="hp-btn hp-btn-ghost" id="pomo-reset" data-i18n="common.reset">Reset</button>
+              </div>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:1rem 0 0" id="pomo-count">Sessions completed today: 0</p>
+            </div>
+
+            <!-- Exam Reset Checklist -->
+            <div class="hp-card hp-reveal is-visible">
+              <h2 style="font-size:1.45rem" data-en="✅ Calm Exam Checklist" data-hi="✅ शांत परीक्षा चेकलिस्ट">✅ Calm Exam Checklist</h2>
+              <p style="font-size:0.9rem" data-en="Tick off these steady habits before your next test or board exam!" data-hi="अपनी अगली परीक्षा से पहले इन अच्छी आदतों पर टिक लगाएँ!">Tick off these steady habits before your next test or board exam!</p>
+              <div id="exam-checks"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Science-Backed Study Cards -->
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-section-header hp-reveal"><h2 data-en="Science-Backed Study Tricks" data-hi="विज्ञान-आधारित स्मार्ट पढ़ाई तरीके">Science-Backed Study Tricks</h2></div>
+          <div class="hp-grid hp-grid-3">
+            <div class="hp-card hp-reveal" data-tilt data-tilt-max="6"><div class="hp-icon-orb">🧠</div><h3 data-en="Active Recall" data-hi="एक्टिव रिकॉल">Active Recall</h3><p data-en="Close the book and explain one topic aloud in your own words. Works 3× better than re-reading!" data-hi="किताब बंद करें और एक विषय अपने शब्दों में बोलकर दोहराएँ — यह पढ़ने से 3 गुना बेहतर है!">Close the book and explain one topic aloud in your own words. Works 3× better than re-reading!</p></div>
+            <div class="hp-card hp-reveal hp-reveal-delay-1" data-tilt data-tilt-max="6"><div class="hp-icon-orb is-mint">👀</div><h3 data-en="20-20-20 Eye Rule" data-hi="20-20-20 आँख नियम">20-20-20 Eye Rule</h3><p data-en="Every 20 minutes of screen study, look 20 feet away for 20 seconds to relax tired eyes." data-hi="हर 20 मिनट स्क्रीन पर पढ़ने के बाद 20 सेकंड के लिए 20 फीट दूर देखें।">Every 20 minutes of screen study, look 20 feet away for 20 seconds to relax tired eyes.</p></div>
+            <div class="hp-card hp-reveal hp-reveal-delay-2" data-tilt data-tilt-max="6"><div class="hp-icon-orb is-sun">😴</div><h3 data-en="Sleep Locks Memory" data-hi="नींद याददाश्त पक्की करती है">Sleep Locks Memory</h3><p data-en="All-nighters hurt recall! 8+ hours of sleep moves today's chapters into long-term memory." data-hi="पूरी रात जागने से याददाश्त घटती है। 8+ घंटे की नींद पढ़ाई को स्थायी रूप से याद रखती है।">All-nighters hurt recall! 8+ hours of sleep moves today's chapters into long-term memory.</p></div>
+          </div>
+          <div class="hp-callout mt-3 hp-reveal">
+            <span aria-hidden="true">📞</span>
+            <p style="margin:0;font-size:0.92rem" data-en="Feeling heavy exam pressure? Talk for free with NCERT Manodarpan counsellors at 8448440632 or Tele-MANAS at 14416 (24/7)." data-hi="परीक्षा का तनाव अधिक लग रहा है? NCERT मनोदर्पण (8448440632) या Tele-MANAS (14416) पर निःशुल्क बात करें।">Feeling heavy exam pressure? Talk for free with NCERT Manodarpan counsellors at <strong>8448440632</strong> or Tele-MANAS at <strong>14416</strong> (24/7).</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        let workMin = 25, breakMin = 5, isBreak = false, sec = 25 * 60, timer = null, rainOn = false;
+        let sessions = window.HappitudeCore.readStore('happitude_pomo_count', 0);
+        const lang = () => window.HappitudeI18n.getLang();
+        const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+        function sync() {
+          document.getElementById('pomo-clock').textContent = fmt(sec);
+          document.getElementById('pomo-phase').textContent = isBreak ? (lang() === 'hi' ? 'विश्राम समय ☕' : 'Break Time ☕') : (lang() === 'hi' ? 'अध्ययन सत्र 📚' : 'Study Session 📚');
+          document.getElementById('pomo-count').textContent = (lang() === 'hi' ? 'पूरे हुए सत्र: ' : 'Sessions completed: ') + sessions;
+        }
+        document.querySelectorAll('[data-pomo]').forEach((b) => b.addEventListener('click', () => {
+          clearInterval(timer); timer = null; isBreak = false;
+          [workMin, breakMin] = b.dataset.pomo.split(',').map(Number);
+          sec = workMin * 60;
+          document.querySelectorAll('[data-pomo]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          document.getElementById('pomo-start').innerHTML = `▶ <span>${lang() === 'hi' ? 'फ़ोकस शुरू' : 'Start Focus'}</span>`;
+          sync();
+        }));
+        document.getElementById('pomo-start').addEventListener('click', () => {
+          if (timer) {
+            clearInterval(timer); timer = null;
+            document.getElementById('pomo-start').innerHTML = `▶ <span>${lang() === 'hi' ? 'जारी रखें' : 'Resume'}</span>`;
+            return;
+          }
+          window.HappitudeAudio?.playChime(528, 0.5, 0.08);
+          document.getElementById('pomo-start').innerHTML = `⏸ <span>${lang() === 'hi' ? 'रोकें' : 'Pause'}</span>`;
+          timer = setInterval(() => {
+            sec--;
+            if (sec <= 0) {
+              window.HappitudeAudio?.playBowl(264, 3.0, 0.14);
+              if (!isBreak) {
+                sessions++; window.HappitudeCore.writeStore('happitude_pomo_count', sessions);
+                window.HappitudeCore.addXP(20, 'Focus session complete! Enjoy your break!', 'पढ़ाई सत्र पूरा! अब थोड़ा विश्राम करें!');
+                window.Happitude3D?.burstConfetti({ count: 35 });
+                isBreak = true; sec = breakMin * 60;
+              } else { isBreak = false; sec = workMin * 60; }
+            }
+            sync();
+          }, 1000);
+        });
+        document.getElementById('pomo-reset').addEventListener('click', () => {
+          clearInterval(timer); timer = null; isBreak = false; sec = workMin * 60;
+          document.getElementById('pomo-start').innerHTML = `▶ <span>${lang() === 'hi' ? 'फ़ोकस शुरू' : 'Start Focus'}</span>`;
+          sync();
+        });
+        document.getElementById('pomo-rain').addEventListener('click', (e) => {
+          rainOn = !rainOn;
+          window.HappitudeAudio?.setAmbientVolume('rain', rainOn ? 0.45 : 0);
+          e.currentTarget.setAttribute('aria-pressed', rainOn ? 'true' : 'false');
+          e.currentTarget.innerHTML = rainOn ? `🌧️ <span>${lang() === 'hi' ? 'बारिश: चालू' : 'Rain: On'}</span>` : `🌧️ <span>${lang() === 'hi' ? 'बारिश: बंद' : 'Rain: Off'}</span>`;
+        });
+
+        const CHECKS = [
+          { id: 'c1', en: 'Pack stationery, water bottle & admit card the night before', hi: 'रात को ही पेन, पानी की बोतल और प्रवेश-पत्र रख लें' },
+          { id: 'c2', en: 'Eat a light, energizing breakfast (not empty stomach!)', hi: 'परीक्षा से पहले हल्का और पौष्टिक नाश्ता करें' },
+          { id: 'c3', en: 'Take 3 slow Box Breaths before reading the question paper', hi: 'प्रश्नपत्र पढ़ने से पहले 3 गहरी बॉक्स श्वास लें' },
+          { id: 'c4', en: 'Skip tricky questions first & return calmly later', hi: 'कठिन प्रश्नों को बाद के लिए छोड़ें और पहले आसान हल करें' },
+          { id: 'c5', en: 'Avoid post-exam panic comparisons — celebrate finishing!', hi: 'परीक्षा के बाद तुलना से बचें — पूरा करने की खुशी मनाएँ!' },
+          { id: 'c6', en: 'Sleep at least 8 hours tonight to recharge your memory', hi: 'आज रात कम से कम 8 घंटे की अच्छी नींद लें' }
+        ];
+        const done = window.HappitudeCore.readStore('happitude_exam_checks', {});
+        function renderChecks() {
+          const host = document.getElementById('exam-checks');
+          host.innerHTML = CHECKS.map((c) => `<label class="check-row ${done[c.id] ? 'is-done' : ''}"><input type="checkbox" data-ec="${c.id}" ${done[c.id] ? 'checked' : ''} /><span>${lang() === 'hi' ? c.hi : c.en}</span></label>`).join('');
+          host.querySelectorAll('input').forEach((inp) => inp.addEventListener('change', () => {
+            done[inp.dataset.ec] = inp.checked;
+            window.HappitudeCore.writeStore('happitude_exam_checks', done);
+            renderChecks();
+          }));
+        }
+        sync(); renderChecks();
+        document.addEventListener('happitude:langchange', () => { sync(); renderChecks(); });
+      })();
+    </script>
+  </body>
+</html>

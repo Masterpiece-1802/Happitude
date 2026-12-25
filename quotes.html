@@ -40,7 +40,10 @@
             <div class="hp-eyebrow">💬 <span data-en="Bilingual Positivity Deck" data-hi="द्विभाषी सकारात्मक संग्रह">Bilingual Positivity Deck</span></div>
             <h1 data-en="Sparkly Quotes Gallery" data-hi="प्रेरक उद्धरण गैलरी">Sparkly Quotes Gallery</h1>
             <p class="hp-lead" style="max-width:640px;margin:0 auto 1.2rem" data-en="Save favorites, listen aloud, or share a bright thought with someone who needs a smile today." data-hi="पसंदीदा उद्धरण सहेजें, बोलकर सुनें, या किसी दोस्त के साथ मुस्कान बाँटें।">Save favorites, listen aloud, or share a bright thought with someone who needs a smile today.</p>
-            <input type="search" id="quote-search" class="hp-input" style="max-width:420px;margin:0 auto" data-ph-en="Search quotes or authors..." data-ph-hi="उद्धरण या लेखक खोजें..." placeholder="Search quotes or authors..." />
+            <div style="display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center">
+              <input type="search" id="quote-search" class="hp-input" style="flex:1;min-width:220px" data-ph-en="Search 24 quotes or authors..." data-ph-hi="24 उद्धरण या लेखक खोजें..." placeholder="Search 24 quotes or authors..." />
+              <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="surprise-quote">🎲 <span data-en="Surprise Me" data-hi="यादृच्छिक">Surprise Me</span></button>
+            </div>
           </div>
         </div>
       </section>
@@ -80,7 +83,19 @@
           { id: 9, cat: 'courage', en: "No one is perfect — that's why pencils have erasers.", hi: 'कोई भी पूर्ण नहीं होता — इसीलिए पेंसिल में इरेज़र होता है।', a: 'Wolfgang Riebe' },
           { id: 10, cat: 'happiness', en: "Every day may not be good, but there's something good in every day.", hi: 'हर दिन अच्छा नहीं हो सकता, लेकिन हर दिन में कुछ अच्छा ज़रूर होता है।', a: 'Alice Morse Earle' },
           { id: 11, cat: 'courage', en: 'Arise, awake, and stop not until the goal is reached.', hi: 'उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए।', a: 'Swami Vivekananda' },
-          { id: 12, cat: 'kindness', en: 'A gentle word and a warm smile can turn someone’s whole day around.', hi: 'एक मीठा शब्द और प्यारी मुस्कान किसी का पूरा दिन बदल सकती है।', a: 'Happitude Collection' }
+          { id: 12, cat: 'kindness', en: 'A gentle word and a warm smile can turn someone’s whole day around.', hi: 'एक मीठा शब्द और प्यारी मुस्कान किसी का पूरा दिन बदल सकती है।', a: 'Happitude Collection' },
+          { id: 13, cat: 'happiness', en: 'The sun himself is weak when he first rises, and gathers strength and courage as the day gets on.', hi: 'सूरज भी सुबह हल्का निकलता है और दिन बढ़ने के साथ शक्ति और चमक पाता है।', a: 'Charles Dickens' },
+          { id: 14, cat: 'calm', en: 'Smile, breathe, and go slowly.', hi: 'मुस्कुराएँ, गहरी साँस लें और धीरे-धीरे आगे बढ़ें।', a: 'Thich Nhat Hanh' },
+          { id: 15, cat: 'courage', en: 'Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.', hi: 'सपने देखें, सपने विचारों में बदलते हैं और विचार कर्म में।', a: 'Dr. A.P.J. Abdul Kalam' },
+          { id: 16, cat: 'kindness', en: 'No act of kindness, no matter how small, is ever wasted.', hi: 'दयालुता का कोई भी छोटा काम कभी व्यर्थ नहीं जाता।', a: 'Aesop' },
+          { id: 17, cat: 'happiness', en: 'Joy is not in things; it is in us.', hi: 'खुशी चीज़ों में नहीं, हमारे अंदर होती है।', a: 'Richard Wagner' },
+          { id: 18, cat: 'calm', en: 'You cannot stop the waves, but you can learn to surf.', hi: 'आप लहरों को रोक नहीं सकते, पर उन पर संतुलन बनाना सीख सकते हैं।', a: 'Jon Kabat-Zinn' },
+          { id: 19, cat: 'courage', en: 'If you want to shine like a sun, first burn like a sun.', hi: 'अगर आप सूरज की तरह चमकना चाहते हैं, तो पहले सूरज की तरह तपना सीखें।', a: 'Dr. A.P.J. Abdul Kalam' },
+          { id: 20, cat: 'kindness', en: 'In a world where you can be anything, be kind.', hi: 'ऐसी दुनिया में जहाँ आप कुछ भी बन सकते हैं, दयालु बनें।', a: 'Clare Pooley' },
+          { id: 21, cat: 'calm', en: 'Peace comes from within. Do not seek it without.', hi: 'शांति आपके भीतर से आती है। इसे बाहर मत खोजो।', a: 'Gautama Buddha' },
+          { id: 22, cat: 'happiness', en: 'The best way to cheer yourself up is to try to cheer somebody else up.', hi: 'खुद को खुश करने का सबसे अच्छा तरीका है किसी और को खुश करना।', a: 'Mark Twain' },
+          { id: 23, cat: 'courage', en: 'Fall seven times, stand up eight.', hi: 'सात बार गिरो, आठवीं बार फिर उठ खड़े हो।', a: 'Japanese Proverb' },
+          { id: 24, cat: 'kindness', en: 'A friend is someone who knows the song in your heart and sings it back when you forget.', hi: 'सच्चा दोस्त वही है जो आपके दिल का गीत तब गुनगुना दे जब आप खुद भूल जाएँ।', a: 'Happitude Collection' }
         ];
         let cat = 'all';
         const favs = new Set(window.HappitudeCore.readStore('happitude_fav_quotes', []));
@@ -112,6 +127,7 @@
                 <div class="quote-actions">
                   <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm fav-btn ${liked ? 'is-fav' : ''}" data-fav="${item.id}" aria-pressed="${liked}">${liked ? '★' : '☆'} ${lang() === 'hi' ? 'सहेजें' : 'Save'}</button>
                   <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" data-copy="${item.id}">📋 ${lang() === 'hi' ? 'कॉपी' : 'Copy'}</button>
+                  <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" data-card="${item.id}" aria-label="Download PNG card">🖼️</button>
                   <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" data-speak="${item.id}" aria-label="Read aloud">🔊</button>
                 </div>
               </article>
@@ -140,8 +156,41 @@
             const item = QUOTES.find((x) => x.id === Number(b.dataset.speak));
             window.HappitudeCore.speak(lang() === 'hi' ? item.hi : item.en, lang());
           }));
+          grid.querySelectorAll('[data-card]').forEach((b) => b.addEventListener('click', () => {
+            const item = QUOTES.find((x) => x.id === Number(b.dataset.card));
+            downloadQuotePNG(item);
+          }));
           window.Happitude3D?.initTilt();
         }
+        function downloadQuotePNG(item) {
+          const c = document.createElement('canvas'); c.width = 1080; c.height = 600;
+          const ctx = c.getContext('2d');
+          const g = ctx.createLinearGradient(0, 0, 1080, 600);
+          g.addColorStop(0, '#0ea5e9'); g.addColorStop(0.55, '#10b981'); g.addColorStop(1, '#7c3aed');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 600);
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.beginPath(); ctx.roundRect(60, 60, 960, 480, 36); ctx.fill();
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 34px system-ui, sans-serif'; ctx.textAlign = 'center';
+          const text = `"${lang() === 'hi' ? item.hi : item.en}"`;
+          const words = text.split(' '); let lines = [], cur = '';
+          words.forEach((w) => {
+            if (ctx.measureText(cur + ' ' + w).width > 820) { lines.push(cur); cur = w; }
+            else cur = cur ? cur + ' ' + w : w;
+          });
+          if (cur) lines.push(cur);
+          lines.forEach((ln, i) => ctx.fillText(ln, 540, 235 + (i - (lines.length - 1) / 2) * 50));
+          ctx.fillStyle = '#0284c7'; ctx.font = 'bold 26px system-ui, sans-serif';
+          ctx.fillText('— ' + item.a, 540, 420);
+          ctx.fillStyle = '#64748b'; ctx.font = '600 18px system-ui, sans-serif';
+          ctx.fillText('happitude.pages.dev', 540, 495);
+          const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `happitude-quote-${item.id}.png`; a.click();
+          window.HappitudeCore.toast(lang() === 'hi' ? 'उद्धरण कार्ड PNG डाउनलोड हुआ!' : 'Quote postcard downloaded!', 'success');
+        }
+        document.getElementById('surprise-quote')?.addEventListener('click', () => {
+          const item = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+          window.HappitudeAudio?.playChime(587, 0.5, 0.08);
+          window.HappitudeCore.toast(`"${lang() === 'hi' ? item.hi : item.en}" — ${item.a}`, 'info', 5500);
+        });
         document.querySelectorAll('[data-qcat]').forEach((b) => b.addEventListener('click', () => {
           cat = b.dataset.qcat;
           document.querySelectorAll('[data-qcat]').forEach((x) => x.classList.remove('is-active'));

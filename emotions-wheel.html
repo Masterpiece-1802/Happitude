@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Emotions Wheel (24 Feelings) — Happitude</title>
+    <meta name="description" content="Spin and explore Happitude's interactive Feelings Wheel in English & Hindi! Discover 24 nuanced emotions, where they live in your body, why they are okay, and a 60-second calming action." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://happitude.pages.dev/emotions-wheel.html" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style/design-system.css" />
+    <link rel="stylesheet" href="style/components.css" />
+
+    <style>
+      .wheel-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+      @media (max-width: 900px) { .wheel-layout { grid-template-columns: 1fr; } }
+      .wheel-svg { width: 100%; max-width: 440px; height: auto; margin: 0 auto; display: block; filter: drop-shadow(0 18px 36px rgba(15, 23, 42, 0.16)); }
+      .wheel-slice { cursor: pointer; transition: transform 220ms var(--ease-bounce), filter 200ms ease; transform-origin: 200px 200px; }
+      .wheel-slice:hover path { filter: brightness(1.08); }
+      .wheel-slice.is-active path { stroke: #ffffff; stroke-width: 4.5; filter: brightness(1.1); }
+      .wheel-slice text { stroke: none !important; pointer-events: none; user-select: none; }
+      .sub-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.9rem 0; }
+      .sub-chip { padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--border-strong); background: var(--bg-card-solid); color: var(--text-primary); font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 180ms ease; }
+      .sub-chip.is-active { background: var(--grad-primary); color: #fff; border-color: transparent; }
+      .info-row { padding: 0.85rem 1rem; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); margin-bottom: 0.7rem; }
+    </style>
+  </head>
+
+  <body data-title-en="Interactive Emotions Wheel — Happitude" data-title-hi="भावनाओं का चक्र — हैप्पीट्यूड">
+    <div id="hp-navbar-mount"></div>
+
+    <main id="main-content">
+      <section class="hp-page-hero">
+        <div class="hp-container">
+          <nav class="hp-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="common.home">Home</a><span aria-hidden="true">/</span>
+            <span data-i18n="nav.wheel">Emotions Wheel</span>
+          </nav>
+          <div class="hp-page-hero-card hp-reveal is-visible">
+            <div class="hp-eyebrow">🎡 <span data-en="Emotional Literacy Explorer" data-hi="भावनात्मक समझ का चक्र">Emotional Literacy Explorer</span></div>
+            <h1 data-en="Interactive Feelings Wheel" data-hi="इंटरएक्टिव भावनाओं का चक्र">Interactive Feelings Wheel</h1>
+            <p class="hp-lead" style="max-width:650px;margin:0 auto" data-en="Naming a feeling tames it! Tap any colorful petal to explore 24 everyday emotions, body clues, and a 60-second action." data-hi="भावना को सही नाम देने से मन हल्का हो जाता है! 24 भावनाओं और तुरंत शांति के उपाय जानने के लिए कोई रंग चुनें।">Naming a feeling tames it! Tap any colorful petal to explore 24 everyday emotions, body clues, and a 60-second action.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hp-section-sm">
+        <div class="hp-container">
+          <div class="hp-card wheel-layout hp-reveal is-visible">
+            <div class="text-center">
+              <svg id="feelings-svg" class="wheel-svg" viewBox="0 0 400 400" role="img" aria-label="Interactive feelings wheel with 8 core emotions"></svg>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:0.8rem 0 0" data-en="Tap any petal or pick a nuanced feeling on the right!" data-hi="किसी भी पंखुड़ी पर टैप करें या दाईं ओर से भावना चुनें!">Tap any petal or pick a nuanced feeling on the right!</p>
+            </div>
+
+            <div id="emotion-panel">
+              <div class="flex-between">
+                <span class="hp-badge" id="em-core-badge">Joy</span>
+                <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="em-speak">🔊 <span data-i18n="common.listen">Listen</span></button>
+              </div>
+              <h2 class="mt-1" id="em-title" style="font-size:2rem">😄 Joyful</h2>
+              <div class="sub-chips" id="em-sub-chips"></div>
+
+              <div class="info-row">
+                <strong style="font-size:0.82rem;text-transform:uppercase;color:var(--text-accent)" data-en="Body Clues" data-hi="शरीर के संकेत">Body Clues</strong>
+                <p id="em-body" style="margin:0.25rem 0 0;font-size:0.94rem"></p>
+              </div>
+              <div class="info-row">
+                <strong style="font-size:0.82rem;text-transform:uppercase;color:var(--brand-emerald)" data-en="Remember" data-hi="याद रखें">Remember</strong>
+                <p id="em-valid" style="margin:0.25rem 0 0;font-size:0.94rem"></p>
+              </div>
+              <div class="info-row" style="border-left:4px solid var(--brand-sky)">
+                <strong style="font-size:0.82rem;text-transform:uppercase;color:var(--brand-iris)" data-en="60-Second Action to Try" data-hi="60 सेकंड का सरल उपाय">60-Second Action to Try</strong>
+                <p id="em-action" style="margin:0.25rem 0 0;font-size:0.94rem;font-weight:600"></p>
+              </div>
+
+              <div class="flex-center mt-2" style="justify-content:flex-start">
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="em-log-mood">🌱 <span data-en="Log to Mood Garden" data-hi="मूड बगीचे में जोड़ें">Log to Mood Garden</span></button>
+                <a class="hp-btn hp-btn-secondary hp-btn-sm" href="meditation.html">🧘 <span data-en="3D Breathing" data-hi="3D श्वास">3D Breathing</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="hp-footer-mount"></div>
+
+    <script src="script/i18n.js"></script>
+    <script src="script/audio-engine.js"></script>
+    <script src="script/scene3d.js"></script>
+    <script src="script/core.js"></script>
+    <script>
+      (() => {
+        const EMOTIONS = [
+          {
+            id: 'joy', color: '#f59e0b', em: '😄', en: 'Joy', hi: 'खुशी', score: 5,
+            subs: [
+              { en: 'Proud', hi: 'गर्वित', bEn: 'Warm chest, tall shoulders, bright smile.', bHi: 'सीने में गर्माहट, सीधी मुद्रा और प्यारी मुस्कान।', vEn: 'You earned this feeling through your effort!', vHi: 'आपकी मेहनत से यह खुशी आई है!', aEn: 'High-five yourself or tell someone what you achieved.', aHi: 'खुद को शाबाशी दें या किसी से अपनी सफलता साझा करें।' },
+              { en: 'Playful', hi: 'चंचल', bEn: 'Light bouncy energy and urge to laugh.', bHi: 'हल्की और उछलती ऊर्जा, हँसने का मन।', vEn: 'Joyful play helps your brain learn faster.', vHi: 'मस्ती और खेल दिमाग़ को तेज़ बनाते हैं।', aEn: 'Do 10 silly jumping jacks or share a clean joke!', aHi: '10 बार खुशी से कूदें या कोई प्यारा चुटकुला सुनाएँ।' },
+              { en: 'Grateful', hi: 'आभारी', bEn: 'Cozy warmth around your heart.', bHi: 'दिल के पास मीठी गर्माहट।', vEn: 'Gratitude multiplies the good in your day.', vHi: 'आभार अच्छे पलों को दोगुना करता है।', aEn: 'Write one thank-you line in your Private Journal.', aHi: 'अपनी निजी डायरी में एक धन्यवाद की पंक्ति लिखें।' }
+            ]
+          },
+          {
+            id: 'calm', color: '#10b981', em: '😌', en: 'Calm', hi: 'शांति', score: 4,
+            subs: [
+              { en: 'Peaceful', hi: 'सुकून', bEn: 'Slow easy breathing and relaxed jaw.', bHi: 'धीमी सहज साँसें और ढीले कंधे।', vEn: 'Your mind loves these steady, quiet pauses.', vHi: 'आपके मन को ये शांत पल बहुत पसंद हैं।', aEn: 'Notice 3 pretty details around your room and smile.', aHi: 'कमरे में 3 सुंदर चीज़ें देखें और मुस्कुराएँ।' },
+              { en: 'Safe', hi: 'सुरक्षित', bEn: 'Steady heartbeat and grounded feet.', bHi: 'संतुलित धड़कन और स्थिर मन।', vEn: 'Safety is the strongest base for growth.', vHi: 'सुरक्षा की भावना आगे बढ़ने की नींव है।', aEn: 'Remember one trusted person you can always call.', aHi: 'एक ऐसे भरोसेमंद व्यक्ति को याद करें जिससे आप बात कर सकें।' },
+              { en: 'Content', hi: 'संतुष्ट', bEn: 'Gentle ease with what you already have.', bHi: 'जो है उसी में सुखद संतोष।', vEn: 'You do not need more to feel enough right now.', vHi: 'आप इस पल में बिल्कुल पर्याप्त हैं।', aEn: 'Sip a glass of cool water slowly and enjoy it.', aHi: 'एक गिलास पानी धीरे-धीरे आनंद लेकर पिएँ।' }
+            ]
+          },
+          {
+            id: 'love', color: '#ec4899', em: '🥰', en: 'Caring', hi: 'अपनापन', score: 5,
+            subs: [
+              { en: 'Kind', hi: 'दयालु', bEn: 'Soft eyes and urge to help someone.', bHi: 'कोमल मन और किसी की मदद करने की इच्छा।', vEn: 'Kindness heals both the giver and receiver.', vHi: 'दयालुता देने और पाने वाले दोनों को खुशी देती है।', aEn: 'Send one encouraging compliment to a friend.', aHi: 'किसी मित्र को एक प्यारा प्रोत्साहन संदेश दें।' },
+              { en: 'Connected', hi: 'जुड़ाव', bEn: 'Feeling seen, heard, and part of a team.', bHi: 'सुना और समझा हुआ महसूस करना।', vEn: 'Humans thrive when we share life together.', vHi: 'साथ मिलकर जीना हमें मज़बूत बनाता है।', aEn: 'Ask someone: "How is your heart today?"', aHi: 'किसी से पूछें: "आज तुम्हारा मन कैसा है?"' },
+              { en: 'Forgiving', hi: 'क्षमाशील', bEn: 'Heavy knot loosening in your tummy.', bHi: 'मन की गाँठ खुलने जैसा हल्कापन।', vEn: 'Letting go frees your own energy.', vHi: 'माफ़ करना आपको खुद को हल्का करता है।', aEn: 'Take one exhale to release an old small mistake.', aHi: 'एक गहरी साँस छोड़कर किसी पुरानी छोटी गलती को जाने दें।' }
+            ]
+          },
+          {
+            id: 'curious', color: '#06b6d4', em: '🤩', en: 'Curious', hi: 'जिज्ञासा', score: 4,
+            subs: [
+              { en: 'Inspired', hi: 'प्रेरित', bEn: 'Sparky thoughts and bright focus.', bHi: 'तेज़ रचनात्मक विचार और उत्साह।', vEn: 'Curiosity turns learning into an adventure!', vHi: 'जिज्ञासा पढ़ाई को एक रोमांचक यात्रा बना देती है!', aEn: 'Sketch or jot down one cool idea right now.', aHi: 'अभी अपने मन का एक अच्छा विचार लिखें या बनाएँ।' },
+              { en: 'Hopeful', hi: 'आशावादी', bEn: 'Light feeling looking ahead to tomorrow.', bHi: 'कल के प्रति सकारात्मक उम्मीद।', vEn: 'Hope lights the path one step at a time.', vHi: 'आशा धीरे-धीरे आगे की राह रोशन करती है।', aEn: 'Name one tiny thing you look forward to tomorrow.', aHi: 'कल की एक अच्छी बात सोचें जिसका आपको इंतज़ार है।' },
+              { en: 'Creative', hi: 'रचनात्मक', bEn: 'Itchy fingers wanting to draw, build, or write.', bHi: 'कुछ नया बनाने, लिखने या रंगने का मन।', vEn: 'Your imagination is a superpower.', vHi: 'आपकी कल्पनाशीलता आपकी सबसे बड़ी ताकत है।', aEn: 'Try our Mandala Art painter in the Games Arcade!', aHi: 'हमारे गेम्स आर्केड में मंडला कला आज़माएँ!' }
+            ]
+          },
+          {
+            id: 'worry', color: '#7c3aed', em: '😟', en: 'Worry', hi: 'चिंता', score: 2,
+            subs: [
+              { en: 'Anxious', hi: 'घबराहट', bEn: 'Butterflies in tummy, fast heartbeat.', bHi: 'पेट में गुदगुदी या तेज़ धड़कन।', vEn: 'Your brain is just trying hard to protect you.', vHi: 'आपका दिमाग़ बस आपकी रक्षा करने की कोशिश कर रहा है।', aEn: 'Try one cycle of Box Breathing (4-4-4-4).', aHi: 'बॉक्स ब्रीदिंग (4-4-4-4) का एक चक्र करें।' },
+              { en: 'Overwhelmed', hi: 'बोझिल', bEn: 'Too many tabs open inside your mind.', bHi: 'मन में एक साथ बहुत सारे विचार चलना।', vEn: 'You only ever have to do ONE tiny step next.', vHi: 'आपको अभी सिर्फ़ एक छोटा कदम उठाना है।', aEn: 'Drop your shoulders and write just 1 task to do.', aHi: 'कंधे ढीले छोड़ें और बस एक छोटा काम लिखें।' },
+              { en: 'Shy', hi: 'संकोच', bEn: 'Warm cheeks, wanting to shrink back.', bHi: 'चेहरे पर गर्माहट, पीछे हटने का मन।', vEn: 'Being quiet or cautious is completely okay.', vHi: 'शांत या थोड़ा झिझकना बिल्कुल सामान्य है।', aEn: 'Stand tall for 10 seconds like a calm superhero.', aHi: '10 सेकंड के लिए शांत सुपरहीरो की तरह सीधे खड़े हों।' }
+            ]
+          },
+          {
+            id: 'sad', color: '#3b82f6', em: '🥺', en: 'Sadness', hi: 'उदासी', score: 1,
+            subs: [
+              { en: 'Lonely', hi: 'अकेलापन', bEn: 'Empty or quiet ache in your chest.', bHi: 'मन में खालीपन या खामोशी।', vEn: 'Even when alone, you still deeply matter.', vHi: 'अकेले महसूस होने पर भी आप बहुत अनमोल हैं।', aEn: 'Message a friend, parent, or call Tele-MANAS 14416.', aHi: 'किसी मित्र, परिवारजन को संदेश दें या 14416 पर बात करें।' },
+              { en: 'Disappointed', hi: 'निराश', bEn: 'Heavy sigh and low slumped shoulders.', bHi: 'भारी साँस और थका हुआ मन।', vEn: 'Caring deeply means things sometimes hurt.', vHi: 'जब हम दिल से कोशिश करते हैं तो कभी-कभी दुख होता है।', aEn: 'Talk to yourself gently like you would a best friend.', aHi: 'खुद से वैसे ही प्यार से बात करें जैसे किसी अच्छे दोस्त से।' },
+              { en: 'Tender', hi: 'भावुक', bEn: 'Tears near the surface, soft heart.', bHi: 'नम आँखें और कोमल हृदय।', vEn: 'Tears help wash stress out of the body.', vHi: 'आँसू मन का बोझ हल्का करने का प्राकृतिक तरीका हैं।', aEn: 'Wrap in a cozy blanket or listen to soft rain sounds.', aHi: 'थोड़ा आराम करें या हल्की बारिश की ध्वनि सुनें।' }
+            ]
+          },
+          {
+            id: 'anger', color: '#f43f5e', em: '😤', en: 'Anger', hi: 'क्रोध', score: 2,
+            subs: [
+              { en: 'Frustrated', hi: 'झुंझलाहट', bEn: 'Tight fists, warm face, wanting to snap.', bHi: 'मुट्ठी भिंचना और चेहरे पर गर्माहट।', vEn: 'Anger often signals a boundary or unmet need.', vHi: 'गुस्सा अक्सर बताता है कि किसी बात से हमें परेशानी हुई है।', aEn: 'Blow out through your lips slowly like cooling soup.', aHi: 'गरम सूप ठंडा करने की तरह धीरे से मुँह से फूँक मारें।' },
+              { en: 'Jealous', hi: 'ईर्ष्या', bEn: 'Comparing yourself and feeling small.', bHi: 'दूसरों से तुलना कर छोटा महसूस करना।', vEn: 'Everyone blooms in a different season.', vHi: 'हर फूल अपने अलग मौसम में खिलता है।', aEn: 'Name 2 unique strengths only YOU have!', aHi: 'अपनी 2 ऐसी खूबियाँ याद करें जो सिर्फ़ आपमें हैं!' },
+              { en: 'Impatient', hi: 'बेसब्र', bEn: 'Restless foot tapping, wanting it NOW.', bHi: 'मन में बेचैनी और जल्दबाज़ी।', vEn: 'Good things often grow at steady speed.', vHi: 'अच्छी चीज़ें धैर्य से और सुंदर बनती हैं।', aEn: 'Count 5 blue objects in the room slowly.', aHi: 'कमरे में 5 नीली चीज़ें धीरे-धीरे गिनें।' }
+            ]
+          },
+          {
+            id: 'tired', color: '#64748b', em: '😴', en: 'Tired', hi: 'थकान', score: 2,
+            subs: [
+              { en: 'Sleepy', hi: 'नींद', bEn: 'Heavy eyelids and slow yawns.', bHi: 'भारी पलकें और बार-बार जम्हाई।', vEn: 'Your brain grows stronger while you sleep!', vHi: 'सोते समय आपका दिमाग़ और मज़बूत बनता है!', aEn: 'Visit our Sleep Sanctuary for a 5-min body scan.', aHi: '5-मिनट बॉडी स्कैन के लिए नींद आश्रय खोलें।' },
+              { en: 'Drained', hi: 'ऊर्जाहीन', bEn: 'Low battery feeling after a long day.', bHi: 'लंबे दिन के बाद बैटरी लो जैसा लगना।', vEn: 'Rest is productive — not lazy.', vHi: 'आराम करना आलस नहीं, समझदारी है।', aEn: 'Close your eyes for 20 seconds and stretch your neck.', aHi: '20 सेकंड आँखें बंद कर गर्दन धीरे हिलाएँ।' },
+              { en: 'Bored', hi: 'बोरियत', bEn: 'Under-challenged and restless.', bHi: 'मन न लगना और बेचैनी।', vEn: 'Boredom is the doorway to fresh creativity!', vHi: 'बोरियत नई रचनात्मकता की शुरुआत होती है!', aEn: 'Try Bubble Pop Calm or a new Word Scramble!', aHi: 'बबल पॉप या शब्द पहेली खेलें!' }
+            ]
+          }
+        ];
+
+        let eIdx = 0, sIdx = 0;
+        const lang = () => window.HappitudeI18n.getLang();
+
+        function polar(cx, cy, r, deg) {
+          const rad = (deg - 90) * Math.PI / 180;
+          return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+        }
+        function renderWheel() {
+          const svg = document.getElementById('feelings-svg');
+          const step = 360 / EMOTIONS.length;
+          let html = '';
+          EMOTIONS.forEach((em, i) => {
+            const a1 = i * step, a2 = a1 + step;
+            const p1 = polar(200, 200, 185, a1), p2 = polar(200, 200, 185, a2);
+            const p3 = polar(200, 200, 62, a2), p4 = polar(200, 200, 62, a1);
+            const d = `M ${p1.x} ${p1.y} A 185 185 0 0 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A 62 62 0 0 0 ${p4.x} ${p4.y} Z`;
+            const mid = polar(200, 200, 128, a1 + step / 2);
+            html += `<g class="wheel-slice ${i === eIdx ? 'is-active' : ''}" data-eidx="${i}">
+              <path d="${d}" fill="${em.color}" opacity="${i === eIdx ? 1 : 0.82}" />
+              <text x="${mid.x}" y="${mid.y - 6}" text-anchor="middle" font-size="24">${em.em}</text>
+              <text x="${mid.x}" y="${mid.y + 18}" text-anchor="middle" fill="#fff" font-weight="700" font-size="12" font-family="Plus Jakarta Sans, Noto Sans Devanagari, sans-serif">${lang() === 'hi' ? em.hi : em.en}</text>
+            </g>`;
+          });
+          html += `<circle cx="200" cy="200" r="56" fill="var(--bg-card-solid)" stroke="var(--border-strong)" stroke-width="3" />`;
+          html += `<text x="200" y="208" text-anchor="middle" font-size="34">${EMOTIONS[eIdx].em}</text>`;
+          svg.innerHTML = html;
+          svg.querySelectorAll('[data-eidx]').forEach((g) => g.addEventListener('click', () => {
+            eIdx = Number(g.dataset.eidx); sIdx = 0;
+            window.HappitudeAudio?.playChime(360 + eIdx * 42, 0.45, 0.08);
+            renderWheel(); renderPanel();
+          }));
+        }
+
+        function renderPanel() {
+          const em = EMOTIONS[eIdx];
+          const sub = em.subs[sIdx];
+          document.getElementById('em-core-badge').textContent = lang() === 'hi' ? em.hi : em.en;
+          document.getElementById('em-core-badge').style.background = em.color + '24';
+          document.getElementById('em-core-badge').style.color = em.color;
+          document.getElementById('em-title').textContent = `${em.em} ${lang() === 'hi' ? sub.hi : sub.en}`;
+          document.getElementById('em-sub-chips').innerHTML = em.subs.map((x, i) => `
+            <button type="button" class="sub-chip ${i === sIdx ? 'is-active' : ''}" data-sidx="${i}">${lang() === 'hi' ? x.hi : x.en}</button>
+          `).join('');
+          document.querySelectorAll('[data-sidx]').forEach((b) => b.addEventListener('click', () => { sIdx = Number(b.dataset.sidx); renderPanel(); }));
+          document.getElementById('em-body').textContent = lang() === 'hi' ? sub.bHi : sub.bEn;
+          document.getElementById('em-valid').textContent = lang() === 'hi' ? sub.vHi : sub.vEn;
+          document.getElementById('em-action').textContent = lang() === 'hi' ? sub.aHi : sub.aEn;
+        }
+
+        document.getElementById('em-speak').addEventListener('click', () => {
+          const sub = EMOTIONS[eIdx].subs[sIdx];
+          const txt = lang() === 'hi' ? `${sub.hi}. ${sub.vHi} ${sub.aHi}` : `${sub.en}. ${sub.vEn} ${sub.aEn}`;
+          window.HappitudeCore.speak(txt, lang());
+        });
+        document.getElementById('em-log-mood').addEventListener('click', () => {
+          const em = EMOTIONS[eIdx], sub = em.subs[sIdx];
+          const log = window.HappitudeCore.readStore('happitude_mood_log', []);
+          log.unshift({ date: new Date().toISOString().slice(0, 10), mood: em.id === 'joy' || em.id === 'love' ? 'joy' : (em.id === 'calm' || em.id === 'curious' ? 'calm' : (em.id === 'tired' ? 'tired' : 'low')), score: em.score, tags: ['wheel'], note: lang() === 'hi' ? sub.hi : sub.en });
+          window.HappitudeCore.writeStore('happitude_mood_log', log);
+          window.HappitudeCore.addXP(10, `Logged "${sub.en}" to your Mood Garden!`, `"${sub.hi}" को मूड बगीचे में जोड़ा गया!`);
+          window.Happitude3D?.burstConfetti({ count: 28 });
+        });
+
+        renderWheel(); renderPanel();
+        document.addEventListener('happitude:langchange', () => { renderWheel(); renderPanel(); });
+      })();
+    </script>
+  </body>
+</html>

@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mindful Mini-Games Arcade (4 Built-In Calm Games) — Happitude</title>
-    <meta name="description" content="Play 4 joyful, calming browser mini-games inside Happitude: Bubble Pop Calm with harmonic chimes, 3D Emotion Match Memory, Focus Flow Color Calm, and Bilingual Gratitude Word Scramble!" />
+    <title>Mindful Mini-Games Arcade (6 Built-In Calm Games) — Happitude</title>
+    <meta name="description" content="Play 6 joyful, calming browser mini-games inside Happitude: Bubble Pop Calm, 3D Emotion Match, Focus Flow, Word Scramble, Symmetric Mandala Art & Firefly Meadow Catch!" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0ea5e9" />
     <link rel="canonical" href="https://happitude.pages.dev/games.html" />
@@ -45,9 +45,9 @@
           </nav>
           <div id="hp-subnav-mount"></div>
           <div class="hp-page-hero-card hp-reveal is-visible">
-            <div class="hp-eyebrow">🎮 <span data-en="4 Built-In Joyful Games · Zero Ads" data-hi="4 शांत व मज़ेदार खेल · विज्ञापन-मुक्त">4 Built-In Joyful Games · Zero Ads</span></div>
+            <div class="hp-eyebrow">🎮 <span data-en="6 Built-In Joyful Games · Zero Ads" data-hi="6 शांत व मज़ेदार खेल · विज्ञापन-मुक्त">6 Built-In Joyful Games · Zero Ads</span></div>
             <h1 data-en="Mindful Mini-Games Arcade" data-hi="माइंडफुल मिनी-गेम्स आर्केड">Mindful Mini-Games Arcade</h1>
-            <p class="hp-lead" style="max-width:640px;margin:0 auto" data-en="Unwind, smile, and sharpen gentle focus with four interactive games crafted to calm your busy brain." data-hi="मन हल्का करें, मुस्कुराएँ और इन चार शांत खेलों के साथ अपनी एकाग्रता बढ़ाएँ।">Unwind, smile, and sharpen gentle focus with four interactive games crafted to calm your busy brain.</p>
+            <p class="hp-lead" style="max-width:640px;margin:0 auto" data-en="Unwind, smile, and sharpen gentle focus with six interactive games — including Mandala Art & Firefly Meadow!" data-hi="मन हल्का करें, मुस्कुराएँ और इन छह शांत खेलों — मंडला कला और जुगनू बगीचा सहित — का आनंद लें!">Unwind, smile, and sharpen gentle focus with six interactive games — including Mandala Art &amp; Firefly Meadow!</p>
           </div>
         </div>
       </section>
@@ -59,6 +59,8 @@
             <button type="button" class="hp-pill" data-g="memory" data-en="🧠 Emotion Match (3D)" data-hi="🧠 इमोशन मैच (3D)">🧠 Emotion Match (3D)</button>
             <button type="button" class="hp-pill" data-g="focus" data-en="🎨 Focus Flow" data-hi="🎨 फ़ोकस फ़्लो">🎨 Focus Flow</button>
             <button type="button" class="hp-pill" data-g="word" data-en="🧩 Word Scramble" data-hi="🧩 शब्द पहेली">🧩 Word Scramble</button>
+            <button type="button" class="hp-pill" data-g="mandala" data-en="🌸 Mandala Art" data-hi="🌸 मंडला कला">🌸 Mandala Art</button>
+            <button type="button" class="hp-pill" data-g="firefly" data-en="✨ Firefly Meadow" data-hi="✨ जुगनू बगीचा">✨ Firefly Meadow</button>
           </div>
 
           <!-- Game 1: Bubble Pop Calm -->
@@ -97,6 +99,28 @@
             </div>
             <p class="mt-2" style="font-weight:700" id="word-msg"></p>
             <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="word-next" data-en="Skip Word →" data-hi="अगला शब्द →">Skip Word →</button>
+          </div>
+
+          <!-- Game 5: Symmetric Mandala Calm Art -->
+          <div class="hp-card game-pane text-center" id="pane-mandala">
+            <div class="flex-between mb-2">
+              <strong data-en="🌸 Draw anywhere to create 8-fold symmetric art!" data-hi="🌸 कहीं भी ड्रॉ करें — 8-गुना सममित मंडला बनेगा!">🌸 Draw anywhere to create 8-fold symmetric art!</strong>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="mandala-save">💾 PNG</button>
+                <button type="button" class="hp-btn hp-btn-ghost hp-btn-sm" id="mandala-clear" data-i18n="common.clear">Clear</button>
+              </div>
+            </div>
+            <canvas id="mandala-canvas" width="460" height="360" style="width:100%;max-width:460px;height:360px;margin:0 auto;display:block;border-radius:20px;background:#0f172a;border:2px solid var(--border-strong);cursor:crosshair;touch-action:none"></canvas>
+            <div class="flex-center mt-2" id="mandala-colors"></div>
+          </div>
+
+          <!-- Game 6: Firefly Meadow Catch -->
+          <div class="hp-card game-pane text-center" id="pane-firefly">
+            <div class="flex-between mb-2">
+              <strong id="firefly-score">Fireflies caught: 0</strong>
+              <span class="hp-badge hp-badge-sun" data-en="Gently tap glowing fireflies at twilight!" data-hi="शाम के चमकते जुगनुओं को धीरे से छूएँ!">Gently tap glowing fireflies at twilight!</span>
+            </div>
+            <canvas id="firefly-canvas" style="width:100%;height:340px;display:block;border-radius:20px;background:radial-gradient(ellipse at bottom,#0f2942,#0b1120);border:2px solid var(--border-strong);cursor:pointer;touch-action:manipulation"></canvas>
           </div>
         </div>
       </section>
@@ -281,6 +305,87 @@
         document.getElementById('word-next').addEventListener('click', () => { wi = (wi + 1) % WORDS.length; renderWord(); });
         renderWord();
         document.addEventListener('happitude:langchange', () => { updateMemStats(); nextFocus(); renderWord(); });
+
+        /* 5. Symmetric Mandala Calm Painter */
+        const mCanvas = document.getElementById('mandala-canvas');
+        const mCtx = mCanvas.getContext('2d');
+        const M_COLS = ['#38bdf8', '#34d399', '#fbbf24', '#fb7185', '#c084fc', '#f472b6'];
+        let mCol = M_COLS[0], mDraw = false, mLast = null;
+        document.getElementById('mandala-colors').innerHTML = M_COLS.map((c, i) => `<button type="button" data-mc="${c}" style="width:32px;height:32px;border-radius:50%;border:3px solid ${i===0?'#fff':'transparent'};background:${c};cursor:pointer" aria-label="Color"></button>`).join('');
+        document.querySelectorAll('[data-mc]').forEach((b) => b.addEventListener('click', () => {
+          mCol = b.dataset.mc;
+          document.querySelectorAll('[data-mc]').forEach((x) => x.style.borderColor = 'transparent');
+          b.style.borderColor = '#fff';
+        }));
+        function mPt(e) {
+          const r = mCanvas.getBoundingClientRect();
+          return { x: (e.clientX - r.left) * (mCanvas.width / r.width), y: (e.clientY - r.top) * (mCanvas.height / r.height) };
+        }
+        mCanvas.addEventListener('pointerdown', (e) => { mDraw = true; mLast = mPt(e); });
+        window.addEventListener('pointerup', () => { mDraw = false; mLast = null; });
+        mCanvas.addEventListener('pointermove', (e) => {
+          if (!mDraw || !mLast) return;
+          const p = mPt(e);
+          const cx = mCanvas.width / 2, cy = mCanvas.height / 2;
+          mCtx.strokeStyle = mCol; mCtx.lineWidth = 3; mCtx.lineCap = 'round';
+          for (let i = 0; i < 8; i++) {
+            const ang = (Math.PI * 2 / 8) * i;
+            mCtx.save();
+            mCtx.translate(cx, cy); mCtx.rotate(ang);
+            mCtx.beginPath(); mCtx.moveTo(mLast.x - cx, mLast.y - cy); mCtx.lineTo(p.x - cx, p.y - cy); mCtx.stroke();
+            mCtx.scale(1, -1);
+            mCtx.beginPath(); mCtx.moveTo(mLast.x - cx, mLast.y - cy); mCtx.lineTo(p.x - cx, p.y - cy); mCtx.stroke();
+            mCtx.restore();
+          }
+          mLast = p;
+        });
+        document.getElementById('mandala-clear').addEventListener('click', () => mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height));
+        document.getElementById('mandala-save').addEventListener('click', () => {
+          const a = document.createElement('a'); a.href = mCanvas.toDataURL('image/png'); a.download = 'happitude-mandala.png'; a.click();
+          window.HappitudeCore.addXP(10, 'Saved a calm Mandala artwork!', 'मंडला कला सहेजने के लिए!');
+        });
+
+        /* 6. Firefly Meadow Catch */
+        const fCanvas = document.getElementById('firefly-canvas');
+        const fCtx = fCanvas.getContext('2d');
+        let flies = [], fScore = 0;
+        function sizeFly() { const r = fCanvas.getBoundingClientRect(); if (r.width > 10) { fCanvas.width = r.width; fCanvas.height = 340; } }
+        document.querySelector('[data-g="firefly"]')?.addEventListener('click', sizeFly);
+        sizeFly();
+        const mkFly = () => ({ x: 30 + Math.random() * ((fCanvas.width || 600) - 60), y: 30 + Math.random() * 280, vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.9, p: Math.random() * 6 });
+        for (let i = 0; i < 8; i++) flies.push(mkFly());
+        function loopFly() {
+          if (fCanvas.width > 0) {
+            fCtx.clearRect(0, 0, fCanvas.width, fCanvas.height);
+            flies.forEach((fl) => {
+              fl.x += fl.vx; fl.y += fl.vy; fl.p += 0.06;
+              if (fl.x < 16 || fl.x > fCanvas.width - 16) fl.vx *= -1;
+              if (fl.y < 16 || fl.y > fCanvas.height - 16) fl.vy *= -1;
+              const glow = 0.55 + Math.sin(fl.p) * 0.4;
+              const g = fCtx.createRadialGradient(fl.x, fl.y, 1, fl.x, fl.y, 22);
+              g.addColorStop(0, `rgba(254, 240, 138, ${glow})`);
+              g.addColorStop(0.5, `rgba(250, 204, 21, ${glow * 0.45})`);
+              g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+              fCtx.beginPath(); fCtx.arc(fl.x, fl.y, 22, 0, Math.PI * 2); fCtx.fillStyle = g; fCtx.fill();
+              fCtx.beginPath(); fCtx.arc(fl.x, fl.y, 3.5, 0, Math.PI * 2); fCtx.fillStyle = '#fef9c3'; fCtx.fill();
+            });
+          }
+          requestAnimationFrame(loopFly);
+        }
+        fCanvas.addEventListener('pointerdown', (e) => {
+          const r = fCanvas.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          for (let i = flies.length - 1; i >= 0; i--) {
+            if (Math.hypot(x - flies[i].x, y - flies[i].y) < 28) {
+              flies.splice(i, 1); flies.push(mkFly()); fScore++;
+              document.getElementById('firefly-score').textContent = (lang() === 'hi' ? 'पकड़े जुगनू: ' : 'Fireflies caught: ') + fScore;
+              window.HappitudeAudio?.playChime(PENT[fScore % PENT.length] * 1.5, 0.55, 0.08);
+              if (fScore === 12) window.HappitudeCore.addXP(10, 'Peaceful firefly meadow complete!', 'जुगनू बगीचा खेल पूरा!');
+              break;
+            }
+          }
+        });
+        loopFly();
       })();
     </script>
   </body>

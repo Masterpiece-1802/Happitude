@@ -113,8 +113,47 @@
               <a class="hp-btn hp-btn-primary hp-btn-sm" href="insights.html">📊 <span data-en="View Regional Trends" data-hi="क्षेत्रीय रुझान देखें">View Regional Trends</span></a>
             </div>
           </div>
+
+          <!-- Interactive Conversation Starters Deck -->
+          <div class="hp-card text-center mt-3 hp-reveal" data-tilt data-tilt-max="4">
+            <span class="hp-badge hp-badge-sun">💬 <span data-en="Family & Classroom Card Deck" data-hi="परिवार व कक्षा बातचीत कार्ड">Family &amp; Classroom Card Deck</span></span>
+            <h2 class="mt-1" style="font-size:1.5rem;min-height:3rem" id="conv-card-q">What was the funniest or kindest thing that happened today?</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted)" id="conv-card-num">Card 1 / 12</p>
+            <div class="flex-center">
+              <button type="button" class="hp-btn hp-btn-primary hp-btn-sm" id="conv-next">🎲 <span data-en="Draw Next Card" data-hi="अगला कार्ड निकालें">Draw Next Card</span></button>
+              <button type="button" class="hp-btn hp-btn-secondary hp-btn-sm" id="conv-speak">🔊 <span data-i18n="common.listen">Listen</span></button>
+            </div>
+          </div>
         </div>
       </section>
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const CARDS = [
+            { en: 'What was the funniest or kindest thing that happened today?', hi: 'आज की सबसे मज़ेदार या प्यारी बात क्या थी?' },
+            { en: 'If your mood today were a weather report, what would it be?', hi: 'यदि आज आपका मूड मौसम होता, तो कैसा होता?' },
+            { en: 'Who made you feel proud or listened to this week?', hi: 'इस सप्ताह किसने आपको सुना या गर्व महसूस कराया?' },
+            { en: 'What is one tiny thing you wish grown-ups understood better?', hi: 'ऐसी कौन-सी छोटी बात है जो आप चाहते हैं बड़े समझें?' },
+            { en: 'Which part of school gives you the most energy?', hi: 'स्कूल का कौन-सा हिस्सा आपको सबसे ज़्यादा खुशी देता है?' },
+            { en: 'What is one hard thing you handled bravely recently?', hi: 'हाल ही में आपने किस कठिन काम का बहादुरी से सामना किया?' },
+            { en: 'If you could invent a new holiday, what would we celebrate?', hi: 'यदि आप कोई नया त्योहार बना पाते, तो किस चीज़ का जश्न मनाते?' },
+            { en: 'What helps your mind calm down the fastest when worried?', hi: 'चिंता होने पर आपका मन सबसे जल्दी कैसे शांत होता है?' },
+            { en: 'Tell me about a friend you really appreciate and why.', hi: 'अपने एक ऐसे दोस्त के बारे में बताएँ जिसकी आप कद्र करते हैं।' },
+            { en: 'What is something new you are excited to try this month?', hi: 'इस महीने आप कौन-सी नई चीज़ सीखने के लिए उत्साहित हैं?' },
+            { en: 'When do you feel most like yourself?', hi: 'आप सबसे ज़्यादा सहज और खुद जैसा कब महसूस करते हैं?' },
+            { en: 'What is one happy memory you want to keep forever?', hi: 'वह कौन-सी सुखद याद है जिसे आप हमेशा सहेजना चाहेंगे?' }
+          ];
+          let ci = 0;
+          const lang = () => window.HappitudeI18n.getLang();
+          const show = () => {
+            document.getElementById('conv-card-q').textContent = lang() === 'hi' ? CARDS[ci].hi : CARDS[ci].en;
+            document.getElementById('conv-card-num').textContent = `${lang() === 'hi' ? 'कार्ड' : 'Card'} ${ci + 1} / ${CARDS.length}`;
+          };
+          document.getElementById('conv-next')?.addEventListener('click', () => { ci = (ci + 1) % CARDS.length; show(); });
+          document.getElementById('conv-speak')?.addEventListener('click', () => window.HappitudeCore?.speak(lang() === 'hi' ? CARDS[ci].hi : CARDS[ci].en, lang()));
+          document.addEventListener('happitude:langchange', show);
+          show();
+        });
+      </script>
 
       <section class="hp-section-sm">
         <div class="hp-container" style="max-width:860px">
