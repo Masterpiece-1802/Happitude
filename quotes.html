@@ -1,23 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sparkly Happiness Quotes Gallery (EN/HI) — Happitude</title>
-    <meta name="description" content="Browse inspiring English & Hindi happiness quotes. Filter by Happiness, Courage, Calm, Kindness & Growth, search instantly, favorite your best picks, copy or listen aloud." />
-    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Browse 24 inspiring English &amp; Hindi quotes on happiness, courage, calm, and kindness. Search, favorite, listen aloud, or download PNG postcards." />
+    <meta name="author" content="Team Captivators — Amrutvahini College of Engineering, Sangamner" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0ea5e9" />
+
     <link rel="canonical" href="https://happitude.pages.dev/quotes.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/quotes.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/quotes.html?lang=hi" />
+    <link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/quotes.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Happitude" />
+    <meta property="og:title" content="Sparkly Happiness Quotes Gallery (EN/HI) — Happitude" />
+    <meta property="og:description" content="Browse 24 inspiring English &amp; Hindi quotes on happiness, courage, calm, and kindness. Search, favorite, listen aloud, or download PNG postcards." />
+    <meta property="og:url" content="https://happitude.pages.dev/quotes.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sparkly Happiness Quotes Gallery (EN/HI) — Happitude" />
+    <meta name="twitter:description" content="Browse 24 inspiring English &amp; Hindi quotes on happiness, courage, calm, and kindness. Search, favorite, listen aloud, or download PNG postcards." />
+    <meta name="twitter:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta name="twitter:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style/design-system.css?v=3.1" />
-    <link rel="stylesheet" href="style/components.css?v=3.1" />
-
+    <link rel="stylesheet" href="style/design-system.css?v=3.2" />
+    <link rel="stylesheet" href="style/components.css?v=3.2" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Sparkly Happiness Quotes Gallery (EN/HI) — Happitude",
+      "description": "Browse 24 inspiring English & Hindi quotes on happiness, courage, calm, and kindness. Search, favorite, listen aloud, or download PNG postcards.",
+      "url": "https://happitude.pages.dev/quotes.html",
+      "inLanguage": [
+        "en",
+        "hi"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://happitude.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sparkly Happiness Quotes Gallery (EN/HI)",
+          "item": "https://happitude.pages.dev/quotes.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <style>
       .quote-item { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; }
       .quote-item blockquote { margin: 0.4rem 0 0.9rem; font-family: var(--font-display); font-size: 1.18rem; line-height: 1.45; color: var(--text-primary); }
@@ -65,10 +127,10 @@
 
     <div id="hp-footer-mount"></div>
 
-    <script src="script/i18n.js?v=3.1"></script>
-    <script src="script/audio-engine.js?v=3.1"></script>
-    <script src="script/scene3d.js?v=3.1"></script>
-    <script src="script/core.js?v=3.1"></script>
+    <script src="script/i18n.js?v=3.2"></script>
+    <script src="script/audio-engine.js?v=3.2"></script>
+    <script src="script/scene3d.js?v=3.2"></script>
+    <script src="script/core.js?v=3.2"></script>
     <script>
       (() => {
         const QUOTES = [
@@ -170,7 +232,7 @@
           ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 600);
           ctx.fillStyle = 'rgba(255,255,255,0.92)';
           ctx.beginPath(); ctx.roundRect(60, 60, 960, 480, 36); ctx.fill();
-          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 34px system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 34px "Fredoka", "Noto Sans Devanagari", system-ui, sans-serif'; ctx.textAlign = 'center';
           const text = `"${lang() === 'hi' ? item.hi : item.en}"`;
           const words = text.split(' '); let lines = [], cur = '';
           words.forEach((w) => {
@@ -178,10 +240,11 @@
             else cur = cur ? cur + ' ' + w : w;
           });
           if (cur) lines.push(cur);
-          lines.forEach((ln, i) => ctx.fillText(ln, 540, 235 + (i - (lines.length - 1) / 2) * 50));
-          ctx.fillStyle = '#0284c7'; ctx.font = 'bold 26px system-ui, sans-serif';
-          ctx.fillText('— ' + item.a, 540, 420);
-          ctx.fillStyle = '#64748b'; ctx.font = '600 18px system-ui, sans-serif';
+          const lh = lines.length > 4 ? 42 : 50;
+          lines.slice(0, 6).forEach((ln, i) => ctx.fillText(ln, 540, 240 + (i - (Math.min(lines.length, 6) - 1) / 2) * lh));
+          ctx.fillStyle = '#0284c7'; ctx.font = 'bold 26px "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif';
+          ctx.fillText('— ' + item.a, 540, 428);
+          ctx.fillStyle = '#64748b'; ctx.font = '600 18px "Plus Jakarta Sans", system-ui, sans-serif';
           ctx.fillText('happitude.pages.dev', 540, 495);
           const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `happitude-quote-${item.id}.png`; a.click();
           window.HappitudeCore.toast(lang() === 'hi' ? 'उद्धरण कार्ड PNG डाउनलोड हुआ!' : 'Quote postcard downloaded!', 'success');

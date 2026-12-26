@@ -1,24 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Daily Mood Tracker &amp; Emotion Garden — Happitude</title>
-    <meta name="description" content="Track your daily emotions privately in your browser, visualize mood trends with Chart.js, build streaks, and watch your interactive Emotion Garden bloom with every check-in. English & Hindi." />
-    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Log daily moods privately in your browser, view 7-day Chart.js trends and KPIs, and watch your interactive Emotion Garden bloom with every check-in." />
+    <meta name="author" content="Team Captivators — Amrutvahini College of Engineering, Sangamner" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0ea5e9" />
+
     <link rel="canonical" href="https://happitude.pages.dev/mood-tracker.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/mood-tracker.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/mood-tracker.html?lang=hi" />
+    <link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/mood-tracker.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Happitude" />
+    <meta property="og:title" content="Daily Mood Tracker &amp; Emotion Garden — Happitude" />
+    <meta property="og:description" content="Log daily moods privately in your browser, view 7-day Chart.js trends and KPIs, and watch your interactive Emotion Garden bloom with every check-in." />
+    <meta property="og:url" content="https://happitude.pages.dev/mood-tracker.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Daily Mood Tracker &amp; Emotion Garden — Happitude" />
+    <meta name="twitter:description" content="Log daily moods privately in your browser, view 7-day Chart.js trends and KPIs, and watch your interactive Emotion Garden bloom with every check-in." />
+    <meta name="twitter:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta name="twitter:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style/design-system.css?v=3.1" />
-    <link rel="stylesheet" href="style/components.css?v=3.1" />
+    <link rel="stylesheet" href="style/design-system.css?v=3.2" />
+    <link rel="stylesheet" href="style/components.css?v=3.2" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Daily Mood Tracker & Emotion Garden — Happitude",
+      "description": "Log daily moods privately in your browser, view 7-day Chart.js trends and KPIs, and watch your interactive Emotion Garden bloom with every check-in.",
+      "url": "https://happitude.pages.dev/mood-tracker.html",
+      "inLanguage": [
+        "en",
+        "hi"
+      ],
+      "isAccessibleForFree": true,
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://happitude.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Daily Mood Tracker & Emotion Garden",
+          "item": "https://happitude.pages.dev/mood-tracker.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <style>
       .mood-pick-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.65rem; }
       @media (max-width: 720px) { .mood-pick-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -93,10 +162,10 @@
 
     <div id="hp-footer-mount"></div>
 
-    <script src="script/i18n.js?v=3.1"></script>
-    <script src="script/audio-engine.js?v=3.1"></script>
-    <script src="script/scene3d.js?v=3.1"></script>
-    <script src="script/core.js?v=3.1"></script>
+    <script src="script/i18n.js?v=3.2"></script>
+    <script src="script/audio-engine.js?v=3.2"></script>
+    <script src="script/scene3d.js?v=3.2"></script>
+    <script src="script/core.js?v=3.2"></script>
     <script>
       (() => {
         const MOODS = [
@@ -150,6 +219,7 @@
               }).join('')
             : `<p style="margin:0;color:var(--text-muted);font-weight:600">${lang() === 'hi' ? 'अपना पहला फूल खिलाने के लिए आज का मूड सहेजें!' : 'Log your first mood to plant your first flower!'}</p>`;
 
+          const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
           const hist = document.getElementById('mood-history');
           hist.innerHTML = log.length
             ? log.slice(0, 12).map((e) => {
@@ -158,10 +228,10 @@
                   <div class="mood-log-item">
                     <div>
                       <strong>${m.em} ${lang() === 'hi' ? m.hi : m.en}</strong>
-                      <span style="color:var(--text-muted);font-size:0.82rem;margin-left:8px">${e.date}</span>
-                      ${e.note ? `<p style="margin:4px 0 0;font-size:0.88rem">${e.note.replace(/</g, '&lt;')}</p>` : ''}
+                      <span style="color:var(--text-muted);font-size:0.82rem;margin-left:8px">${esc(e.date)}</span>
+                      ${e.note ? `<p style="margin:4px 0 0;font-size:0.88rem">${esc(e.note)}</p>` : ''}
                     </div>
-                    <div style="display:flex;gap:4px;flex-wrap:wrap">${(e.tags || []).map((t) => `<span class="hp-badge">${t}</span>`).join('')}</div>
+                    <div style="display:flex;gap:4px;flex-wrap:wrap">${(e.tags || []).map((t) => `<span class="hp-badge">${esc(t)}</span>`).join('')}</div>
                   </div>
                 `;
               }).join('')
@@ -183,6 +253,9 @@
           const canvas = document.getElementById('moodChart');
           if (typeof Chart !== 'undefined' && canvas) {
             if (chart) chart.destroy();
+            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const tickCol = dark ? '#cbd5e1' : '#334155';
+            const gridCol = dark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.08)';
             chart = new Chart(canvas, {
               type: 'line',
               data: {
@@ -198,7 +271,15 @@
                   pointRadius: 5
                 }]
               },
-              options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 5, ticks: { stepSize: 1 } } }, plugins: { legend: { display: false } } }
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                  y: { min: 0, max: 5, ticks: { stepSize: 1, color: tickCol }, grid: { color: gridCol } },
+                  x: { ticks: { color: tickCol }, grid: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+              }
             });
           }
         }
@@ -223,11 +304,13 @@
         });
 
         document.getElementById('export-moods').addEventListener('click', () => {
-          const csv = 'Date,Mood,Score,Tags,Note\n' + getLog().map((e) => `${e.date},${e.mood},${e.score},"${(e.tags || []).join(';') }","${(e.note || '').replace(/"/g, '""')}"`).join('\n');
+          const csv = 'Date,Mood,Score,Tags,Note\n' + getLog().map((e) => `${e.date},${e.mood},${e.score},"${(e.tags || []).join(';')}","${(e.note || '').replace(/"/g, '""')}"`).join('\n');
+          const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
           const a = document.createElement('a');
-          a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+          a.href = url;
           a.download = 'happitude-mood-log.csv';
           a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         });
         document.getElementById('clear-moods').addEventListener('click', () => {
           window.HappitudeCore.writeStore('happitude_mood_log', []);
@@ -236,6 +319,7 @@
         });
 
         renderForm(); renderAll();
+        document.addEventListener('happitude:themechange', renderAll);
         document.addEventListener('happitude:langchange', () => { renderForm(); renderAll(); });
       })();
     </script>

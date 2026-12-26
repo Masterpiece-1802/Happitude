@@ -3,21 +3,31 @@
   "short_name": "Happitude",
   "description": "Free, safe, bilingual (English & Hindi) mental well-being assessment, 3D breathing, mood garden, gratitude journal, mindful games, and school insights.",
   "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f4faff",
   "theme_color": "#0ea5e9",
   "lang": "en-IN",
+  "categories": ["education", "health", "lifestyle", "wellness"],
   "icons": [
     {
-      "src": "images/logo.png",
+      "src": "images/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "images/logo.png",
+      "src": "images/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

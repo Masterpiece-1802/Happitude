@@ -37,8 +37,10 @@ const CAPTIONS = [
 
 const id = localStorage.getItem('id') || '';
 const isGuest = !id || localStorage.getItem('happitude_guest') === 'true' || id.startsWith('guest_') || id.startsWith('local_');
-const rawScore = Number(localStorage.getItem('score'));
-const happinessScore = isNaN(rawScore) ? null : Math.round(rawScore * 100);
+const rawScoreStr = localStorage.getItem('score');
+const happinessScore = (rawScoreStr === null || rawScoreStr === '' || isNaN(Number(rawScoreStr)))
+  ? null
+  : Math.round(Number(rawScoreStr) * 100);
 
 let database = null;
 let resultRef = null;
@@ -54,8 +56,9 @@ const selections = {};
 let idx = 0;
 let done = false;
 
+const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const getLang = () => (window.HappitudeI18n ? window.HappitudeI18n.getLang() : 'en');
-const qText = (q) => (getLang() === 'hi' && q.hi ? q.hi : q.question);
+const qText = (q) => esc(getLang() === 'hi' && q.hi ? q.hi : q.question);
 
 async function init() {
   const badge = document.getElementById('survey-mode-badge');

@@ -645,10 +645,14 @@
     document.getElementById('hp-search-close').addEventListener('click', closeSearch);
     render('');
   }
-  function openSearch() {
+  function openSearch(prefill = '') {
     buildSearchModal();
+    const lang = getLang();
     const input = document.getElementById('hp-search-input');
-    input.placeholder = getLang() === 'hi' ? 'सभी पेज, खेल, ध्यान, हेल्पलाइन खोजें...' : 'Search all pages, games, breathing, helplines...';
+    input.placeholder = lang === 'hi' ? 'सभी पेज, खेल, ध्यान, हेल्पलाइन खोजें...' : 'Search all pages, games, breathing, helplines...';
+    const hint = document.getElementById('hp-search-hint');
+    if (hint) hint.textContent = lang === 'hi' ? 'सुझाव: कहीं भी खोजने के लिए Ctrl+K या / दबाएँ' : 'Tip: Press Ctrl+K or / anywhere to search';
+    if (prefill) input.value = prefill;
     searchBackdrop.classList.add('is-open');
     setTimeout(() => { input.focus(); input.dispatchEvent(new Event('input')); }, 60);
   }
@@ -712,12 +716,26 @@
       else if (e.key === '/' && !isInput) { e.preventDefault(); openSearch(); }
       else if (e.key === 'Escape') {
         closeSearch();
+        const aPanel = document.getElementById('hp-a11y-panel');
+        const aFab = document.getElementById('hp-a11y-fab');
+        if (aPanel?.classList.contains('is-open')) {
+          aPanel.classList.remove('is-open');
+          aFab?.setAttribute('aria-expanded', 'false');
+        }
         document.querySelectorAll('.hp-modal-backdrop.is-open').forEach((m) => {
           m.classList.remove('is-open');
           const iframe = m.querySelector('iframe');
           if (iframe) iframe.src = '';
         });
         document.body.style.overflow = '';
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const aPanel = document.getElementById('hp-a11y-panel');
+      const aFab = document.getElementById('hp-a11y-fab');
+      if (aPanel?.classList.contains('is-open') && !aPanel.contains(e.target) && !aFab?.contains(e.target)) {
+        aPanel.classList.remove('is-open');
+        aFab?.setAttribute('aria-expanded', 'false');
       }
     });
   }
@@ -752,6 +770,12 @@
     initShortcuts();
     initPolishFX();
     window.HappitudeI18n?.applyTranslations();
+    try {
+      const qParam = new URLSearchParams(window.location.search).get('q');
+      if (qParam && qParam.trim()) {
+        setTimeout(() => openSearch(qParam.trim()), 200);
+      }
+    } catch {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

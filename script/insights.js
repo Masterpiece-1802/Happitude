@@ -180,6 +180,10 @@ function renderKPIs(rows) {
   document.getElementById('kpi-avg').textContent = avg.toFixed(1);
 }
 
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function renderTable() {
   const q = (document.getElementById('ins-search')?.value || '').trim().toLowerCase();
   const tbody = document.getElementById('ins-tbody');
@@ -192,7 +196,7 @@ function renderTable() {
   tbody.innerHTML = filtered.map((r, i) => `
     <tr>
       <td><strong>${i + 1}</strong></td>
-      <td>${r.label}</td>
+      <td>${esc(r.label)}</td>
       <td>
         <strong>${r.value.toFixed(1)}</strong>
         <span class="ins-bar-bg"><span class="ins-bar-fill" style="width:${Math.round((r.value / maxVal) * 100)}%"></span></span>

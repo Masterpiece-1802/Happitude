@@ -1,55 +1,59 @@
-# 🌈 Happitude v3.0 — Ultra Luminous Mental Well-Being Platform
+# 🌈 Happitude — Bilingual Student Mental Well-Being Platform
 
-[🌐 Live on Cloudflare Pages](https://happitude.pages.dev) | [🐙 GitHub Repository](https://github.com/Masterpiece-1802/happitude)
+[🌐 Live on Cloudflare Pages](https://happitude.pages.dev) | [🐙 GitHub Repository](https://github.com/Masterpiece-1802/happitude) | [📜 MIT License](LICENSE)
+
+**Happitude** is a free, ad-free, bilingual (**English / हिंदी**) mental well-being companion built for children, school students, teachers, and parents across India. Originally created for the **Smart India Hackathon (SIH)** by **Team Captivators** (*Amrutvahini College of Engineering, Sangamner, Maharashtra*), it now spans **24 static HTML pages** with **zero build step**, deployed directly on **Cloudflare Pages** from GitHub.
 
 ---
 
-## ✨ What's New in v3.0
+## ✨ Key Features
 
-Now **24 HTML pages**, **zero build step**, pure static HTML5/CSS3/ES6+ ready for instant **Cloudflare Pages** deployment.
+- **🎨 Luminous 3D & Personalized UI**: Custom zero-dependency 3D perspective canvas (`script/scene3d.js`), interactive tilt cards with specular glare, cursor aurora spotlight, tactile button ripples, scrolling affirmation marquee, **Starlight Dark Mode**, and **4 switchable accent themes** (Sky, Mint, Sunset, Lavender).
+- **🌐 Full English / हिंदी Bilingual Toggle**: One-click `EN | हिं` switcher (`script/i18n.js`) with `?lang=hi` / `?lang=en` URL parameter support, `localStorage` persistence, `<html lang>` + `og:locale` updates, and Devanagari typography (`Noto Sans Devanagari`).
+- **♿ Inclusive Accessibility Drawer (`♿`)**: Text scaling (`A-` to `A++`), High Contrast mode, Easy-Read font (`Atkinson Hyperlegible`), Reduced Motion toggle (gracefully wraps marquee & disables 3D canvas), skip-to-content links, keyboard navigation, and **Read Page Aloud** (`en-IN` / `hi-IN` Web Speech API).
+- **🏆 My Wellness Passport**: Click the trophy pill in the navbar to view your XP level, daily streak, last assessment score, mood blooms, journal notes, 30-day quest count, saved quotes, and 6 unlockable achievement badges — all stored locally in your browser.
+- **🔍 Global Quick Search (`⌘K` / `Ctrl+K` / `/`)**: Instant bilingual search across all 22+ pages & tools (also supports `/?q=...` URL queries matching `WebSite` `SearchAction` schema).
+- **🚀 Complete SEO, Rich Schema & PWA**: Google Search Console verification, canonical URLs, `hreflang` (`en`, `hi`, `x-default`), Open Graph & Twitter cards on every page, 1200×630 `og-cover.png`, square PNG PWA/Apple icons, `sitemap.xml` with `<lastmod>` & `hreflang`, `robots.txt`, `manifest.webmanifest`, Cloudflare `_headers` with HSTS & short revalidation, and rich JSON-LD structured data (`WebSite`, `EducationalOrganization`, `WebApplication`, `FAQPage`, `Dataset`, `Quiz`, `HowTo`, `Article`, `MedicalWebPage`, `AboutPage`, `CollectionPage`, `BreadcrumbList`).
 
-- **🎨 Ultra Luminous 3D UI & Personalization**:
-  - Custom zero-dependency 3D canvas engine (`script/scene3d.js`) + **Cursor Aurora Spotlight** + **Tactile Button Ripples** + **Animated Gradient Border Glow** + **Scrolling Affirmation Marquee**
-  - **4 Switchable Color Accent Themes** (Sky Ocean, Mint Meadow, Sunset Coral, Lavender Dream) inside the Accessibility Drawer + **Starlight Dark Mode**
-  - **🏆 My Wellness Passport Modal** — live XP rank, daily streak, mood blooms, journal notes, 30-day quest progress, saved quotes & unlocked achievement badges!
-- **🆕 4 Brand-New Pages (10 New Total Since v1.0!)**:
-  - `emotions-wheel.html` — Interactive clickable **24-Feeling Emotions Wheel** with body clues, validation, 60-sec actions & Mood Garden sync
-  - `exam-calm.html` — **Exam Calm & Focus Hub** with Pomodoro timer (15/3, 25/5, 45/10), rain audio toggle, persistent checklist & memory science
-  - `challenges.html` — **30-Day Happiness & Kindness Challenge Calendar** with category filters, confetti milestones & **printable personalized certificate**
-  - `sleep-stories.html` — **Sleep Sanctuary** with twilight theme, 5-step guided body scan, auto-stop ambient sleep timer & bedtime mini-tales
-- **📈 Major Content Expansions**:
-  - `games.html` — Expanded to **6 built-in calm games** (added **Symmetric Mandala Art Painter** w/ PNG export & **Firefly Meadow Catch**!)
-  - `music.html` — Expanded to **7 ambient sound layers** (added Campfire & Night Crickets) + **Auto-Melody Pentatonic Chime Generator** + Night Camp preset
-  - `quotes.html` — Expanded **12 → 24 bilingual quotes** + **Surprise Me!** + **Download Quote PNG Postcard**
-  - `podcast.html` — Expanded **6 → 10 narrated bilingual stories**
-  - `yoga.html` — Expanded **6 → 10 kids yoga poses** (added Mountain, Warrior II, Cat-Cow & Easy Lotus)
-  - `resources.html` — Added **12-Card Interactive Family & Classroom Conversation Starter Deck**
-  - `mood-tracker.html` — Added live **Check-Ins / Avg / Top Mood** summary KPIs
-  - `index.html` — Added Affirmation Marquee, Choose Your Space persona cards, v3.0 Spotlight showcase, Community Voices & expanded 6-question FAQ + synced `FAQPage` schema!
-- **🌐 Bilingual English / हिंदी Toggle**: One-click `EN | हिं` switcher (`script/i18n.js`) supporting `?lang=hi` / `?lang=en`, `localStorage` persistence, `<html lang>`, dynamic titles, charts, games, breathing cues, stories, and voice synthesis.
-- **♿ Inclusive Accessibility Drawer**: Text scaling (`A-` to `A++`), High Contrast mode, Easy-Read / Dyslexia-friendly font (`Atkinson Hyperlegible`), Reduced Motion toggle, full keyboard navigation, skip links, and **Read Page Aloud (Web Speech API)** in `en-IN` and `hi-IN`.
-- **🔍 Global Quick Search (`⌘K` / `Ctrl+K` / `/`)**: Search across all 18+ pages and tools in both English & Hindi.
-- **🆕 6 Brand-New Pages**:
-  - `mood-tracker.html` — Daily mood check-in, Chart.js trend graph & growing Emotion Garden (100% local)
-  - `journal.html` — Private browser-only Gratitude Journal with guided prompts
-  - `games.html` — Built-in Mindful Mini-Games Arcade (Bubble Pop Calm, 3D Emotion Match, Focus Flow, Word Scramble)
-  - `resources.html` — Parents & Teachers Guide with age-wise milestones, 5-min classroom routine & FAQ
-  - `support.html` — Interactive 5-4-3-2-1 Sensory Grounding, Worry Box & verified Indian 24/7 helplines (**Tele-MANAS 14416**, **CHILDLINE 1098**, **NCERT Manodarpan 8448440632**, **KIRAN 1800-599-0019**)
-  - `about.html` — Story, Team Captivators (AVCOE Sangamner, SIH), weighted scoring methodology & privacy promise
-- **🛠️ Upgraded All Existing Pages**:
-  - Live Web Audio API Ambient Soundscape Mixer + playable Xylophone, Piano, Guitar & Drum Pad (`music.html`)
-  - 3D Breathing Orb Studio with Box (4-4-4-4), 4-7-8 Sleep Calm, Balance (5-5), and Kids Bubble Breath (`meditation.html`)
-  - Interactive Kids Yoga Pose Timer (`yoga.html`)
-  - Narrated Bilingual Audio Stories Player (`podcast.html`)
-  - Persistent Daily Challenges, Badges & XP (`motivation.html`)
-  - Filterable, searchable, favoritable Quotes Gallery (`quotes.html`)
-  - Restored tabbed Daily Habits Lab with real PNG drawing download (`tips.html`)
-  - Chart.js v4 Analytics Dashboard with 5 chart types, searchable leaderboard & PNG/CSV export (`insights.html`)
-  - Fixed all legacy bugs in `index.js`, `login.js`, `mentalHealth.js`, `schoolSurvey.js`, `music.js`, and `tips.html` + added Private Guest Mode & offline resilience.
-- **🚀 SEO, Rich Text, Schema & PWA**: `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, Cloudflare `_headers`, `404.html`, canonical & `hreflang` links, Open Graph/Twitter cards, and JSON-LD Schema (`WebSite`, `EducationalOrganization`, `WebApplication`, `FAQPage`, `Dataset`, `Quiz`, `HowTo`, `Article`, `MedicalWebPage`, `AboutPage`).
+---
+
+## 🗺️ Site Map (24 Pages)
+
+| Area | Pages |
+|---|---|
+| **Core & Assessment** | `index.html` (Home + Quick Mood Check + Live Stats + Marquee + FAQ), `login.html` (Registration & Private Guest Mode), `mentalHealth.html` (Weighted Happiness Quiz + SVG Score Gauge), `schoolSurvey.html` (5-Star School Environment Survey), `insights.html` (Chart.js v4 Analytics, Leaderboard & PNG/CSV Export) |
+| **Emotional Growth** | `emotions-wheel.html` (Interactive 24-Feeling Wheel + Body Clues), `mood-tracker.html` (Daily Check-In, KPIs, 7-Day Trend & Emotion Garden), `journal.html` (100% Browser-Only Private Gratitude Journal), `challenges.html` (30-Day Quest Calendar & Printable Certificate) |
+| **Wellness Hub** | `activities.html` (Hub + Curated Break Games), `games.html` (6 Built-In Calm Games: Bubble Pop, 3D Emotion Match, Focus Flow, Word Scramble, Symmetric Mandala Art & Firefly Meadow), `meditation.html` (3D Breathing Orb Studio: Box, 4-7-8, Balance & Kids Bubble), `yoga.html` (10 Kids Yoga Poses + 30s Timer + Videos), `exam-calm.html` (Pomodoro Timer, Rain Toggle & Study Science) |
+| **Audio & Inspiration** | `music.html` (7-Layer Web Audio Ambient Mixer + Auto-Melody + Xylophone/Piano/Guitar/Drums), `podcast.html` (10 Narrated Bilingual Audio Stories), `sleep-stories.html` (Sleep Sanctuary, 5-Step Body Scan & Auto-Stop Timer), `motivation.html` (Daily Kindness Challenges, Affirmations & Badges), `quotes.html` (24 Bilingual Quotes, Favorites, Surprise Me & PNG Postcard Download), `tips.html` (Habit Trackers, Sleep Calculator, Rainbow Food & Drawing Canvas) |
+| **Guidance, Safety & Meta** | `resources.html` (Parents & Teachers Guide + 12-Card Conversation Deck + FAQ), `support.html` (5-4-3-2-1 Grounding, Worry Box & 24/7 India Helplines: **Tele-MANAS 14416**, **CHILDLINE 1098**, **NCERT Manodarpan 8448440632**, **KIRAN 1800-599-0019**), `about.html` (Story, Timeline, Methodology & Privacy), `404.html` |
+
+---
+
+## 🛠️ Tech Stack & Local Preview
+
+- **Frontend**: Pure HTML5, CSS3 Custom Properties, ES6+ JavaScript, Web Audio API, Web Speech API, HTML5 Canvas, SVG, Chart.js v4
+- **Backend (optional/live)**: Firebase Realtime Database (`states`, `regions`, `happinessTestTemp`, `schoolSurvey`, `result`, `average/state`, `average/school`). All personal wellness tools (Mood Tracker, Journal, Passport, Water/Sleep/Habits, 30-Day Challenge, Drawing Canvas) remain **100% browser-only**.
+- **Hosting**: Cloudflare Pages (zero build command, publish root `/`)
+
+Run locally with any static server:
+
+```bash
+python3 -m http.server 8000
+# Open http://localhost:8000
+```
+
+---
+
+## 🔒 Privacy & Disclaimer
+
+- Zero ads, zero tracking pixels, zero third-party analytics cookies.
+- **Guest Mode** lets anyone complete the Happiness Assessment without entering a name, school, or email.
+- Happitude is an educational self-reflection tool, **not** a clinical or medical diagnosis. For urgent or ongoing support in India, call **Tele-MANAS (`14416`)**, **CHILDLINE (`1098`)**, **NCERT Manodarpan (`8448440632`)**, or **KIRAN (`1800-599-0019`)** toll-free.
 
 ---
 
 ## 👥 Team & License
 
-Originally built for **Smart India Hackathon (SIH)** by **Team Captivators**, Amrutvahini College of Engineering, Sangamner, Maharashtra, India. Licensed under the **MIT License**.
+Built by **Team Captivators** — *Amrutvahini College of Engineering, Sangamner, Maharashtra, India* (Smart India Hackathon).
+
+Licensed under the **MIT License** — © 2023–2026 Team Captivators. See [LICENSE](LICENSE) for details.

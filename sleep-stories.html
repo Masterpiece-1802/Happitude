@@ -1,22 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sleep Sanctuary, Guided Body Scan &amp; Bedtime Stories — Happitude</title>
-    <meta name="description" content="Wind down peacefully with Happitude's Sleep Sanctuary: 6-step guided body scan, auto-fading Rain/Ocean/Campfire sleep timer, and calming bilingual bedtime stories for kids & students." />
-    <meta name="robots" content="index, follow" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sleep Sanctuary, Body Scan &amp; Bedtime Tales — Happitude</title>
+    <meta name="description" content="Unwind peacefully with a 5-step guided body scan, auto-stop Rain/Ocean/Campfire sleep timer, and calming bilingual bedtime mini-tales." />
+    <meta name="author" content="Team Captivators — Amrutvahini College of Engineering, Sangamner" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#4f46e5" />
+
     <link rel="canonical" href="https://happitude.pages.dev/sleep-stories.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/sleep-stories.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/sleep-stories.html?lang=hi" />
+    <link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/sleep-stories.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Happitude" />
+    <meta property="og:title" content="Sleep Sanctuary, Body Scan &amp; Bedtime Tales — Happitude" />
+    <meta property="og:description" content="Unwind peacefully with a 5-step guided body scan, auto-stop Rain/Ocean/Campfire sleep timer, and calming bilingual bedtime mini-tales." />
+    <meta property="og:url" content="https://happitude.pages.dev/sleep-stories.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sleep Sanctuary, Body Scan &amp; Bedtime Tales — Happitude" />
+    <meta name="twitter:description" content="Unwind peacefully with a 5-step guided body scan, auto-stop Rain/Ocean/Campfire sleep timer, and calming bilingual bedtime mini-tales." />
+    <meta name="twitter:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta name="twitter:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style/design-system.css?v=3.1" />
-    <link rel="stylesheet" href="style/components.css?v=3.1" />
 
+    <link rel="stylesheet" href="style/design-system.css?v=3.2" />
+    <link rel="stylesheet" href="style/components.css?v=3.2" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Sleep Sanctuary, Body Scan & Bedtime Tales — Happitude",
+      "description": "Unwind peacefully with a 5-step guided body scan, auto-stop Rain/Ocean/Campfire sleep timer, and calming bilingual bedtime mini-tales.",
+      "url": "https://happitude.pages.dev/sleep-stories.html",
+      "inLanguage": [
+        "en",
+        "hi"
+      ],
+      "isAccessibleForFree": true,
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://happitude.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sleep Sanctuary, Body Scan & Bedtime Tales",
+          "item": "https://happitude.pages.dev/sleep-stories.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <style>
       .twilight-card { background: linear-gradient(145deg, #1e1b4b 0%, #0f172a 55%, #064e3b 100%); color: #f8fafc; border: 1px solid rgba(167, 139, 250, 0.35); border-radius: var(--radius-xl); padding: clamp(1.8rem, 4vw, 3rem); text-align: center; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); }
       .twilight-card h1, .twilight-card h2, .twilight-card p { color: #f1f5f9; }
@@ -87,10 +157,10 @@
 
     <div id="hp-footer-mount"></div>
 
-    <script src="script/i18n.js?v=3.1"></script>
-    <script src="script/audio-engine.js?v=3.1"></script>
-    <script src="script/scene3d.js?v=3.1"></script>
-    <script src="script/core.js?v=3.1"></script>
+    <script src="script/i18n.js?v=3.2"></script>
+    <script src="script/audio-engine.js?v=3.2"></script>
+    <script src="script/scene3d.js?v=3.2"></script>
+    <script src="script/core.js?v=3.2"></script>
     <script>
       (() => {
         const SCAN = [

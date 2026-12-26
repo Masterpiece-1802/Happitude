@@ -1,22 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>30-Day Happiness &amp; Kindness Challenge — Happitude</title>
-    <meta name="description" content="Complete 30 joyful, bite-sized daily happiness and kindness missions in English & Hindi! Track progress locally, celebrate milestones, and print your personalized Happiness Certificate." />
-    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Complete 30 bite-sized daily happiness and kindness quests in English or Hindi. Track progress locally and print your personalized certificate." />
+    <meta name="author" content="Team Captivators — Amrutvahini College of Engineering, Sangamner" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0ea5e9" />
+
     <link rel="canonical" href="https://happitude.pages.dev/challenges.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/challenges.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/challenges.html?lang=hi" />
+    <link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/challenges.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Happitude" />
+    <meta property="og:title" content="30-Day Happiness &amp; Kindness Challenge — Happitude" />
+    <meta property="og:description" content="Complete 30 bite-sized daily happiness and kindness quests in English or Hindi. Track progress locally and print your personalized certificate." />
+    <meta property="og:url" content="https://happitude.pages.dev/challenges.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="30-Day Happiness &amp; Kindness Challenge — Happitude" />
+    <meta name="twitter:description" content="Complete 30 bite-sized daily happiness and kindness quests in English or Hindi. Track progress locally and print your personalized certificate." />
+    <meta name="twitter:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta name="twitter:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style/design-system.css?v=3.1" />
-    <link rel="stylesheet" href="style/components.css?v=3.1" />
 
+    <link rel="stylesheet" href="style/design-system.css?v=3.2" />
+    <link rel="stylesheet" href="style/components.css?v=3.2" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "30-Day Happiness & Kindness Challenge — Happitude",
+      "description": "Complete 30 bite-sized daily happiness and kindness quests in English or Hindi. Track progress locally and print your personalized certificate.",
+      "url": "https://happitude.pages.dev/challenges.html",
+      "inLanguage": [
+        "en",
+        "hi"
+      ],
+      "isAccessibleForFree": true,
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://happitude.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30-Day Happiness & Kindness Challenge",
+          "item": "https://happitude.pages.dev/challenges.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <style>
       .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 1rem; }
       .day-card { cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; border: 1.5px solid var(--border-glass); font-family: inherit; }
@@ -82,10 +152,10 @@
 
     <div id="hp-footer-mount"></div>
 
-    <script src="script/i18n.js?v=3.1"></script>
-    <script src="script/audio-engine.js?v=3.1"></script>
-    <script src="script/scene3d.js?v=3.1"></script>
-    <script src="script/core.js?v=3.1"></script>
+    <script src="script/i18n.js?v=3.2"></script>
+    <script src="script/audio-engine.js?v=3.2"></script>
+    <script src="script/scene3d.js?v=3.2"></script>
+    <script src="script/core.js?v=3.2"></script>
     <script>
       (() => {
         const QUESTS = [
@@ -157,11 +227,16 @@
           document.getElementById('c30-label').textContent = lang() === 'hi' ? `${count} / 30 दिन` : `${count} / 30 Days`;
           document.getElementById('c30-bar').style.width = `${Math.round((count / 30) * 100)}%`;
           const next = [7, 14, 21, 30].find((m) => count < m) || 30;
-          document.getElementById('c30-milestone').textContent = count === 30 ? '🎉 All 30 Complete!' : (lang() === 'hi' ? `अगला लक्ष्य: दिन ${next}` : `Next milestone: Day ${next}`);
+          document.getElementById('c30-milestone').textContent = count === 30
+            ? (lang() === 'hi' ? '🎉 सभी 30 दिन पूर्ण!' : '🎉 All 30 Complete!')
+            : (lang() === 'hi' ? `अगला लक्ष्य: दिन ${next}` : `Next milestone: Day ${next}`);
           document.getElementById('cert-progress-txt').textContent = lang() === 'hi'
             ? `${count} / 30 दिनों की दयालुता, शांति और आत्म-देखभाल के लिए!`
             : `For completing ${count} / 30 days of kindness, calm & self-care!`;
         }
+        const certInput = document.getElementById('cert-name');
+        certInput.value = window.HappitudeCore.readStore('happitude_cert_name', '');
+        certInput.addEventListener('input', () => window.HappitudeCore.writeStore('happitude_cert_name', certInput.value.trim()));
         document.querySelectorAll('[data-cfilter]').forEach((b) => b.addEventListener('click', () => {
           filter = b.dataset.cfilter;
           document.querySelectorAll('[data-cfilter]').forEach((x) => x.classList.remove('is-active'));

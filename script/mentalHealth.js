@@ -65,6 +65,14 @@ function getLang() {
   return window.HappitudeI18n ? window.HappitudeI18n.getLang() : 'en';
 }
 
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function safeFbKey(s) {
+  return String(s || '').replace(/[.#$\[\]/]/g, ' ').trim();
+}
+
 function getQText(q) {
   return (getLang() === 'hi' && q.hi) ? q.hi : q.question;
 }
@@ -127,7 +135,7 @@ function displayQuestion() {
   quizEl.innerHTML = `
     <div>
       <span class="hp-badge mb-1">${lang === 'hi' ? `प्रश्न #${currentIndex + 1}` : `Question #${currentIndex + 1}`}</span>
-      <h2 class="quiz-question-text">${getQText(q)}</h2>
+      <h2 class="quiz-question-text">${esc(getQText(q))}</h2>
       <div class="quiz-options" role="radiogroup" aria-label="Mood rating">
         ${EMOJI_OPTIONS.map((opt, idx) => `
           <label class="quiz-opt">
@@ -162,8 +170,10 @@ function saveToFirebase(weightedMean) {
     get(infoRef).then((snap) => {
       const info = snap && snap.val();
       if (!info) return;
-      if (info.state) updateAverage(ref(database, 'average/state/' + info.state), weightedMean);
-      if (info.school) updateAverage(ref(database, 'average/school/' + info.school), weightedMean);
+      const stateKey = safeFbKey(info.state);
+      const schoolKey = safeFbKey(info.school);
+      if (stateKey) updateAverage(ref(database, 'average/state/' + stateKey), weightedMean);
+      if (schoolKey) updateAverage(ref(database, 'average/school/' + schoolKey), weightedMean);
     }).catch(() => {});
   } catch {}
 }

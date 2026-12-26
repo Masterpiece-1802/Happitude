@@ -1,23 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Narrated Audio Stories &amp; Podcasts for Kids — Happitude</title>
-    <meta name="description" content="Listen to calming, joyful, narrated English & Hindi mini-stories for children and students right inside your browser with speed controls and category filters." />
-    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Listen to 10 calming, joyful narrated English &amp; Hindi stories for kids and students right inside your browser with speed controls and filters." />
+    <meta name="author" content="Team Captivators — Amrutvahini College of Engineering, Sangamner" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0ea5e9" />
+
     <link rel="canonical" href="https://happitude.pages.dev/podcast.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/podcast.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/podcast.html?lang=hi" />
+    <link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/podcast.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Happitude" />
+    <meta property="og:title" content="Narrated Audio Stories &amp; Podcasts for Kids — Happitude" />
+    <meta property="og:description" content="Listen to 10 calming, joyful narrated English &amp; Hindi stories for kids and students right inside your browser with speed controls and filters." />
+    <meta property="og:url" content="https://happitude.pages.dev/podcast.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Narrated Audio Stories &amp; Podcasts for Kids — Happitude" />
+    <meta name="twitter:description" content="Listen to 10 calming, joyful narrated English &amp; Hindi stories for kids and students right inside your browser with speed controls and filters." />
+    <meta name="twitter:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta name="twitter:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style/design-system.css?v=3.1" />
-    <link rel="stylesheet" href="style/components.css?v=3.1" />
-
+    <link rel="stylesheet" href="style/design-system.css?v=3.2" />
+    <link rel="stylesheet" href="style/components.css?v=3.2" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Narrated Audio Stories & Podcasts for Kids — Happitude",
+      "description": "Listen to 10 calming, joyful narrated English & Hindi stories for kids and students right inside your browser with speed controls and filters.",
+      "url": "https://happitude.pages.dev/podcast.html",
+      "inLanguage": [
+        "en",
+        "hi"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://happitude.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Narrated Audio Stories & Podcasts for Kids",
+          "item": "https://happitude.pages.dev/podcast.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <style>
       .pod-player { display: grid; grid-template-columns: 110px 1fr; gap: 1.5rem; align-items: center; }
       @media (max-width: 600px) { .pod-player { grid-template-columns: 1fr; text-align: center; } }
@@ -109,10 +171,10 @@
 
     <div id="hp-footer-mount"></div>
 
-    <script src="script/i18n.js?v=3.1"></script>
-    <script src="script/audio-engine.js?v=3.1"></script>
-    <script src="script/scene3d.js?v=3.1"></script>
-    <script src="script/core.js?v=3.1"></script>
+    <script src="script/i18n.js?v=3.2"></script>
+    <script src="script/audio-engine.js?v=3.2"></script>
+    <script src="script/scene3d.js?v=3.2"></script>
+    <script src="script/core.js?v=3.2"></script>
     <script>
       (() => {
         const EPISODES = [

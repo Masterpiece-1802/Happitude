@@ -1,23 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daily Wellness Tips, Habit Trackers &amp; Drawing Canvas — Happitude</title>
-    <meta name="description" content="Interactive healthy habits toolkit for students: Morning Power Phrases with audio, persistent Water Tracker, 5-min Exercise Timer, Sleep Calculator, Rainbow Snacks, Drawing Canvas & Would You Rather!" />
-    <meta name="robots" content="index, follow" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Tips, Habit Trackers &amp; Drawing Canvas — Happitude</title>
+    <meta name="description" content="Build healthy routines with Morning Power Phrases, Water Tracker, 5-min Move Timer, Sleep Calculator, Rainbow Snacks &amp; PNG Drawing Canvas." />
+    <meta name="author" content="Team Captivators — Amrutvahini College of Engineering, Sangamner" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0ea5e9" />
+
     <link rel="canonical" href="https://happitude.pages.dev/tips.html" />
+    <link rel="alternate" hreflang="en" href="https://happitude.pages.dev/tips.html?lang=en" />
+    <link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/tips.html?lang=hi" />
+    <link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/tips.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Happitude" />
+    <meta property="og:title" content="Daily Tips, Habit Trackers &amp; Drawing Canvas — Happitude" />
+    <meta property="og:description" content="Build healthy routines with Morning Power Phrases, Water Tracker, 5-min Move Timer, Sleep Calculator, Rainbow Snacks &amp; PNG Drawing Canvas." />
+    <meta property="og:url" content="https://happitude.pages.dev/tips.html" />
+    <meta property="og:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Daily Tips, Habit Trackers &amp; Drawing Canvas — Happitude" />
+    <meta name="twitter:description" content="Build healthy routines with Morning Power Phrases, Water Tracker, 5-min Move Timer, Sleep Calculator, Rainbow Snacks &amp; PNG Drawing Canvas." />
+    <meta name="twitter:image" content="https://happitude.pages.dev/images/og-cover.png" />
+    <meta name="twitter:image:alt" content="Happitude — Interactive Student Mental Well-Being Platform" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="style/design-system.css?v=3.1" />
-    <link rel="stylesheet" href="style/components.css?v=3.1" />
-
+    <link rel="stylesheet" href="style/design-system.css?v=3.2" />
+    <link rel="stylesheet" href="style/components.css?v=3.2" />
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Daily Tips, Habit Trackers & Drawing Canvas — Happitude",
+      "description": "Build healthy routines with Morning Power Phrases, Water Tracker, 5-min Move Timer, Sleep Calculator, Rainbow Snacks & PNG Drawing Canvas.",
+      "url": "https://happitude.pages.dev/tips.html",
+      "inLanguage": [
+        "en",
+        "hi"
+      ],
+      "isAccessibleForFree": true,
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://happitude.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Daily Tips, Habit Trackers & Drawing Canvas",
+          "item": "https://happitude.pages.dev/tips.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <style>
       .tip-pane { display: none; }
       .tip-pane.is-active { display: block; animation: toastIn 280ms var(--ease-spring); }
@@ -169,10 +238,10 @@
 
     <div id="hp-footer-mount"></div>
 
-    <script src="script/i18n.js?v=3.1"></script>
-    <script src="script/audio-engine.js?v=3.1"></script>
-    <script src="script/scene3d.js?v=3.1"></script>
-    <script src="script/core.js?v=3.1"></script>
+    <script src="script/i18n.js?v=3.2"></script>
+    <script src="script/audio-engine.js?v=3.2"></script>
+    <script src="script/scene3d.js?v=3.2"></script>
+    <script src="script/core.js?v=3.2"></script>
     <script>
       (() => {
         const lang = () => window.HappitudeI18n.getLang();
@@ -242,21 +311,40 @@
         // Exercise Timer
         let exSec = 300, exTimer = null;
         const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-        document.getElementById('ex-start').addEventListener('click', (e) => {
-          if (exTimer) { clearInterval(exTimer); exTimer = null; e.currentTarget.textContent = '▶ ' + (lang() === 'hi' ? 'शुरू' : 'Start'); return; }
-          e.currentTarget.textContent = '⏸ ' + (lang() === 'hi' ? 'रोकें' : 'Pause');
+        const exBtn = document.getElementById('ex-start');
+        function setExLabel(running) {
+          exBtn.textContent = running ? ('⏸ ' + (lang() === 'hi' ? 'रोकें' : 'Pause')) : ('▶ ' + (lang() === 'hi' ? 'शुरू' : 'Start'));
+        }
+        exBtn.addEventListener('click', () => {
+          if (exTimer) { clearInterval(exTimer); exTimer = null; setExLabel(false); return; }
+          if (exSec <= 0) { exSec = 300; document.getElementById('ex-timer').textContent = '05:00'; }
+          setExLabel(true);
           exTimer = setInterval(() => {
             exSec--;
             document.getElementById('ex-timer').textContent = fmt(Math.max(0, exSec));
-            if (exSec <= 0) { clearInterval(exTimer); exTimer = null; window.HappitudeAudio?.playBowl(330, 2.5, 0.14); window.HappitudeCore.addXP(15, '5-min workout complete!', '5-मिनट व्यायाम पूरा!'); }
+            if (exSec <= 0) {
+              clearInterval(exTimer); exTimer = null; setExLabel(false);
+              window.HappitudeAudio?.playBowl(330, 2.5, 0.14);
+              window.HappitudeCore.addXP(15, '5-min workout complete!', '5-मिनट व्यायाम पूरा!');
+            }
           }, 1000);
         });
-        document.getElementById('ex-reset').addEventListener('click', () => { clearInterval(exTimer); exTimer = null; exSec = 300; document.getElementById('ex-timer').textContent = '05:00'; });
+        document.getElementById('ex-reset').addEventListener('click', () => {
+          clearInterval(exTimer); exTimer = null; exSec = 300;
+          document.getElementById('ex-timer').textContent = '05:00';
+          setExLabel(false);
+        });
 
         // Sleep Calc
         document.getElementById('calc-sleep').addEventListener('click', () => {
-          const [bh, bm] = document.getElementById('bedtime').value.split(':').map(Number);
-          const [wh, wm] = document.getElementById('waketime').value.split(':').map(Number);
+          const bv = document.getElementById('bedtime').value;
+          const wv = document.getElementById('waketime').value;
+          if (!bv || !wv) {
+            document.getElementById('sleep-out').textContent = lang() === 'hi' ? 'कृपया सोने और जागने दोनों का समय चुनें।' : 'Please enter both bedtime and wake time.';
+            return;
+          }
+          const [bh, bm] = bv.split(':').map(Number);
+          const [wh, wm] = wv.split(':').map(Number);
           let mins = (wh * 60 + wm) - (bh * 60 + bm);
           if (mins <= 0) mins += 1440;
           const h = Math.floor(mins / 60), m = mins % 60;
@@ -295,17 +383,33 @@
           document.getElementById('snack-pick').textContent = lang() === 'hi' ? s.hi : s.en;
         });
 
-        // Drawing Canvas (fixed pointer coordinates + real PNG download!)
+        // Drawing Canvas (preserves artwork across tab switches + solid white PNG bg!)
         const canvas = document.getElementById('feelings-canvas');
         const ctx = canvas.getContext('2d');
         const SWATCHES = ['#f43f5e', '#0ea5e9', '#10b981', '#facc15', '#7c3aed', '#0f172a'];
-        let brush = '#0ea5e9', drawing = false;
+        let brush = '#0ea5e9', drawing = false, canvasInitialized = false;
+        function fillWhiteBg() {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         function resizeCanvas() {
           const rect = canvas.getBoundingClientRect();
           if (rect.width < 10) return;
-          canvas.width = rect.width;
+          const targetW = Math.round(rect.width);
+          if (canvasInitialized && Math.abs(canvas.width - targetW) < 4) return;
+          let backup = null;
+          if (canvasInitialized) {
+            backup = document.createElement('canvas');
+            backup.width = canvas.width;
+            backup.height = canvas.height;
+            backup.getContext('2d').drawImage(canvas, 0, 0);
+          }
+          canvas.width = targetW;
           canvas.height = 240;
+          fillWhiteBg();
+          if (backup) ctx.drawImage(backup, 0, 0);
           ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 5;
+          canvasInitialized = true;
         }
         const pt = (e) => {
           const r = canvas.getBoundingClientRect();
@@ -314,13 +418,14 @@
         canvas.addEventListener('pointerdown', (e) => { drawing = true; const p = pt(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
         canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = pt(e); ctx.strokeStyle = brush; ctx.lineTo(p.x, p.y); ctx.stroke(); });
         window.addEventListener('pointerup', () => { drawing = false; });
+        window.addEventListener('resize', resizeCanvas);
         document.getElementById('swatches').innerHTML = SWATCHES.map((c, i) => `<button type="button" class="swatch ${i === 1 ? 'is-active' : ''}" style="background:${c}" data-col="${c}" aria-label="Color ${c}"></button>`).join('');
         document.querySelectorAll('.swatch').forEach((s) => s.addEventListener('click', () => {
           brush = s.dataset.col;
           document.querySelectorAll('.swatch').forEach((x) => x.classList.remove('is-active'));
           s.classList.add('is-active');
         }));
-        document.getElementById('clear-art').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+        document.getElementById('clear-art').addEventListener('click', fillWhiteBg);
         document.getElementById('download-art').addEventListener('click', () => {
           const a = document.createElement('a');
           a.href = canvas.toDataURL('image/png');

@@ -3,104 +3,209 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://happitude.pages.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/?lang=hi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/"/>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/login.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/login.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/login.html?lang=hi"/>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/mentalHealth.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/schoolSurvey.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/insights.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/insights.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/insights.html?lang=hi"/>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/mood-tracker.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/journal.html</loc>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/activities.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/games.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/meditation.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/yoga.html</loc>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/motivation.html</loc>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/music.html</loc>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/podcast.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/quotes.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/tips.html</loc>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/resources.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/support.html</loc>
-    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/" />
   </url>
   <url>
     <loc>https://happitude.pages.dev/about.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/about.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/about.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/about.html" />
   </url>
   <url>
-    <loc>https://happitude.pages.dev/emotions-wheel.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/emotions-wheel.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/emotions-wheel.html?lang=hi"/>
+    <loc>https://happitude.pages.dev/activities.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://happitude.pages.dev/exam-calm.html</loc>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/activities.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/activities.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/activities.html" />
   </url>
   <url>
     <loc>https://happitude.pages.dev/challenges.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/challenges.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/challenges.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/challenges.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/emotions-wheel.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/emotions-wheel.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/emotions-wheel.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/emotions-wheel.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/exam-calm.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/exam-calm.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/exam-calm.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/exam-calm.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/games.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/games.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/games.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/games.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/insights.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/insights.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/insights.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/insights.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/journal.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/journal.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/journal.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/journal.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/login.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/login.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/login.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/login.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/meditation.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/meditation.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/meditation.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/meditation.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/mentalHealth.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/mentalHealth.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/mentalHealth.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/mentalHealth.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/mood-tracker.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/mood-tracker.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/mood-tracker.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/mood-tracker.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/motivation.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/motivation.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/motivation.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/motivation.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/music.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/music.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/music.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/music.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/podcast.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/podcast.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/podcast.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/podcast.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/quotes.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/quotes.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/quotes.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/quotes.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/resources.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/resources.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/resources.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/resources.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/schoolSurvey.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/schoolSurvey.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/schoolSurvey.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/schoolSurvey.html" />
   </url>
   <url>
     <loc>https://happitude.pages.dev/sleep-stories.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/sleep-stories.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/sleep-stories.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/sleep-stories.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/support.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/support.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/support.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/support.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/tips.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/tips.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/tips.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/tips.html" />
+  </url>
+  <url>
+    <loc>https://happitude.pages.dev/yoga.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happitude.pages.dev/yoga.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://happitude.pages.dev/yoga.html?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happitude.pages.dev/yoga.html" />
   </url>
 </urlset>
